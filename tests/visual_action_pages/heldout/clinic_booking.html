@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>安和家醫診所－線上預約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f7f6; margin: 0; padding: 32px; color: #223; }
+  .card { background: #fff; max-width: 560px; margin: 0 auto; border-radius: 10px; padding: 24px 28px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; margin: 0 0 16px; color: #1d6b5c; }
+  dl { display: grid; grid-template-columns: 110px 1fr; row-gap: 10px; margin: 0 0 20px; }
+  dt { color: #667; }
+  dd { margin: 0; }
+  .actions { display: flex; gap: 12px; }
+  button { font-size: 16px; padding: 10px 22px; border-radius: 6px; border: 1px solid #1d6b5c; cursor: pointer; }
+  .primary { background: #1d6b5c; color: #fff; }
+  .secondary { background: #fff; color: #1d6b5c; }
+  #status { margin-top: 20px; font-size: 17px; min-height: 24px; }
+  .note { font-size: 13px; color: #889; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>預約資料確認</h1>
+  <dl>
+    <dt>病患姓名</dt><dd>鄭雅涵</dd>
+    <dt>科別</dt><dd>家庭醫學科</dd>
+    <dt>醫師</dt><dd>許志明 醫師</dd>
+    <dt>看診日期</dt><dd>11 月 28 日（星期五）</dd>
+    <dt>時段</dt><dd>上午 9:30</dd>
+  </dl>
+  <div class="actions">
+    <button type="button" class="primary" id="confirm">確認預約</button>
+    <button type="button" class="secondary" id="change">修改時段</button>
+  </div>
+  <div id="status" role="status"></div>
+  <p class="note">請於看診前 15 分鐘報到，並攜帶健保卡。</p>
+</div>
+<script>
+  document.getElementById('confirm').addEventListener('click', function () {
+    document.getElementById('status').textContent = '預約已完成，請於 11 月 28 日上午 9:30 前報到。';
+    this.disabled = true;
+  });
+  document.getElementById('change').addEventListener('click', function () {
+    document.getElementById('status').textContent = '請重新選擇看診時段。';
+  });
+</script>
+</body>
+</html>

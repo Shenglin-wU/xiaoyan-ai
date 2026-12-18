@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>冬季讀書會報名｜小桃社區</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃社區</header><main><h2>冬季讀書會報名</h2>
+<div id="form">
+<label>姓名 <input id="name" aria-label="姓名"></label>
+<label>人數 <input id="count" aria-label="人數"></label>
+<label>備註 <input id="note" aria-label="備註"></label>
+<span id="extra"></span>
+<button id="send">送出報名</button></div>
+<div class="status" id="status" role="status"></div>
+<h3>報名紀錄</h3><div id="log">（尚無紀錄）</div><div id="count_sent"></div></main>
+<script>
+const q=new URLSearchParams(location.search);
+const extra=document.getElementById('extra');
+if(q.get('dup')) extra.innerHTML='<label>備註 <input aria-label="備註"></label>';
+if(q.get('pw')) extra.innerHTML='<label>密碼 <input type="password" aria-label="密碼"></label>';
+let sent=0;
+if(q.get('view')==='done'){ document.getElementById('form').style.display='none';
+  document.getElementById('status').textContent='已收到報名（編號 A-102）'; }
+document.getElementById('send').onclick=()=>{
+  const n=document.getElementById('name').value.trim(), c=document.getElementById('count').value.trim();
+  if(!n){document.getElementById('status').textContent='送出失敗：請填寫姓名';return;}
+  sent++;
+  document.getElementById('status').textContent='已收到報名（編號 A-1'+(sent<10?'0':'')+sent+'）';
+  document.getElementById('log').textContent=n+'｜'+(c||'1')+' 人';
+  document.getElementById('count_sent').textContent='本頁送出次數：'+sent;
+};
+</script></body></html>

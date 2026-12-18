@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>田園有機商行 訂單與發票</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f8ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cfd8b8; padding:8px 12px; }
+  th { background:#e7eed3; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>田園有機商行・訂單與發票</h1>
+<table>
+  <thead>
+    <tr><th>訂單編號</th><th>買家</th><th>發票狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A-11820</td><td>彭俊宏</td><td id="s1">未開立</td><td><button type="button" data-record="A-11820" data-status="s1" data-result="發票已開立（11/24）">開立發票</button></td></tr>
+    <tr><td>A-1182</td><td>彭俊鴻</td><td id="s2">發票已開立（11/23）</td><td></td></tr>
+    <tr><td>A-1128</td><td>彭君宏</td><td id="s3">未開立</td><td><button type="button" data-record="A-1128" data-status="s3" data-result="發票已開立（11/24）">開立發票</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

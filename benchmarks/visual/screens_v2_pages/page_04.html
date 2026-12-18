@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify it's you · Cloudnest</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:linear-gradient(160deg,#e9f1fb,#f7f9fc); color:#1b2430; min-height:100vh; }
+  .logo { position:absolute; top:26px; left:36px; display:flex; align-items:center; gap:10px; font-size:20px; font-weight:600; color:#1d5fbf; }
+  .box { width:440px; margin:110px auto 0; background:#fff; border-radius:14px; box-shadow:0 10px 40px rgba(30,60,110,.12); padding:40px 44px; box-sizing:border-box; }
+  h1 { font-size:24px; margin:16px 0 10px; font-weight:600; }
+  p { font-size:14px; color:#4d5b6b; line-height:1.6; margin:0 0 6px; }
+  .acct { display:inline-flex; align-items:center; gap:8px; border:1px solid #d7dfe9; border-radius:18px; padding:5px 12px 5px 6px; font-size:13px; margin:6px 0 22px; }
+  .acct span.c { width:22px; height:22px; border-radius:50%; background:#8e44ad; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; }
+  .digits { display:flex; gap:10px; margin:6px 0 24px; }
+  .digits input { width:44px; height:52px; font-size:22px; text-align:center; border:1px solid #c5d0dd; border-radius:8px; }
+  .row { display:flex; align-items:center; justify-content:space-between; }
+  .btn { background:#1d5fbf; color:#fff; border:none; padding:11px 26px; border-radius:8px; font-size:15px; }
+  a { color:#1d5fbf; font-size:14px; text-decoration:none; }
+  .chk { font-size:13px; color:#4d5b6b; margin:-8px 0 22px; }
+  .foot { text-align:center; font-size:12px; color:#8795a6; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="logo"><svg width="34" height="24" viewBox="0 0 34 24"><path d="M9 22 H26 A7 7 0 0 0 25 8 A9 9 0 0 0 8 10 A6 6 0 0 0 9 22Z" fill="#1d5fbf"/></svg>Cloudnest</div>
+<div class="box">
+  <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#e8f0fc"/><rect x="15" y="21" width="16" height="13" rx="2" fill="#1d5fbf"/><path d="M18 21 V17 A5 5 0 0 1 28 17 V21" stroke="#1d5fbf" stroke-width="2.5" fill="none"/></svg>
+  <h1>2-Step Verification</h1>
+  <p>To help keep your account safe, Cloudnest wants to make sure it's really you trying to sign in.</p>
+  <div class="acct"><span class="c">R</span>r.hartwell@example.test ▾</div>
+  <p><b>Enter the 6-digit code</b> from the authenticator app on your phone.</p>
+  <div class="digits"><input aria-label="Digit 1"><input aria-label="Digit 2"><input aria-label="Digit 3"><input aria-label="Digit 4"><input aria-label="Digit 5"><input aria-label="Digit 6"></div>
+  <div class="chk"><input type="checkbox"> Don't ask again on this computer</div>
+  <div class="row"><a href="#">Try another way</a><button class="btn">Next</button></div>
+</div>
+<div class="foot">Help · Privacy · Terms</div>
+</body>
+</html>

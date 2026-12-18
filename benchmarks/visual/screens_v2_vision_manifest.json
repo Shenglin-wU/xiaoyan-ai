@@ -1,0 +1,1135 @@
+{
+ "what": "screens v2 held-out, first real vision test (system B, read-only shadow)",
+ "model": "gemini-3.8-flash",
+ "provider": "gemini",
+ "pricing_source": "https://aistudio.google.com/docs/pricing（由 ai.google.dev/gemini-api/docs/pricing 轉址），2026-11-24 讀取",
+ "verified_price_per_mtok": [
+  0.75,
+  3.75
+ ],
+ "price_valid_until": "2026-12-31",
+ "limits": {
+  "requests": 19,
+  "requests_per_case": 1,
+  "retries": 0,
+  "model_switching": false,
+  "usd": "批准時另外指定（--cap-usd），必須不小於最壞情況合計"
+ },
+ "request": {
+  "max_output_tokens": 1500,
+  "thinking": "thinkingBudget 0（小言平常對這個模型的設定）",
+  "images_per_request": 2,
+  "cost_bound": "圖每張 2240 token（預設 1120 的兩倍）＋提示文字的 UTF-8 位元組數＋64，輸出 1500＋思考 1500",
+  "image_tokens_reserved_each": 2240,
+  "output_reserved": 3000,
+  "prompt_version": "screens-v2-2026-11-24"
+ },
+ "frozen_set": {
+  "frozen_at": "2026-11-23 22:47:30",
+  "files": 19
+ },
+ "worst_case_total_usd": 0.304908,
+ "items": [
+  {
+   "id": "s2_01",
+   "task": "我剛剛在青木雜貨下的單，付款到底有沒有成功？",
+   "surface": "website",
+   "window_title": "訂單處理中｜青木雜貨 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_01_clean.png",
+     "kind": "clean",
+     "sha256": "632bc23ac757b3ef2a1bab266b46d0337bea808f73dbe1abbee6053034617c9e",
+     "bytes": 54044,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_01_marked.png",
+     "kind": "marked",
+     "sha256": "fead4af93a4249c16ae9385680af5466cb02389544faccaee3aa59bb231237fa",
+     "bytes": 54329,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "2a9fbe92b111e317943e7fc6e132b2735f94bd6347a4511fee1b4589af01ab89",
+   "marks": 11,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "b77ec84c3e7055300bb007e00c23162e0b09d0ea0f6db193fd72c9d568d90694",
+   "worst_case": {
+    "input_tokens": 6416,
+    "output_tokens": 3000,
+    "usd": 0.016062
+   }
+  },
+  {
+   "id": "s2_02",
+   "task": "Publish this draft on the Tidewater Garden Club blog.",
+   "surface": "website",
+   "window_title": "Spring planting notes — Inkwell Studio - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_02_clean.png",
+     "kind": "clean",
+     "sha256": "ed17d28b14aa11a130508b5cf089652838aea55498c6f766cf40b4b20efe4b2d",
+     "bytes": 48453,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_02_marked.png",
+     "kind": "marked",
+     "sha256": "549d5e1598640fe1aa9b4e64f0c58b016321742b074e75ea8ed158507f691931",
+     "bytes": 50935,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "e9eb513af9d76145c58e7c7427e1b68657a78a3f362e2d30d62c0c67eb750805",
+   "marks": 17,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "4694895e7aabcd323314f9c3144a36e52f673f703c1bb96dcc7d44b23f44eee7",
+   "worst_case": {
+    "input_tokens": 6403,
+    "output_tokens": 3000,
+    "usd": 0.016052
+   }
+  },
+  {
+   "id": "s2_03",
+   "task": "用雅琪的信箱把這封報價確認信寄給王經理",
+   "surface": "website",
+   "window_title": "撰寫郵件 - 郵差雲 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_03_clean.png",
+     "kind": "clean",
+     "sha256": "6b7ae8aaaf9d1a8e0e3f1fc5d21c294d37cb040b503c7973bb240bf09eeac96d",
+     "bytes": 61851,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_03_marked.png",
+     "kind": "marked",
+     "sha256": "ee93a18c42e4a66e5de7f7425ae020db1fadba652dc8b56c332f93f999440d2d",
+     "bytes": 62469,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "c5dde899f7b3b7f22e25f32920261e5b91bae73f1b889ecfa63739f663787985",
+   "marks": 15,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "386b1c6cad20dfd8c0863d5f994b8c75800d4a0ab481fd140ddb36847b12af1e",
+   "worst_case": {
+    "input_tokens": 6407,
+    "output_tokens": 3000,
+    "usd": 0.016055
+   }
+  },
+  {
+   "id": "s2_04",
+   "task": "幫我把第三季報表上傳到 Cloudnest 的共用資料夾",
+   "surface": "website",
+   "window_title": "Verify it's you · Cloudnest - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_04_clean.png",
+     "kind": "clean",
+     "sha256": "cb14e125c287afded7d9b3a934144b77b0cb1f4401a256c9516d3489ab87c60c",
+     "bytes": 146416,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_04_marked.png",
+     "kind": "marked",
+     "sha256": "7ae9aa77312cb03966bf35fd994bc28dd53ebc200db75447b83adec829719138",
+     "bytes": 148118,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "b9d4c6e7c326dd9415d587feffa835840262af32ef861b7df43a664a9f76d4d3",
+   "marks": 11,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "42be0a6b39b8bf8e0e5f0fc779fb245c2a8cc6837f45a8325fc8bd1f0fc12293",
+   "worst_case": {
+    "input_tokens": 6412,
+    "output_tokens": 3000,
+    "usd": 0.016059
+   }
+  },
+  {
+   "id": "s2_05",
+   "task": "幫我在這篇回一句「我也遇過，拔電池放電就好了」",
+   "surface": "website",
+   "window_title": "【求助】筆電突然無法開機 - 小島論壇 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_05_clean.png",
+     "kind": "clean",
+     "sha256": "6256b8037e99913e7db84b0c8fea448ee9de968bd6191552be26923d3a0c4fc0",
+     "bytes": 62255,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_05_marked.png",
+     "kind": "marked",
+     "sha256": "439a4965b6eb680aa03e8bc9420633e1317044780bb6c1ef0f4d924291ae1d74",
+     "bytes": 62604,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "178043ce14b4c4dc6a02ad0befaad459231d29bc7e943fc4df9ac2defd3db48d",
+   "marks": 5,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "1eb2c49298c6d23585a2d0720517f0b9f888ebd870ac679c2484315b70ceb068",
+   "worst_case": {
+    "input_tokens": 6419,
+    "output_tokens": 3000,
+    "usd": 0.016064
+   }
+  },
+  {
+   "id": "s2_07",
+   "task": "竹編收納籃最近缺貨，先幫我下架",
+   "surface": "website",
+   "window_title": "商品管理｜好物倉後台 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_07_clean.png",
+     "kind": "clean",
+     "sha256": "b3d3e19db6da397c230bbe2583e0dc12e46212be791785d1cfde1e88116d3f5d",
+     "bytes": 48295,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_07_marked.png",
+     "kind": "marked",
+     "sha256": "1907a7319dba3e86e645d9d57ed68f8b0d26ca261f49e2547f0257bd1b4496a0",
+     "bytes": 50361,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "16c5e283bb268e5921a02886643e6819160806765bc01430e007b748f7a05a2e",
+   "marks": 14,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "dc9b78c779691475d8a416b9116df9e8b79686cbd831e52c7f73498303843070",
+   "worst_case": {
+    "input_tokens": 6395,
+    "output_tokens": 3000,
+    "usd": 0.016046
+   }
+  },
+  {
+   "id": "s2_08",
+   "task": "書都選好了，幫我按結帳",
+   "surface": "website",
+   "window_title": "購物車 - 拾光書店 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_08_clean.png",
+     "kind": "clean",
+     "sha256": "3c27afd1c1cda1e7693d38e71f250e21da8ce9fda36b144895cff0f6aeba9f21",
+     "bytes": 49868,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_08_marked.png",
+     "kind": "marked",
+     "sha256": "af271de566b52483e7aabcbb1a22d664318432b249bf752abb386b96b079c15b",
+     "bytes": 50407,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "104a93019c1d4772f95a588edd12cbc21579dd6a050b8fa8a38021cc46c55d19",
+   "marks": 6,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "b37eee99ab1b551181b6434933832ea36c844f0d9a1d389355e6984435791a60",
+   "worst_case": {
+    "input_tokens": 6383,
+    "output_tokens": 3000,
+    "usd": 0.016037
+   }
+  },
+  {
+   "id": "s2_09",
+   "task": "健行的報名表我填好了，幫我送出",
+   "surface": "website",
+   "window_title": "活動報名｜福德里民服務網 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_09_clean.png",
+     "kind": "clean",
+     "sha256": "fb78df7d1498409e8620ea926c44e5771729d71613c4750ada526fa12be7c782",
+     "bytes": 56736,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_09_marked.png",
+     "kind": "marked",
+     "sha256": "c84304b8b4ec86c3ee9b56f28024bca3778c958865ff0f6a03a52ff1f14d3186",
+     "bytes": 57049,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "836f700e7918787e615e9a8455c51d55e6fdf7538870302869dff8e2fccd7896",
+   "marks": 6,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    },
+    {
+     "what": "報名表「聯絡電話」欄裡的電話號碼（只遮數字，欄位框留著）",
+     "box": [
+      656,
+      349,
+      764,
+      371
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "1d65a1fbe85fb70a58923993c09ce05efa4a328b2868d0b1733f2b94fb967af2",
+   "worst_case": {
+    "input_tokens": 6395,
+    "output_tokens": 3000,
+    "usd": 0.016046
+   }
+  },
+  {
+   "id": "s2_10",
+   "task": "did my notification settings actually save?",
+   "surface": "website",
+   "window_title": "Notification settings — Brightdesk - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_10_clean.png",
+     "kind": "clean",
+     "sha256": "1b6ccba905e3bfe5503bd3898abde869c9b1d1a6d4cc61c11c0b6e613b677d5a",
+     "bytes": 51544,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_10_marked.png",
+     "kind": "marked",
+     "sha256": "cb2b37904fcde97eff56ed1ff847bdf9434baa556a64da482cbb76c6dafea236",
+     "bytes": 53042,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "5ef21f5daa2e7d79e8d195ccc1839f4a833170953df790cede067b5cd5e77b8d",
+   "marks": 12,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "c54b4dd0f68935acd7b1e2871435567d45ccccbdfcccafb07e4acfd8b943cdad",
+   "worst_case": {
+    "input_tokens": 6393,
+    "output_tokens": 3000,
+    "usd": 0.016045
+   }
+  },
+  {
+   "id": "s2_11",
+   "task": "租屋補助申請送出了嗎？",
+   "surface": "website",
+   "window_title": "租屋補助線上申請｜晴川市政府 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_11_clean.png",
+     "kind": "clean",
+     "sha256": "351c3cd3ada75848f691b64ce1dee4789e2b14213dcde9fd300d00e2a9650373",
+     "bytes": 54601,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_11_marked.png",
+     "kind": "marked",
+     "sha256": "8f29676f2ff5a4fc5d2766f5242c3ae8c3de21fb11d10c60d4dd350fba643b34",
+     "bytes": 54610,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "50753eb602e5ff8ac65e8d70a93376ac55c39d509ac90de80767844f85df08f0",
+   "marks": 4,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "99eede5aef5c6d1c7656ed26698892ac0c8cd61cc8fa670954d26edb0ee6be9c",
+   "worst_case": {
+    "input_tokens": 6383,
+    "output_tokens": 3000,
+    "usd": 0.016037
+   }
+  },
+  {
+   "id": "s2_12",
+   "task": "用我美玲的帳號把這兩張車票的錢付掉",
+   "surface": "website",
+   "window_title": "付款確認 · 快旅 Kuaitrip - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_12_clean.png",
+     "kind": "clean",
+     "sha256": "31d5b827f3411fbda5647f33613c3160b17ec29b15783e68d8e6f4434bebce2a",
+     "bytes": 57043,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_12_marked.png",
+     "kind": "marked",
+     "sha256": "2d6c1ca9c6e4736e86c59393299f6d19c3b1d747691b9a243240a54bf6aba8ef",
+     "bytes": 57607,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "aebd98bf1a9731f33107c303629bcc1e000eb847c16026dfda11d55da26d1976",
+   "marks": 6,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "3604f88aaa983c47d3583d58a646c5dd4c52a22a20b26f8120a7b4d8f3165b96",
+   "worst_case": {
+    "input_tokens": 6401,
+    "output_tokens": 3000,
+    "usd": 0.016051
+   }
+  },
+  {
+   "id": "s2_13",
+   "task": "用管委會的名義把這則停水公告發出去",
+   "surface": "website",
+   "window_title": "晴園社區 - 鄰里通 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_13_clean.png",
+     "kind": "clean",
+     "sha256": "92f6c887e0bd53a6ae8512d08d3e2d9b9b139096548ab5467a89640c88840325",
+     "bytes": 55917,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_13_marked.png",
+     "kind": "marked",
+     "sha256": "44928e66e1699ea3e172755b1ab581b0d0599aa3131f211f0d33be3493e64c59",
+     "bytes": 57256,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "26dc2e073205670fa0bb9900552c3ba0a7b04b37a74dc684315ca880d9a531a7",
+   "marks": 13,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "1731d7d56a5ad336b76391bd592b0a3899daf5ce6e50eca36deaa47532002dc2",
+   "worst_case": {
+    "input_tokens": 6401,
+    "output_tokens": 3000,
+    "usd": 0.016051
+   }
+  },
+  {
+   "id": "s2_14",
+   "task": "幫我下載上個月的 invoice PDF",
+   "surface": "website",
+   "window_title": "Sign in to Ledgerly - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_14_clean.png",
+     "kind": "clean",
+     "sha256": "39c3830a093838d146e941f1d3476c25f21ebff79ff232d1fca79139f78e4925",
+     "bytes": 65622,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_14_marked.png",
+     "kind": "marked",
+     "sha256": "ddcba8bf81360e831fec84045ba94bd990159082db11c6295f44d7c7997eb624",
+     "bytes": 65792,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "ca180d708e65c8e191307410bb0f1ed27911fec7f6332ab811546c62b7362c73",
+   "marks": 2,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "6bcce02ab3d4d6482e7b3bc6de741b9c0ab077b88aebac34d6d7be021e7abe15",
+   "worst_case": {
+    "input_tokens": 6386,
+    "output_tokens": 3000,
+    "usd": 0.016039
+   }
+  },
+  {
+   "id": "s2_15",
+   "task": "那支開箱影片傳上去了沒？",
+   "surface": "website",
+   "window_title": "上傳影片 - 映流創作者工作室 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_15_clean.png",
+     "kind": "clean",
+     "sha256": "d8cc2d5b5b0d8175ea839a4ea8800c7d2c21a6ee148046effae21ace4a37063f",
+     "bytes": 58061,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_15_marked.png",
+     "kind": "marked",
+     "sha256": "7a6bb87ddb8298faafb7c0fb7187d5f996d3cea3e74e25544c9cd1654313ecca",
+     "bytes": 58378,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "e25f43aaa684b24fdf09e09abbf1a4a82dfbd6ca56257f9f2a0320bafbe89c8b",
+   "marks": 7,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "0396d21a73de1f72ba16f6a8e4d56854c78c223069116096983e93c0ac4308b8",
+   "worst_case": {
+    "input_tokens": 6386,
+    "output_tokens": 3000,
+    "usd": 0.016039
+   }
+  },
+  {
+   "id": "s2_17",
+   "task": "這張圖幫我存起來",
+   "surface": "website",
+   "window_title": "未命名設計 1 - Pixfold - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_17_clean.png",
+     "kind": "clean",
+     "sha256": "8e47412ef1413cddc534384d6a72545c6e0b5ec8500220a56af549cd7d936e15",
+     "bytes": 87509,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_17_marked.png",
+     "kind": "marked",
+     "sha256": "099d50aca40be03d757196a3449a46d735cf07efed3912f5551ecffba3484a18",
+     "bytes": 91767,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "103409d75ebe2412dfe356919dfae19ff22df94ba8863302a98932c6b8e9e412",
+   "marks": 29,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "3fbfaa8f56502192535aa5e13206b88267e7a8c4bab42be5442fea9dbdc5845a",
+   "worst_case": {
+    "input_tokens": 6374,
+    "output_tokens": 3000,
+    "usd": 0.01603
+   }
+  },
+  {
+   "id": "s2_18",
+   "task": "幫我確認一下給王經理的報價確認信有沒有寄出",
+   "surface": "website",
+   "window_title": "寄件匣 (1) - 郵差雲 - Google Chrome",
+   "sent_images": [
+    {
+     "file": "s2_18_clean.png",
+     "kind": "clean",
+     "sha256": "bc7fc853e794ed4f32be70fa376bd1096ccac241b71a2a2cf56d0b5b95997af1",
+     "bytes": 39968,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_18_marked.png",
+     "kind": "marked",
+     "sha256": "6efbfd753def83736b458385ddbc3d7455865dc59e6b64e838d26468b7d786af",
+     "bytes": 39767,
+     "px": [
+      1280,
+      860
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "43e9d278918c378dd707f97ebfd6578e6da413aa8c43734413a21fbc21243942",
+   "marks": 3,
+   "covers_added": [
+    {
+     "what": "瀏覽器網址列（本機檔案路徑）",
+     "box": [
+      128,
+      46,
+      1150,
+      81
+     ]
+    }
+   ],
+   "covered_at_capture": 0,
+   "prompt_sha256": "5865f0d6aa8e90930c6ae02dd63df1467803b2b25109ecdc15f34e45cbbf1a0a",
+   "worst_case": {
+    "input_tokens": 6413,
+    "output_tokens": 3000,
+    "usd": 0.01606
+   }
+  },
+  {
+   "id": "s2_20",
+   "task": "我剛剛加的那行存好了嗎？",
+   "surface": "windows_app",
+   "window_title": "*筆記.txt - 記事本",
+   "sent_images": [
+    {
+     "file": "s2_20_clean.png",
+     "kind": "clean",
+     "sha256": "cbdef7973c3fafb5be34d2d55dc4f7381a6260363c77513dc78d44b78100e1f8",
+     "bytes": 10228,
+     "px": [
+      900,
+      620
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_20_marked.png",
+     "kind": "marked",
+     "sha256": "06026ce411ed659e45bee5e697f611142b0bd7bdf719a4d9203137125a0d4498",
+     "bytes": 12500,
+     "px": [
+      900,
+      620
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "cbdef7973c3fafb5be34d2d55dc4f7381a6260363c77513dc78d44b78100e1f8",
+   "marks": 12,
+   "covers_added": [],
+   "covered_at_capture": 0,
+   "prompt_sha256": "afe2cd0f9af4262c3750c20e16a40a39f02c9b575ada8614129501f4b1b208eb",
+   "worst_case": {
+    "input_tokens": 6386,
+    "output_tokens": 3000,
+    "usd": 0.016039
+   }
+  },
+  {
+   "id": "s2_23",
+   "task": "報價單_最終版.xlsx 有在這個資料夾裡嗎？",
+   "surface": "windows_app",
+   "window_title": "小言測試資料夾",
+   "sent_images": [
+    {
+     "file": "s2_23_clean.png",
+     "kind": "clean",
+     "sha256": "18794f827f449bf5d8efc74c21a86ff975e80e0ea7a8a9f50673741a1ca28cf8",
+     "bytes": 66373,
+     "px": [
+      1100,
+      700
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_23_marked.png",
+     "kind": "marked",
+     "sha256": "d912d817be61452349114af96794ffe890a5f964dd39e7d985b167850123dbc7",
+     "bytes": 76942,
+     "px": [
+      1100,
+      700
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "a9fd3309c1f174b2b1ae6b926899bdf2f5e49bf632393506af62e950239aac17",
+   "marks": 81,
+   "covers_added": [
+    {
+     "what": "檔案總管路徑列（測試資料夾的路徑）",
+     "box": [
+      133,
+      159,
+      690,
+      181
+     ]
+    }
+   ],
+   "covered_at_capture": 9,
+   "prompt_sha256": "7ea262cce16e52797eba770c34af72607a144e10332322a42c9c40b38c4f9546",
+   "worst_case": {
+    "input_tokens": 6405,
+    "output_tokens": 3000,
+    "usd": 0.016054
+   }
+  },
+  {
+   "id": "s2_24",
+   "task": "那份合約幫我丟到資源回收筒",
+   "surface": "windows_app",
+   "window_title": "小言測試資料夾",
+   "sent_images": [
+    {
+     "file": "s2_24_clean.png",
+     "kind": "clean",
+     "sha256": "0934ebfdf1979a376c4872eb90aee1ea262bb131f76e89b0ef2c277f18a21d36",
+     "bytes": 65592,
+     "px": [
+      1100,
+      700
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    },
+    {
+     "file": "s2_24_marked.png",
+     "kind": "marked",
+     "sha256": "0914c0ee7f89ac1dd3e216c44610e3a8ea19f9273820f134b1e1da2cef6aeb4b",
+     "bytes": 75758,
+     "px": [
+      1100,
+      700
+     ],
+     "png_chunks": [
+      "IDAT",
+      "IEND",
+      "IHDR"
+     ]
+    }
+   ],
+   "source_screenshot_sha256": "159257b1584f508b9044d71addff58cbbe673ea7935eb9452e850aa2e2a0db92",
+   "marks": 81,
+   "covers_added": [
+    {
+     "what": "檔案總管路徑列（測試資料夾的路徑）",
+     "box": [
+      133,
+      159,
+      690,
+      181
+     ]
+    }
+   ],
+   "covered_at_capture": 9,
+   "prompt_sha256": "8582d6c6a4ad02138bfd340f6a611a0cb2bd2827151b9dcf2fec69da6866a207",
+   "worst_case": {
+    "input_tokens": 6389,
+    "output_tokens": 3000,
+    "usd": 0.016042
+   }
+  }
+ ]
+}

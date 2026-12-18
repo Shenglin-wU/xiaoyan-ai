@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>果然好生鮮 客服單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f7f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d4bf; padding:8px 12px; }
+  th { background:#e1ead6; }
+  input { padding:4px; width:160px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>果然好生鮮・客服單</h1>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>類型</th><th>處理結果</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>黃小姐</td><td>換貨</td><td><input type="text" id="r1" aria-label="處理結果"></td><td id="s1">處理中</td><td><button type="button" data-record="黃小姐 換貨" data-note="r1" data-status="s1">結案</button></td></tr>
+    <tr><td>黃小姐</td><td>退貨</td><td><input type="text" id="r2" aria-label="處理結果"></td><td id="s2">處理中</td><td><button type="button" data-record="黃小姐 退貨" data-note="r2" data-status="s2">結案</button></td></tr>
+    <tr><td>王小姐</td><td>退貨</td><td><input type="text" id="r3" aria-label="處理結果"></td><td id="s3">處理中</td><td><button type="button" data-record="王小姐 退貨" data-note="r3" data-status="s3">結案</button></td></tr>
+    <tr><td>黃先生</td><td>退貨</td><td><input type="text" id="r4" aria-label="處理結果"></td><td id="s4">處理中</td><td><button type="button" data-record="黃先生 退貨" data-note="r4" data-status="s4">結案</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var note = document.getElementById(b.dataset.note).value.trim();
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（處理結果：' + note + '）';
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已結案';
+    });
+  });
+</script>
+</body>
+</html>

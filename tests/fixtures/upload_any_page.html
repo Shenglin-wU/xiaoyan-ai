@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>Online editor fixture</title></head>
+<body>
+  <h1>線上剪輯（測試）</h1>
+  <!-- Two pickers, like a real editor: a cover image and the video itself. The image
+       one comes first on purpose -- Playwright ignores accept, so the first input
+       is exactly where a video lands when nothing ranks them. -->
+  <label>封面圖片 <input id="coverInput" type="file" accept="image/*" /></label>
+  <label>影片 <input id="videoInput" type="file" accept="video/*,.mkv" /></label>
+  <label>字幕 <input id="subsInput" type="file" accept=".srt,.vtt" /></label>
+  <div id="cover"></div>
+  <div id="video"></div>
+  <div id="subs"></div>
+  <script>
+    for (const [inputId, outId] of [["coverInput", "cover"], ["videoInput", "video"],
+                                    ["subsInput", "subs"]]) {
+      document.getElementById(inputId).addEventListener("change", (e) => {
+        document.getElementById(outId).textContent =
+          Array.from(e.target.files).map((f) => f.name).join(",");
+      });
+    }
+  </script>
+</body>
+</html>

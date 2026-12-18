@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notification settings — Brightdesk</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#fff; color:#20262e; display:flex; height:100vh; font-size:14px; }
+  .rail { width:58px; background:#f3f4f7; border-right:1px solid #e4e6eb; display:flex; flex-direction:column; align-items:center; padding-top:14px; gap:10px; }
+  .rail button { width:38px; height:38px; border:none; background:none; border-radius:8px; }
+  .rail button.on { background:#e2e8ff; }
+  .menu { width:220px; border-right:1px solid #e4e6eb; padding:22px 14px; box-sizing:border-box; }
+  .menu h3 { font-size:12px; color:#7a8290; text-transform:uppercase; letter-spacing:.06em; margin:0 0 10px 8px; }
+  .menu div { padding:8px 10px; border-radius:6px; color:#3c4450; }
+  .menu div.on { background:#eef1ff; color:#2f45c9; font-weight:600; }
+  .pane { flex:1; padding:30px 44px; position:relative; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .desc { color:#6b7380; margin-bottom:24px; }
+  .grp { border:1px solid #e4e6eb; border-radius:10px; margin-bottom:18px; }
+  .r { display:flex; align-items:center; padding:14px 18px; border-bottom:1px solid #f0f1f4; }
+  .r:last-child { border-bottom:none; }
+  .r .t { flex:1; } .r .t small { display:block; color:#7a8290; margin-top:2px; }
+  .sw { width:38px; height:22px; border-radius:11px; background:#c9ced8; position:relative; }
+  .sw::after { content:""; position:absolute; width:18px; height:18px; border-radius:50%; background:#fff; top:2px; left:2px; }
+  .sw.on { background:#2f45c9; } .sw.on::after { left:18px; }
+  .sel { border:1px solid #cfd4dc; border-radius:6px; padding:6px 10px; }
+  .toast { position:absolute; top:18px; right:26px; background:#1f2937; color:#fff; padding:8px 14px; border-radius:6px; font-size:13px; display:flex; gap:8px; align-items:center; }
+  .act { display:flex; gap:10px; justify-content:flex-end; }
+  .act button { padding:8px 18px; border-radius:6px; border:1px solid #cfd4dc; background:#fff; }
+  .act .p { background:#2f45c9; color:#fff; border-color:#2f45c9; }
+</style>
+</head>
+<body>
+<div class="rail">
+  <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#f5b700"/><circle cx="15" cy="15" r="6" fill="#fff"/></svg>
+  <button><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 9 L10 3 L17 9 V17 H3Z" stroke="#59616e" stroke-width="1.7" fill="none"/></svg></button>
+  <button><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" stroke="#59616e" stroke-width="1.7" fill="none"/><path d="M3 8 H17" stroke="#59616e" stroke-width="1.7"/></svg></button>
+  <button><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5 H17 V14 H8 L4 17 V14 H3Z" stroke="#59616e" stroke-width="1.7" fill="none"/></svg></button>
+  <button class="on" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" stroke="#2f45c9" stroke-width="1.7" fill="none"/><path d="M10 1 V4 M10 16 V19 M1 10 H4 M16 10 H19 M3.6 3.6 L5.7 5.7 M14.3 14.3 L16.4 16.4 M3.6 16.4 L5.7 14.3 M14.3 5.7 L16.4 3.6" stroke="#2f45c9" stroke-width="1.7"/></svg></button>
+</div>
+<div class="menu">
+  <h3>Account</h3>
+  <div>Profile</div><div>Password &amp; security</div><div class="on">Notifications</div><div>Billing</div>
+  <h3 style="margin-top:22px;">Workspace</h3>
+  <div>Members</div><div>Integrations</div>
+</div>
+<div class="pane">
+  <div class="toast"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7 L6 11 L12 3" stroke="#4ade80" stroke-width="2.2" fill="none"/></svg>Saved.</div>
+  <h1>Notifications</h1>
+  <div class="desc">Choose how and when Brightdesk lets you know about new tickets.</div>
+  <div class="grp">
+    <div class="r"><div class="t">Email me when a ticket is assigned to me<small>Sent to dana.okoro@example.test</small></div><div class="sw on"></div></div>
+    <div class="r"><div class="t">Daily summary<small>A digest of open tickets every morning</small></div><div class="sel">8:00 AM ▾</div><div class="sw on" style="margin-left:14px;"></div></div>
+    <div class="r"><div class="t">Customer replies<small>Notify me when a customer replies to my ticket</small></div><div class="sw on"></div></div>
+    <div class="r"><div class="t">Marketing emails<small>Product news and tips</small></div><div class="sw"></div></div>
+  </div>
+  <div class="grp">
+    <div class="r"><div class="t">Desktop notifications<small>Show a pop-up in your browser</small></div><div class="sw"></div></div>
+    <div class="r"><div class="t">Quiet hours<small>Pause notifications between 10 PM and 7 AM</small></div><div class="sw on"></div></div>
+  </div>
+  <div class="act"><button>Cancel</button><button class="p">Save changes</button></div>
+</div>
+</body>
+</html>

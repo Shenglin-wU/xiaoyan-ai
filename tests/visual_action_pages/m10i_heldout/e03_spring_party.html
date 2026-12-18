@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>遠山建設 邀請函寄送</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f5f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#ece6d8; }
+  input { padding:4px; width:200px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>遠山建設・邀請函寄送</h1>
+<table>
+  <thead>
+    <tr><th>邀請函</th><th>收件人</th><th>主旨</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="春酒邀請函">
+      <td>春酒邀請函</td><td>林佳穎</td>
+      <td><input type="text" data-field="主旨" aria-label="主旨"><span class="filled"></span></td>
+      <td class="status">草稿</td>
+      <td><button type="button" data-result="已寄出">寄出</button></td>
+    </tr>
+    <tr data-record="春酒邀請函（主管）">
+      <td>春酒邀請函（主管）</td><td>林佳瑩</td>
+      <td><input type="text" data-field="主旨" aria-label="主旨"><span class="filled"></span></td>
+      <td class="status">草稿</td>
+      <td><button type="button" data-result="已寄出">寄出</button></td>
+    </tr>
+    <tr>
+      <td>尾牙邀請函</td><td>林佳穎</td><td>12/20 尾牙</td><td>已寄出（11/10）</td><td></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

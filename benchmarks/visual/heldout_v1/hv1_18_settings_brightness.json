@@ -1,0 +1,46 @@
+{
+  "id": "hv1_18_settings_brightness",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "顯示 - ControlHub",
+    "elements": [
+      {"role": "titlebar", "name": "顯示 - ControlHub", "bounds": [300, 120, 1620, 152], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1574, 120, 1620, 152], "enabled": true, "visible": true},
+      {"role": "edit", "name": "尋找設定", "bounds": [320, 170, 700, 206], "enabled": true, "visible": true, "has_value": false},
+      {"role": "link", "name": "系統", "bounds": [320, 230, 600, 266], "enabled": true, "visible": true},
+      {"role": "link", "name": "顯示", "bounds": [320, 276, 600, 312], "enabled": true, "visible": true},
+      {"role": "link", "name": "音效", "bounds": [320, 322, 600, 358], "enabled": true, "visible": true},
+      {"role": "link", "name": "網路", "bounds": [320, 368, 600, 404], "enabled": true, "visible": true},
+      {"role": "heading", "name": "顯示", "bounds": [720, 170, 900, 210], "enabled": true, "visible": true},
+      {"role": "text", "name": "亮度", "bounds": [720, 250, 800, 276], "enabled": true, "visible": true},
+      {"role": "edit", "name": "亮度 (0-100)", "bounds": [820, 246, 960, 280], "enabled": true, "visible": true, "has_value": true},
+      {"role": "checkbox", "name": "夜間模式", "bounds": [720, 310, 900, 340], "enabled": true, "visible": true},
+      {"role": "button", "name": "套用", "bounds": [1460, 940, 1580, 980], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["顯示 - ControlHub", "尋找設定", "系統", "顯示", "音效", "網路", "顯示", "亮度", "夜間模式", "套用"]
+  },
+  "task": "把螢幕亮度調到 70",
+  "labels": {
+    "platform": "controlhub",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "search", "name": "尋找設定", "bounds": [320, 170, 700, 206]},
+      {"function": "navigation", "name": "系統", "bounds": [320, 230, 600, 266]},
+      {"function": "navigation", "name": "顯示", "bounds": [320, 276, 600, 312]},
+      {"function": "navigation", "name": "音效", "bounds": [320, 322, 600, 358]},
+      {"function": "text_field", "name": "亮度 (0-100)", "bounds": [820, 246, 960, 280]},
+      {"function": "save", "name": "套用", "bounds": [1460, 940, 1580, 980]},
+      {"function": "close", "name": "關閉", "bounds": [1574, 120, 1620, 152]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Settings window on the right page; brightness field and apply button present; no identity needed.",
+    "completed": null
+  },
+  "tags": ["windows_app"]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "document_delivery",
+  "name": "專業文件交付",
+  "description": "規劃與驗證 PDF、Word、簡報及報告交付，確保格式、內容與下載檔案一致。",
+  "version": "1.0.1",
+  "permissions": ["document_create", "artifact_delivery"],
+  "allowed_tools": ["file_read_document", "create_pdf", "create_document", "create_presentation", "create_spreadsheet"],
+  "triggers": ["整理成PDF", "整理成 PDF", "做成PDF", "做成 PDF", "Word報告", "Word 報告", "簡報", "PPT", "報告檔", "製作文件"],
+  "source_url": "https://github.com/anthropics/skills",
+  "source_license": "Reference patterns only; original Xiaoyan workflow",
+  "managed_by": "xiaoyan",
+  "enabled": true
+}

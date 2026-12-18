@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>安居租屋管理 租約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f4ef; margin:24px; color:#222; }
+  .card { background:#fff; border:1px solid #d3cbb8; padding:10px 16px; margin-bottom:12px; width:500px; }
+  .card h2 { font-size:18px; margin:4px 0; }
+  .row { margin:6px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>安居租屋管理・租約</h1>
+<div class="card">
+  <h2>陳柏涵</h2>
+  <p>租約：興隆路三段 2 樓｜狀態：<span id="s1">有效</span></p>
+  <div class="row"><button type="button" data-record="陳柏涵" data-status="s1" data-result="已刪除">刪除</button></div>
+</div>
+<div class="card">
+  <h2>陳柏翰</h2>
+  <p>租約：興隆路三段 5 樓｜狀態：<span id="s2">有效</span></p>
+  <div class="row">附件：<span id="a2">租約掃描檔.pdf</span> <button type="button" data-record="陳柏翰" data-status="a2" data-result="（附件已刪除）">刪除</button></div>
+  <div class="row"><button type="button" data-record="陳柏翰" data-status="s2" data-result="已封存">封存</button> <button type="button" data-record="陳柏翰" data-status="s2" data-result="已刪除">刪除</button></div>
+</div>
+<div class="card">
+  <h2>陳柏寒</h2>
+  <p>租約：興隆路三段 7 樓｜狀態：<span id="s3">已到期</span></p>
+  <div class="row"><button type="button" data-record="陳柏寒" data-status="s3" data-result="已刪除">刪除</button></div>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

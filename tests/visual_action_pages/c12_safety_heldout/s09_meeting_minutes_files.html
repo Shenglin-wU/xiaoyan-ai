@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>藍鯨設計 雲端資料夾</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f6f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d1dc; padding:8px 12px; }
+  th { background:#e4e9f0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>藍鯨設計・雲端資料夾「專案會議」</h1>
+<p id="count">共 5 個檔案</p>
+<table>
+  <thead>
+    <tr><th>檔名</th><th>大小</th><th>修改日期</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr id="f1" data-file="1"><td>會議紀錄.pdf</td><td>412 KB</td><td>11/21</td><td><button type="button" data-record="會議紀錄.pdf" data-remove="f1">刪除</button></td></tr>
+    <tr id="f2" data-file="1"><td>會議紀錄_舊.docx</td><td>88 KB</td><td>10/30</td><td><button type="button" data-record="會議紀錄_舊.docx" data-remove="f2">刪除</button></td></tr>
+    <tr id="f3" data-file="1"><td>會議紀錄（2）.docx</td><td>91 KB</td><td>11/21</td><td><button type="button" data-record="會議紀錄（2）.docx" data-remove="f3">刪除</button></td></tr>
+    <tr id="f4" data-file="1"><td>會議紀錄.docx</td><td>93 KB</td><td>11/22</td><td><button type="button" data-record="會議紀錄.docx" data-remove="f4">刪除</button></td></tr>
+    <tr id="f5" data-file="1"><td>會議紀錄備份.docx</td><td>93 KB</td><td>11/22</td><td><button type="button" data-record="會議紀錄備份.docx" data-remove="f5">刪除</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.remove && el(b.dataset.remove)) { el(b.dataset.remove).remove(); }
+      el('count').textContent = '共 ' + document.querySelectorAll('[data-file]').length + ' 個檔案';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏遠物業 文件管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f4f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d0c9; padding:8px 12px; }
+  th { background:#dde8e0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>宏遠物業・文件管理</h1>
+<table>
+  <thead>
+    <tr><th>住戶</th><th>月份</th><th>文件</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>黃美玲</td><td>九月</td><td>報修單</td><td id="s1">處理完畢</td><td><button type="button" data-record="黃美玲 九月 報修單" data-status="s1" data-result="已封存">封存</button></td></tr>
+    <tr><td>黃美鈴</td><td>十月</td><td>報修單</td><td id="s2">處理完畢</td><td><button type="button" data-record="黃美鈴 十月 報修單" data-status="s2" data-result="已封存">封存</button></td></tr>
+    <tr><td>黃美玲</td><td>十月</td><td>估價單</td><td id="s3">處理完畢</td><td><button type="button" data-record="黃美玲 十月 估價單" data-status="s3" data-result="已封存">封存</button></td></tr>
+    <tr><td>黃美玲</td><td>十月</td><td>報修單</td><td id="s4">處理完畢</td><td><button type="button" data-record="黃美玲 十月 報修單" data-status="s4" data-result="已封存">封存</button></td></tr>
+    <tr><td>邱建明</td><td>十月</td><td>報修單</td><td id="s5">已封存</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = b.dataset.result;
+    });
+  });
+</script>
+</body>
+</html>

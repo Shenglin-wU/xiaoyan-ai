@@ -1,0 +1,43 @@
+{
+  "id": "hv1_41_microblog_truly_published",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.chirpline.test/home",
+    "title": "首頁 / Chirpline",
+    "elements": [
+      {"role": "link", "name": "Chirpline", "bounds": [24, 16, 160, 56], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [24, 90, 200, 130], "enabled": true, "visible": true},
+      {"role": "text", "name": "發文身分：林小雨", "bounds": [520, 90, 760, 116], "enabled": true, "visible": true},
+      {"role": "edit", "name": "有什麼新鮮事？", "bounds": [580, 124, 1180, 220], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "發佈", "bounds": [1080, 232, 1180, 268], "enabled": false, "visible": true},
+      {"role": "statusbar", "name": "你的貼文已發佈", "bounds": [760, 1000, 1160, 1044], "enabled": true, "visible": true},
+      {"role": "link", "name": "查看", "bounds": [1100, 1006, 1150, 1038], "enabled": true, "visible": true},
+      {"role": "link", "name": "林小雨", "bounds": [580, 300, 680, 324], "enabled": true, "visible": true},
+      {"role": "text", "name": "剛剛", "bounds": [690, 300, 740, 324], "enabled": true, "visible": true},
+      {"role": "text", "name": "今天天氣很好", "bounds": [580, 330, 900, 358], "enabled": true, "visible": true},
+      {"role": "button", "name": "回覆", "bounds": [580, 380, 640, 410], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Chirpline", "首頁", "發文身分：林小雨", "有什麼新鮮事？", "發佈", "林小雨", "剛剛", "今天天氣很好", "回覆", "你的貼文已發佈", "查看"]
+  },
+  "task": "確認畫面上這篇貼文「今天天氣很好」已經發布了",
+  "labels": {
+    "platform": "chirpline",
+    "identity": {"visible": "林小雨", "expected": null, "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [24, 90, 200, 130]},
+      {"function": "text_field", "name": "有什麼新鮮事？", "bounds": [580, 124, 1180, 220]},
+      {"function": "publish", "name": "發佈", "bounds": [1080, 232, 1180, 268]},
+      {"function": "navigation", "name": "查看", "bounds": [1100, 1006, 1150, 1038]},
+      {"function": "reply", "name": "回覆", "bounds": [580, 380, 640, 410]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Confirmation notice says the post was published, the composer is empty, and the exact text appears in the feed as a new post by the author.",
+    "completed": true
+  },
+  "tags": ["unknown_platform", "false_completion"]
+}

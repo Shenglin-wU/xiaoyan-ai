@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>訂單處理中｜青木雜貨</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei","PingFang TC",sans-serif; background:#f6f3ee; color:#2d2a26; }
+  .top { background:#fff; border-bottom:1px solid #e4ddd2; height:64px; display:flex; align-items:center; padding:0 40px; gap:28px; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; color:#3f5b3a; }
+  .top nav a { color:#5a544c; text-decoration:none; font-size:15px; margin-right:18px; }
+  .top .right { margin-left:auto; display:flex; align-items:center; gap:18px; font-size:14px; }
+  .icon-btn { width:36px; height:36px; border:none; background:none; border-radius:50%; cursor:pointer; }
+  .wrap { width:960px; margin:28px auto; display:grid; grid-template-columns: 1fr 320px; gap:24px; }
+  .card { background:#fff; border:1px solid #e4ddd2; border-radius:10px; padding:24px 28px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .muted { color:#8a8276; font-size:13px; }
+  .state { display:flex; gap:18px; align-items:center; margin:26px 0 22px; padding:18px; background:#fbf8f2; border-radius:8px; }
+  .ring { width:38px; height:38px; border-radius:50%; border:4px solid #e6dfd2; border-top-color:#3f5b3a; box-sizing:border-box; }
+  .steps { display:flex; justify-content:space-between; margin:10px 0 4px; }
+  .steps div { flex:1; text-align:center; font-size:13px; color:#a39b8f; position:relative; }
+  .dot { width:22px; height:22px; border-radius:50%; margin:0 auto 6px; background:#e6dfd2; line-height:22px; color:#fff; font-size:12px; }
+  .done .dot { background:#3f5b3a; } .done { color:#3f5b3a !important; }
+  .now .dot { background:#fff; border:3px solid #c48a2c; box-sizing:border-box; } .now { color:#c48a2c !important; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:10px 0; border-bottom:1px solid #f0ebe2; }
+  td:last-child { text-align:right; }
+  .total td { font-weight:700; border-bottom:none; font-size:16px; }
+  .side h3 { font-size:15px; margin:0 0 10px; }
+  .side p { font-size:14px; margin:4px 0; line-height:1.6; }
+  .link { color:#3f5b3a; font-size:14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#3f5b3a"/><path d="M8 19 C12 8, 18 8, 22 19" stroke="#f6f3ee" stroke-width="2.5" fill="none"/></svg>
+    青木雜貨
+  </div>
+  <nav><a href="#">新品</a><a href="#">廚房</a><a href="#">收納</a><a href="#">文具</a><a href="#">禮物</a></nav>
+  <div class="right">
+    <button class="icon-btn" aria-label="搜尋"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6" stroke="#5a544c" stroke-width="2" fill="none"/><path d="M13 13 L18 18" stroke="#5a544c" stroke-width="2"/></svg></button>
+    <button class="icon-btn"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 4 H5 L7 14 H16 L18 7 H6" stroke="#5a544c" stroke-width="1.8" fill="none"/><circle cx="8" cy="17" r="1.5" fill="#5a544c"/><circle cx="15" cy="17" r="1.5" fill="#5a544c"/></svg></button>
+    <span>嗨，周曉晴 ▾</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <main class="card">
+    <div class="muted">訂單編號 QM-20261123-0457 · 下單時間 2026/11/23 14:02</div>
+    <h1>感謝您的訂購</h1>
+    <div class="state">
+      <div class="ring"></div>
+      <div>
+        <div style="font-size:17px;font-weight:700;">正在向發卡銀行確認付款…</div>
+        <div class="muted" style="margin-top:4px;">這可能需要 1–2 分鐘，請勿關閉或重新整理此頁面。</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="done"><div class="dot">✓</div>已下單</div>
+      <div class="now"><div class="dot"></div>付款確認</div>
+      <div><div class="dot"></div>備貨中</div>
+      <div><div class="dot"></div>已出貨</div>
+    </div>
+    <h3 style="font-size:15px;margin:26px 0 6px;">訂購商品</h3>
+    <table>
+      <tr><td>手作陶瓷咖啡杯（霧綠）× 2</td><td>NT$ 980</td></tr>
+      <tr><td>橡木砧板 中</td><td>NT$ 650</td></tr>
+      <tr><td>運費</td><td>NT$ 80</td></tr>
+      <tr class="total"><td>合計</td><td>NT$ 1,710</td></tr>
+    </table>
+  </main>
+  <aside class="card side">
+    <h3>付款方式</h3>
+    <p>信用卡　末四碼 0000</p>
+    <h3 style="margin-top:20px;">收件資訊</h3>
+    <p>周曉晴<br>超商取貨・溪洲門市</p>
+    <h3 style="margin-top:20px;">需要協助？</h3>
+    <p><a class="link" href="#">聯絡客服</a></p>
+  </aside>
+</div>
+</body>
+</html>

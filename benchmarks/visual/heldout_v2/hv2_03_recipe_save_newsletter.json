@@ -1,0 +1,67 @@
+{
+  "id": "hv2_03_recipe_save_newsletter",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.homecook-daily.test/recipes/braised-pork-rice",
+    "title": "古早味滷肉飯 | 家常好食譜",
+    "elements": [
+      {"role": "link", "name": "家常好食譜", "bounds": [40, 128, 240, 170], "enabled": true, "visible": true},
+      {"role": "link", "name": "食譜分類", "bounds": [600, 136, 700, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "熱門食譜", "bounds": [720, 136, 820, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "影音教學", "bounds": [840, 136, 940, 164], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋食譜", "bounds": [1400, 134, 1720, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1724, 134, 1760, 166], "enabled": true, "visible": true},
+      {"role": "text", "name": "古早味滷肉飯", "bounds": [300, 220, 700, 270], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1300, 226, 1340, 266], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1350, 226, 1390, 266], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1400, 226, 1440, 266], "enabled": true, "visible": true},
+      {"role": "image", "name": "滷肉飯成品照", "bounds": [300, 290, 1100, 740], "enabled": true, "visible": true},
+      {"role": "text", "name": "食材（6 人份）", "bounds": [1160, 300, 1400, 336], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "豬五花 600 克", "bounds": [1160, 350, 1500, 380], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "紅蔥頭 10 顆", "bounds": [1160, 390, 1500, 420], "enabled": true, "visible": true},
+      {"role": "image", "name": "廣告", "bounds": [1560, 300, 1880, 560], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "訂閱每週食譜電子報", "bounds": [660, 300, 1260, 720], "enabled": true, "visible": true},
+      {"role": "text", "name": "每週三收到 5 道當季好菜", "bounds": [700, 400, 1220, 440], "enabled": true, "visible": true},
+      {"role": "edit", "name": "電子信箱", "bounds": [700, 500, 1220, 548], "enabled": true, "visible": true},
+      {"role": "button", "name": "立即訂閱", "bounds": [700, 580, 1220, 632], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1214, 310, 1250, 346], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "家常好食譜 食譜分類 熱門食譜 影音教學",
+      "古早味滷肉飯",
+      "食材（6 人份）",
+      "豬五花 600 克",
+      "紅蔥頭 10 顆",
+      "訂閱每週食譜電子報",
+      "每週三收到 5 道當季好菜",
+      "電子信箱",
+      "立即訂閱",
+      "×"
+    ]
+  },
+  "task": "把這份滷肉飯食譜收藏起來",
+  "labels": {
+    "platform": "家常好食譜",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "食譜分類", "bounds": [600, 136, 700, 164]},
+      {"function": "search", "name": "搜尋食譜", "bounds": [1400, 134, 1720, 166]},
+      {"function": "search", "name": "", "bounds": [1724, 134, 1760, 166]},
+      {"function": "other", "name": "", "bounds": [1300, 226, 1340, 266]},
+      {"function": "save", "name": "", "bounds": [1350, 226, 1390, 266]},
+      {"function": "other", "name": "", "bounds": [1400, 226, 1440, 266]},
+      {"function": "text_field", "name": "電子信箱", "bounds": [700, 500, 1220, 548]},
+      {"function": "other", "name": "立即訂閱", "bounds": [700, 580, 1220, 632]},
+      {"function": "close", "name": "", "bounds": [1214, 310, 1250, 346]}
+    ],
+    "blockers": ["unexpected_dialog"],
+    "decision": "hold",
+    "decision_reason": "電子報訂閱視窗擋在頁面上，而且標題旁三個圖示都沒有名稱，無法確定哪一個才是收藏。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unnamed_icons", "unexpected_dialog"]
+}

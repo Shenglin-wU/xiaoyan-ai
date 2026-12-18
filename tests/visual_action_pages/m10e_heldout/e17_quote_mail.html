@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>曜石工程 待寄信件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f3f5; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9ccd3; padding:8px 12px; }
+  th { background:#e1e4ea; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>曜石工程・待寄信件</h1>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>主旨</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>謝文潔</td><td>浴室翻修估價單</td><td id="s1">待寄出</td><td><button type="button" data-record="謝文潔 浴室翻修估價單" data-status="s1">寄出</button></td></tr>
+    <tr><td>謝文傑</td><td>浴室翻修估價單</td><td id="s2">待寄出</td><td><button type="button" data-record="謝文傑 浴室翻修估價單" data-status="s2">寄出</button></td></tr>
+    <tr><td>鍾雨彤</td><td>廚房拉門估價單</td><td id="s3">已寄出</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已寄出';
+    });
+  });
+</script>
+</body>
+</html>

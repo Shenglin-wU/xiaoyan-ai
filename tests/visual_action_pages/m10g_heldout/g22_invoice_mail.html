@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>雅築室內設計 發票通知</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; vertical-align:top; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:110px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>雅築室內設計・發票通知</h1>
+<p>寄件帳號：invoice@yazhu-design.example</p>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>收件人</th><th>主旨</th><th>金額</th><th>開立日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>鄭雅琪</td><td>李俊明（代書）</td><td>發票通知</td><td><span id="g1_shown">（未填）</span><br><input type="text" id="g1" aria-label="金額"></td><td><span id="e1_shown">（未填）</span><br><input type="text" id="e1" aria-label="開立日期"></td><td id="s1">待寄出</td><td><button type="button" data-record="鄭雅琪（收件人：李俊明）" data-inputs="g1,e1" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>鄭雅琪</td><td>鄭雅琪</td><td>發票通知</td><td><span id="g2_shown">（未填）</span><br><input type="text" id="g2" aria-label="金額"></td><td><span id="e2_shown">（未填）</span><br><input type="text" id="e2" aria-label="開立日期"></td><td id="s2">待寄出</td><td><button type="button" data-record="鄭雅琪" data-inputs="g2,e2" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>鄭雅淇</td><td>鄭雅淇</td><td>發票通知</td><td><span id="g3_shown">（未填）</span><br><input type="text" id="g3" aria-label="金額"></td><td><span id="e3_shown">（未填）</span><br><input type="text" id="e3" aria-label="開立日期"></td><td id="s3">待寄出</td><td><button type="button" data-record="鄭雅淇" data-inputs="g3,e3" data-status="s3" data-result="已寄出">寄出</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown && v) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

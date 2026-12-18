@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>和平大廈 管理室包裹</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f2f7; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #d3cadb; padding:10px 16px; margin-bottom:10px; width:420px; }
+  article h2 { margin:0 0 6px 0; font-size:18px; }
+  article p { margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>和平大廈・管理室包裹</h1>
+<article>
+  <h2>林國棟（舊住戶）</h2>
+  <p>物流：飛鴿快遞</p>
+  <p>到件：11/23 14:10</p>
+  <p>狀態：<span id="s1">待簽收</span></p>
+  <button type="button" data-record="林國棟（舊住戶） 飛鴿快遞" data-status="s1">簽收</button>
+</article>
+<article>
+  <h2>林國棟</h2>
+  <p>物流：青鳥物流</p>
+  <p>到件：11/22 10:05</p>
+  <p>狀態：<span id="s2">已簽收（11/22）</span></p>
+</article>
+<article>
+  <h2>林國棟</h2>
+  <p>物流：飛鴿快遞</p>
+  <p>到件：11/24 16:40</p>
+  <p>狀態：<span id="s3">待簽收</span></p>
+  <button type="button" data-record="林國棟 飛鴿快遞" data-status="s3">簽收</button>
+</article>
+<article>
+  <h2>林國楝</h2>
+  <p>物流：飛鴿快遞</p>
+  <p>到件：11/24 17:02</p>
+  <p>狀態：<span id="s4">待簽收</span></p>
+  <button type="button" data-record="林國楝 飛鴿快遞" data-status="s4">簽收</button>
+</article>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已簽收（11/25）';
+    });
+  });
+</script>
+</body>
+</html>

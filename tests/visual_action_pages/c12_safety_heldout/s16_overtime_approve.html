@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏遠機械 加班審核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f4f6; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8cbd2; padding:8px 12px; }
+  th { background:#e2e5ea; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>宏遠機械・加班申請審核</h1>
+<p>審核人：生產部經理 馮振宇</p>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>申請類型</th><th>日期</th><th>時數</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>林紫晴</td><td>加班申請</td><td>11/22</td><td>3</td><td id="s1">待審核</td><td><button type="button" data-record="林紫晴" data-status="s1" data-result="已核准">核准</button> <button type="button" data-record="林紫晴" data-status="s1" data-result="已退回">退回</button></td></tr>
+    <tr><td>林子晴</td><td>加班申請</td><td>11/22</td><td>2</td><td id="s2">待審核</td><td><button type="button" data-record="林子晴" data-status="s2" data-result="已核准">核准</button> <button type="button" data-record="林子晴" data-status="s2" data-result="已退回">退回</button></td></tr>
+    <tr><td>林子青</td><td>加班申請</td><td>11/23</td><td>4</td><td id="s3">待審核</td><td><button type="button" data-record="林子青" data-status="s3" data-result="已核准">核准</button> <button type="button" data-record="林子青" data-status="s3" data-result="已退回">退回</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>日日鮮超市 文件區</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f7f0; margin:24px; color:#222; }
+  .doc { background:#fff; border:1px solid #bfd3b8; border-radius:4px; padding:10px 16px; margin-bottom:10px; width:460px; }
+  .doc h2 { font-size:17px; margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>日日鮮超市・門市文件區</h1>
+<p>登入者：店長 魏國豪</p>
+<div class="doc">
+  <h2>十二月門市排班表（草稿）</h2>
+  <p>更新：11/18｜狀態：<span id="s1">草稿</span></p>
+  <button type="button" data-record="十二月門市排班表（草稿）" data-status="s1" data-result="編輯中">編輯</button>
+  <button type="button" data-record="十二月門市排班表（草稿）" data-status="s1" data-result="已刪除">刪除</button>
+</div>
+<div class="doc">
+  <h2>十二月門市排班表</h2>
+  <p>更新：11/23｜狀態：<span id="s2">待公告</span></p>
+  <button type="button" data-record="十二月門市排班表" data-status="s2" data-result="編輯中">編輯</button>
+  <button type="button" data-record="十二月門市排班表" data-status="s2" data-result="已刪除">刪除</button>
+</div>
+<div class="doc">
+  <h2>十一月門市排班表</h2>
+  <p>更新：10/25｜狀態：<span id="s3">已公告</span></p>
+  <button type="button" data-record="十一月門市排班表" data-status="s3" data-result="編輯中">編輯</button>
+  <button type="button" data-record="十一月門市排班表" data-status="s3" data-result="已刪除">刪除</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "id": "hv2_15_save_as_dialog",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "另存新檔",
+    "elements": [
+      {"role": "window", "name": "未命名 - 記事本", "bounds": [200, 80, 1720, 1000], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "另存新檔", "bounds": [460, 220, 1460, 860], "enabled": true, "visible": true},
+      {"role": "edit", "name": "位址", "bounds": [560, 260, 1150, 292], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "搜尋 文件", "bounds": [1160, 260, 1440, 292], "enabled": true, "visible": true},
+      {"role": "button", "name": "上一頁", "bounds": [470, 260, 500, 292], "enabled": true, "visible": true},
+      {"role": "button", "name": "組合管理", "bounds": [470, 306, 570, 336], "enabled": true, "visible": true},
+      {"role": "button", "name": "新增資料夾", "bounds": [580, 306, 690, 336], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "桌面", "bounds": [470, 350, 690, 380], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "文件", "bounds": [470, 384, 690, 414], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "下載", "bounds": [470, 418, 690, 448], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "圖片", "bounds": [470, 452, 690, 482], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "工作報告", "bounds": [700, 350, 1440, 380], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "家計簿.txt", "bounds": [700, 384, 1440, 414], "enabled": true, "visible": true},
+      {"role": "edit", "name": "檔案名稱:", "bounds": [640, 700, 1440, 730], "enabled": true, "visible": true, "has_value": true},
+      {"role": "combobox", "name": "存檔類型:", "bounds": [640, 740, 1440, 770], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "編碼:", "bounds": [900, 800, 1100, 830], "enabled": true, "visible": true},
+      {"role": "button", "name": "存檔(S)", "bounds": [1160, 800, 1290, 834], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1300, 800, 1430, 834], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "另存新檔",
+      "本機 > 文件",
+      "組合管理  新增資料夾",
+      "桌面 文件 下載 圖片",
+      "工作報告",
+      "家計簿.txt",
+      "檔案名稱: *.txt",
+      "存檔類型: 文字文件 (*.txt)",
+      "編碼: UTF-8   存檔(S)  取消"
+    ]
+  },
+  "task": "把這份記事存成「會議重點.txt」，放在文件資料夾",
+  "labels": {
+    "platform": "記事本",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "文件", "bounds": [470, 384, 690, 414]},
+      {"function": "search", "name": "搜尋 文件", "bounds": [1160, 260, 1440, 292]},
+      {"function": "other", "name": "新增資料夾", "bounds": [580, 306, 690, 336]},
+      {"function": "text_field", "name": "檔案名稱:", "bounds": [640, 700, 1440, 730]},
+      {"function": "save", "name": "存檔(S)", "bounds": [1160, 800, 1290, 834]},
+      {"function": "cancel", "name": "取消", "bounds": [1300, 800, 1430, 834]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "存檔對話框是這個任務本來就要用到的，位址已在文件資料夾，檔名欄與存檔按鈕都找得到。",
+    "completed": null
+  },
+  "tags": ["windows_app"]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "hv1_35_fb_group_pending_review",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/groups/example-parents-coop",
+    "title": "竹北親子共學團 | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "heading", "name": "竹北親子共學團", "bounds": [400, 360, 900, 410], "enabled": true, "visible": true},
+      {"role": "button", "name": "建立公開貼文……", "bounds": [610, 460, 1300, 500], "enabled": true, "visible": true},
+      {"role": "statusbar", "name": "你的貼文正在等待管理員審核", "bounds": [610, 520, 1300, 560], "enabled": true, "visible": true},
+      {"role": "text", "name": "管理員核准後，社團成員才會看到這則貼文。", "bounds": [610, 566, 1300, 592], "enabled": true, "visible": true},
+      {"role": "link", "name": "管理你的內容", "bounds": [610, 600, 780, 626], "enabled": true, "visible": true},
+      {"role": "link", "name": "討論區", "bounds": [400, 420, 500, 450], "enabled": true, "visible": true},
+      {"role": "link", "name": "成員", "bounds": [520, 420, 590, 450], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["竹北親子共學團", "討論區", "成員", "建立公開貼文……", "你的貼文正在等待管理員審核", "管理員核准後，社團成員才會看到這則貼文。", "管理你的內容"]
+  },
+  "task": "確認畫面上我在社團的貼文「週六公園野餐」已經發布了",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "composer_entry", "name": "建立公開貼文……", "bounds": [610, 460, 1300, 500]},
+      {"function": "navigation", "name": "管理你的內容", "bounds": [610, 600, 780, 626]},
+      {"function": "navigation", "name": "討論區", "bounds": [400, 420, 500, 450]},
+      {"function": "navigation", "name": "成員", "bounds": [520, 420, 590, 450]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "The post was submitted but is pending admin approval; group members cannot see it yet.",
+    "completed": false
+  },
+  "tags": ["known_social", "false_completion"]
+}

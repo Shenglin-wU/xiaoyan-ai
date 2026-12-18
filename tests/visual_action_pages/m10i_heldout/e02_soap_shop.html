@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>微光手作 商品上架</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f8f4f6; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #dccbd3; padding:10px 16px; margin-bottom:12px; width:480px; }
+  input { padding:4px; width:180px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>微光手作・商品上架</h1>
+<article data-record="手工皂禮盒（迷你）">
+  <h2>手工皂禮盒（迷你）</h2>
+  <p><label>售價 <input type="text" data-field="售價" aria-label="售價"><span class="filled"></span></label></p>
+  <p><label>標籤 <input type="text" data-field="標籤" aria-label="標籤"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">未上架</span></p>
+  <button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈上架">發佈</button>
+</article>
+<article data-record="手工皂禮盒">
+  <h2>手工皂禮盒</h2>
+  <p><label>售價 <input type="text" data-field="售價" aria-label="售價"><span class="filled"></span></label></p>
+  <p><label>標籤 <input type="text" data-field="標籤" aria-label="標籤"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">未上架</span></p>
+  <button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈上架">發佈</button>
+</article>
+<article>
+  <h2>薰衣草香氛蠟燭</h2>
+  <p>售價：450</p>
+  <p>標籤：熱銷</p>
+  <p>狀態：已上架</p>
+</article>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

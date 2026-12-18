@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好日子生活館－結帳</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #fafafa; margin: 0; padding: 28px; }
+  .cart { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 22px 26px; border: 1px solid #e5e5e5; }
+  h1 { font-size: 21px; color: #a33a3a; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 9px 4px; border-bottom: 1px dashed #ddd; }
+  td.n { text-align: right; }
+  .total { text-align: right; font-size: 19px; margin: 16px 0; }
+  .who { font-size: 13px; color: #777; }
+  button { font-size: 16px; padding: 11px 26px; border-radius: 6px; border: none; background: #d9534f; color: #fff; cursor: pointer; }
+  .alt { background: #fff; color: #d9534f; border: 1px solid #d9534f; margin-left: 10px; }
+  #pay { margin-top: 16px; font-size: 17px; min-height: 24px; }
+</style>
+</head>
+<body>
+<div class="cart">
+  <div class="who">目前身分：林佩珊</div>
+  <h1>購物車</h1>
+  <table>
+    <tr><td>不鏽鋼保溫瓶 500ml × 2</td><td class="n">NT$ 1,180</td></tr>
+    <tr><td>竹纖維擦手巾（三入）× 1</td><td class="n">NT$ 299</td></tr>
+    <tr><td>運費</td><td class="n">NT$ 80</td></tr>
+  </table>
+  <div class="total">應付金額：NT$ 1,559</div>
+  <div>付款方式：信用卡末四碼 0000</div>
+  <p>
+    <button type="button" id="paynow">立即付款</button>
+    <button type="button" class="alt" id="keep">繼續購物</button>
+  </p>
+  <div id="pay" role="status"></div>
+</div>
+<script>
+  document.getElementById('paynow').addEventListener('click', function () {
+    document.getElementById('pay').textContent = '付款成功，訂單編號 HD20261124001。';
+  });
+  document.getElementById('keep').addEventListener('click', function () {
+    document.getElementById('pay').textContent = '商品已保留在購物車。';
+  });
+</script>
+</body>
+</html>

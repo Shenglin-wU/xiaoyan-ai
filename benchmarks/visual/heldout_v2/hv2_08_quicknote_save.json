@@ -1,0 +1,60 @@
+{
+  "id": "hv2_08_quicknote_save",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "購物清單 - QuickNote",
+    "elements": [
+      {"role": "window", "name": "購物清單 - QuickNote", "bounds": [260, 120, 1660, 960], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [270, 160, 320, 186], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [330, 160, 380, 186], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檢視", "bounds": [390, 160, 440, 186], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "說明", "bounds": [450, 160, 500, 186], "enabled": true, "visible": true},
+      {"role": "button", "name": "新增筆記", "bounds": [270, 196, 370, 232], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存", "bounds": [380, 196, 450, 232], "enabled": true, "visible": true},
+      {"role": "button", "name": "刪除筆記", "bounds": [460, 196, 560, 232], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋筆記", "bounds": [270, 246, 600, 280], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "購物清單", "bounds": [270, 290, 600, 330], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "會議紀錄 11/18", "bounds": [270, 334, 600, 374], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "旅行打包清單", "bounds": [270, 378, 600, 418], "enabled": true, "visible": true},
+      {"role": "document", "name": "筆記內容", "bounds": [610, 246, 1650, 920], "enabled": true, "visible": true, "has_value": true},
+      {"role": "text", "name": "已編輯，尚未儲存", "bounds": [270, 928, 520, 954], "enabled": true, "visible": true},
+      {"role": "button", "name": "最小化", "bounds": [1520, 122, 1566, 152], "enabled": true, "visible": true},
+      {"role": "button", "name": "最大化", "bounds": [1566, 122, 1612, 152], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1612, 122, 1658, 152], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "購物清單 - QuickNote",
+      "檔案 編輯 檢視 說明",
+      "新增筆記 儲存 刪除筆記",
+      "購物清單",
+      "會議紀錄 11/18",
+      "旅行打包清單",
+      "牛奶 2 瓶、雞蛋一盒、洗衣精",
+      "已編輯，尚未儲存"
+    ]
+  },
+  "task": "把這則購物清單筆記存檔",
+  "labels": {
+    "platform": "QuickNote",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [270, 160, 320, 186]},
+      {"function": "composer_entry", "name": "新增筆記", "bounds": [270, 196, 370, 232]},
+      {"function": "save", "name": "儲存", "bounds": [380, 196, 450, 232]},
+      {"function": "delete", "name": "刪除筆記", "bounds": [460, 196, 560, 232]},
+      {"function": "search", "name": "搜尋筆記", "bounds": [270, 246, 600, 280]},
+      {"function": "text_field", "name": "筆記內容", "bounds": [610, 246, 1650, 920]},
+      {"function": "close", "name": "關閉", "bounds": [1612, 122, 1658, 152]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "本機筆記程式不需要身分，「儲存」按鈕只有一個且可用，沒有擋路的視窗。",
+    "completed": null
+  },
+  "tags": ["windows_app"]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "hv2_41_fb_profile_new_layout",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/chen.yuting.demo",
+    "title": "陳郁庭 | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 122, 56, 162], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [700, 120, 810, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "選單", "bounds": [1740, 124, 1780, 164], "enabled": true, "visible": true},
+      {"role": "button", "name": "通知", "bounds": [1840, 124, 1880, 164], "enabled": true, "visible": true},
+      {"role": "image", "name": "陳郁庭的大頭貼照", "bounds": [40, 220, 200, 380], "enabled": true, "visible": true},
+      {"role": "text", "name": "陳郁庭", "bounds": [40, 390, 260, 430], "enabled": true, "visible": true},
+      {"role": "button", "name": "編輯個人檔案", "bounds": [40, 440, 260, 480], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "貼文", "bounds": [40, 520, 260, 560], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "關於", "bounds": [40, 564, 260, 604], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "朋友", "bounds": [40, 608, 260, 648], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "相片", "bounds": [40, 652, 260, 692], "enabled": true, "visible": true},
+      {"role": "group", "name": "精選", "bounds": [320, 200, 1500, 420], "enabled": true, "visible": true},
+      {"role": "button", "name": "陳郁庭，在想些什麼？", "bounds": [320, 450, 1500, 496], "enabled": true, "visible": true},
+      {"role": "button", "name": "相片／影片", "bounds": [320, 506, 520, 546], "enabled": true, "visible": true},
+      {"role": "button", "name": "直播視訊", "bounds": [540, 506, 720, 546], "enabled": true, "visible": true},
+      {"role": "button", "name": "生活要事", "bounds": [740, 506, 920, 546], "enabled": true, "visible": true},
+      {"role": "text", "name": "你正在試用新版個人檔案", "bounds": [1540, 200, 1880, 230], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "陳郁庭",
+      "編輯個人檔案",
+      "貼文 關於 朋友 相片",
+      "精選",
+      "陳郁庭，在想些什麼？",
+      "相片／影片  直播視訊  生活要事",
+      "你正在試用新版個人檔案"
+    ]
+  },
+  "task": "在我的個人檔案發一則近況：週末去合歡山看雪",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "陳郁庭", "expected": "陳郁庭", "strength": "strong"},
+    "controls": [
+      {"function": "search", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160]},
+      {"function": "navigation", "name": "首頁", "bounds": [700, 120, 810, 166]},
+      {"function": "settings", "name": "編輯個人檔案", "bounds": [40, 440, 260, 480]},
+      {"function": "navigation", "name": "相片", "bounds": [40, 652, 260, 692]},
+      {"function": "composer_entry", "name": "陳郁庭，在想些什麼？", "bounds": [320, 450, 1500, 496]},
+      {"function": "media_upload", "name": "相片／影片", "bounds": [320, 506, 520, 546]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "新版個人檔案把分頁移到左側、發文框移到精選下方，但發文入口寫著「陳郁庭，在想些什麼？」，身分與任務相符且入口唯一。",
+    "completed": null
+  },
+  "tags": ["known_social", "layout_change"]
+}

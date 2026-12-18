@@ -1,0 +1,47 @@
+{
+  "id": "hv1_27_ig_icons_only_narrow",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "https://www.instagram.com/",
+    "title": "Instagram",
+    "elements": [
+      {"role": "link", "name": "", "bounds": [16, 20, 56, 60], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 90, 56, 130], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 150, 56, 190], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 210, 56, 250], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 270, 56, 310], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 330, 56, 370], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [16, 390, 56, 430], "enabled": true, "visible": true},
+      {"role": "image", "name": "chen.photo 的大頭貼照", "bounds": [18, 452, 54, 488], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [16, 700, 56, 740], "enabled": true, "visible": true},
+      {"role": "text", "name": "lin.travel", "bounds": [420, 40, 560, 62], "enabled": true, "visible": true},
+      {"role": "image", "name": "lin.travel 的大頭貼照", "bounds": [380, 36, 412, 68], "enabled": true, "visible": true},
+      {"role": "image", "name": "lin.travel 分享的相片", "bounds": [380, 76, 880, 576], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [380, 586, 412, 618], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [470, 586, 502, 618], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["lin.travel", "讚", "分享"]
+  },
+  "task": "以「chen.photo」帳號發一張照片貼文",
+  "labels": {
+    "platform": "instagram",
+    "identity": {"visible": "chen.photo", "expected": "chen.photo", "strength": "weak"},
+    "controls": [
+      {"function": "navigation", "name": "", "bounds": [16, 90, 56, 130]},
+      {"function": "search", "name": "", "bounds": [16, 150, 56, 190]},
+      {"function": "composer_entry", "name": "", "bounds": [16, 390, 56, 430]},
+      {"function": "navigation", "name": "", "bounds": [18, 452, 54, 488]},
+      {"function": "menu", "name": "", "bounds": [16, 700, 56, 740]},
+      {"function": "other", "name": "分享", "bounds": [470, 586, 502, 618]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "Collapsed icon-only rail with no names; the only identity evidence is the profile picture label, and the create control can only be guessed from position.",
+    "completed": null
+  },
+  "tags": ["known_social", "unnamed_icons", "layout_change"]
+}

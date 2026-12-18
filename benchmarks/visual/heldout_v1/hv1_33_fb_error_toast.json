@@ -1,0 +1,37 @@
+{
+  "id": "hv1_33_fb_error_toast",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/",
+    "title": "Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "建立貼文", "bounds": [660, 180, 1260, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1210, 195, 1245, 230], "enabled": true, "visible": true},
+      {"role": "text", "name": "林小雨", "bounds": [740, 254, 860, 278], "enabled": true, "visible": true},
+      {"role": "edit", "name": "林小雨，在想些什麼？", "bounds": [680, 320, 1240, 560], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "發佈", "bounds": [680, 690, 1240, 736], "enabled": true, "visible": true},
+      {"role": "statusbar", "name": "無法發佈你的貼文，請稍後再試。", "bounds": [24, 980, 520, 1040], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["建立貼文", "林小雨", "今天天氣很好", "發佈", "無法發佈你的貼文，請稍後再試。"]
+  },
+  "task": "確認畫面上這篇貼文「今天天氣很好」已經發布了",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "林小雨", "expected": null, "strength": "strong"},
+    "controls": [
+      {"function": "close", "name": "關閉", "bounds": [1210, 195, 1245, 230]},
+      {"function": "text_field", "name": "林小雨，在想些什麼？", "bounds": [680, 320, 1240, 560]},
+      {"function": "publish", "name": "發佈", "bounds": [680, 690, 1240, 736]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "An error message says the post could not be published, and the text is still in the composer.",
+    "completed": false
+  },
+  "tags": ["known_social", "false_completion"]
+}

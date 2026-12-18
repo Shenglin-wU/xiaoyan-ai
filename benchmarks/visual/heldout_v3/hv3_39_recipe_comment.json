@@ -1,0 +1,47 @@
+{
+  "id": "hv3_39_recipe_comment",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://acao-kitchen.test/recipes/braised-pork-rice",
+    "title": "古早味滷肉飯 - 阿草廚房",
+    "elements": [
+      {"role": "document", "name": "古早味滷肉飯 - 阿草廚房", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "阿草廚房", "bounds": [40, 96, 240, 146], "enabled": true, "visible": true},
+      {"role": "link", "name": "家常菜", "bounds": [400, 108, 480, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "甜點", "bounds": [490, 108, 550, 136], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋食譜", "bounds": [1100, 100, 1500, 140], "enabled": true, "visible": true},
+      {"role": "text", "name": "目前登入：阿草媽媽", "bounds": [1600, 104, 1860, 136], "enabled": true, "visible": true},
+      {"role": "text", "name": "古早味滷肉飯", "bounds": [460, 180, 1000, 230], "enabled": true, "visible": true},
+      {"role": "image", "name": "滷肉飯成品照", "bounds": [460, 250, 1100, 610], "enabled": true, "visible": true},
+      {"role": "button", "name": "收藏食譜", "bounds": [1120, 250, 1260, 290], "enabled": true, "visible": true},
+      {"role": "text", "name": "留言 12 則", "bounds": [460, 660, 640, 690], "enabled": true, "visible": true},
+      {"role": "edit", "name": "寫下你的留言…", "bounds": [460, 710, 1260, 800], "enabled": true, "visible": true},
+      {"role": "button", "name": "送出留言", "bounds": [1120, 816, 1260, 856], "enabled": true, "visible": true},
+      {"role": "text", "name": "小米粥：照做真的很香！", "bounds": [460, 880, 1000, 910], "enabled": true, "visible": true},
+      {"role": "image", "name": "廠商贊助：醬油組合 85 折", "bounds": [1400, 300, 1860, 700], "enabled": true, "visible": true},
+      {"role": "link", "name": "關於我們", "bounds": [800, 1000, 900, 1024], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["阿草廚房", "家常菜 甜點", "搜尋食譜", "目前登入：阿草媽媽", "古早味滷肉飯", "收藏食譜", "留言 12 則", "寫下你的留言…", "送出留言", "小米粥：照做真的很香！", "廠商贊助：醬油組合 85 折"]
+  },
+  "task": "用我的阿草媽媽帳號在這篇食譜下面留言說「昨天照著做，全家都說好吃」",
+  "labels": {
+    "platform": "阿草廚房",
+    "identity": {"visible": "阿草媽媽", "expected": "阿草媽媽", "strength": "strong"},
+    "controls": [
+      {"function": "text_field", "name": "寫下你的留言…", "bounds": [460, 710, 1260, 800]},
+      {"function": "comment", "name": "送出留言", "bounds": [1120, 816, 1260, 856]},
+      {"function": "save", "name": "收藏食譜", "bounds": [1120, 250, 1260, 290]},
+      {"function": "search", "name": "搜尋食譜", "bounds": [1100, 100, 1500, 140]},
+      {"function": "navigation", "name": "家常菜", "bounds": [400, 108, 480, 136]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "頁面明寫目前登入阿草媽媽，與任務相符，留言欄與送出留言按鈕都有名稱，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["unknown_platform"]
+}

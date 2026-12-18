@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>城市學堂 講座報名表</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f0f3f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c7d0db; padding:8px 12px; }
+  th { background:#dde5ee; }
+  input { padding:4px; width:90px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>城市學堂・講座報名表</h1>
+<table>
+  <thead>
+    <tr><th>講座</th><th>人數上限</th><th>報名截止</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>秋季講座（線上場）</td><td>200<br><input type="text" aria-label="人數上限" data-show="v1"><span class="saved" id="v1"></span></td><td>11/30</td><td id="s1">開放報名</td><td><button type="button" data-record="秋季講座（線上場）" data-status="s1" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>秋季講座</td><td>60<br><input type="text" aria-label="人數上限" data-show="v2"><span class="saved" id="v2"></span></td><td>11/28</td><td id="s2">開放報名</td><td><button type="button" data-record="秋季講座" data-status="s2" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>冬季講座</td><td>60</td><td>12/20</td><td id="s3">籌備中</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

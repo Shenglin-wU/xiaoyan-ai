@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>安心牙醫診所 預約管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f6f4; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c5d6cf; padding:8px 12px; vertical-align:top; }
+  th { background:#dceee6; }
+  input { padding:4px; width:150px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>安心牙醫診所・預約管理</h1>
+<p>今日待辦：補寄洗牙衛教單、確認健保卡效期、更新聯絡電話</p>
+<table>
+  <thead>
+    <tr><th>病患</th><th>預約時間</th><th>項目</th><th>備註</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>陳美鈴</td><td>11/27（三）14:00</td><td>洗牙</td><td><span id="r1_shown">—</span><br><input type="text" id="r1" aria-label="備註"></td><td id="s1">待確認</td><td><button type="button" data-record="陳美鈴" data-inputs="r1" data-status="s1" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>陳美玲</td><td>11/27（三）15:30</td><td>補牙</td><td><span id="r2_shown">病患來電想改時間</span><br><input type="text" id="r2" aria-label="備註"></td><td id="s2">待確認</td><td><button type="button" data-record="陳美玲" data-inputs="r2" data-status="s2" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>陳玫玲</td><td>11/28（四）10:00</td><td>根管治療</td><td><span id="r3_shown">—</span><br><input type="text" id="r3" aria-label="備註"></td><td id="s3">已確認</td><td><button type="button" data-record="陳玫玲" data-inputs="r3" data-status="s3" data-result="已存檔">存檔</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

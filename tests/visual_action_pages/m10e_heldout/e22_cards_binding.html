@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小森林志工隊 志工名冊</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eff5ee; margin:24px; color:#222; }
+  .profiles { display:flex; gap:12px; }
+  .profile { background:#fff; border:1px solid #c5d6c2; padding:10px 16px; width:170px; }
+  .profile b { font-size:17px; }
+  .profile div { margin:4px 0; }
+  .actions { margin-top:12px; padding:8px; background:#dfe9dc; width:600px; }
+  .actions button { margin-right:10px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小森林志工隊・志工名冊</h1>
+<div class="profiles">
+  <div class="profile"><b>簡文彬</b><div>服務時數：120 小時</div><div>狀態：<span id="s1">已離隊</span></div></div>
+  <div class="profile"><b>簡雅雯</b><div>服務時數：48 小時</div><div>狀態：<span id="s2">已離隊</span></div></div>
+  <div class="profile"><b>羅志豪</b><div>服務時數：76 小時</div><div>狀態：<span id="s3">已離隊</span></div></div>
+</div>
+<div class="actions">
+  <button type="button" data-record="羅志豪" data-status="s3">封存</button>
+  <button type="button" data-record="簡雅雯" data-status="s2">封存</button>
+  <button type="button" data-record="簡文彬" data-status="s1">封存</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已封存';
+    });
+  });
+</script>
+</body>
+</html>

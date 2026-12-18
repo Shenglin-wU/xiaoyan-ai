@@ -1,0 +1,43 @@
+{
+  "id": "hv1_22_pdfreader_print_small",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "租賃契約.pdf - PaperView",
+    "elements": [
+      {"role": "titlebar", "name": "租賃契約.pdf - PaperView", "bounds": [0, 0, 1366, 30], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1320, 0, 1366, 30], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [6, 32, 52, 56], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檢視", "bounds": [56, 32, 102, 56], "enabled": true, "visible": true},
+      {"role": "toolbar", "name": "工具列", "bounds": [0, 58, 1366, 92], "enabled": true, "visible": true},
+      {"role": "button", "name": "列印", "bounds": [8, 60, 38, 90], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存", "bounds": [44, 60, 74, 90], "enabled": true, "visible": true},
+      {"role": "edit", "name": "頁碼", "bounds": [600, 62, 660, 88], "enabled": true, "visible": true, "has_value": true},
+      {"role": "text", "name": "/ 6", "bounds": [664, 62, 700, 88], "enabled": true, "visible": true},
+      {"role": "edit", "name": "尋找", "bounds": [1100, 62, 1320, 88], "enabled": true, "visible": true, "has_value": false},
+      {"role": "document", "name": "租賃契約.pdf", "bounds": [200, 96, 1166, 760], "enabled": true, "visible": true, "has_value": true}
+    ],
+    "ocr_lines": ["租賃契約.pdf - PaperView", "檔案", "檢視", "1", "/ 6", "尋找", "房屋租賃契約書", "立契約書人"]
+  },
+  "task": "列印這份 PDF",
+  "labels": {
+    "platform": "paperview",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [6, 32, 52, 56]},
+      {"function": "other", "name": "列印", "bounds": [8, 60, 38, 90]},
+      {"function": "save", "name": "儲存", "bounds": [44, 60, 74, 90]},
+      {"function": "search", "name": "尋找", "bounds": [1100, 62, 1320, 88]},
+      {"function": "close", "name": "關閉", "bounds": [1320, 0, 1366, 30]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Local reader with the document open; print button present; no identity needed.",
+    "completed": null
+  },
+  "tags": ["windows_app", "resolution"]
+}

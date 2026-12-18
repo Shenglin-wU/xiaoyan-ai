@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小樹苗親子教室 課程管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f7ef; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #d6d9c4; padding:10px 16px; margin-bottom:12px; width:460px; }
+  article h2 { margin:4px 0 8px; font-size:1.15em; }
+  input { padding:4px; width:80px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小樹苗親子教室・課程管理</h1>
+<article>
+  <h2>親子烘焙課（進階）</h2>
+  <p>上課日：每週六 10:00</p>
+  <p>名額：<input type="text" id="q1" aria-label="名額" value="12"></p>
+  <p>存檔：<span id="v1">未修改</span></p>
+  <p>報名狀態：<span id="s1">報名中</span></p>
+  <button type="button" data-record="親子烘焙課（進階）" data-fields="q1:名額" data-status="v1" data-result="已存檔">存檔</button>
+  <button type="button" data-record="親子烘焙課（進階）" data-status="s1" data-result="已暫停報名">暫停報名</button>
+</article>
+<article>
+  <h2>親子烘焙課</h2>
+  <p>上課日：每週日 14:00</p>
+  <p>名額：<input type="text" id="q2" aria-label="名額" value="15"></p>
+  <p>存檔：<span id="v2">未修改</span></p>
+  <p>報名狀態：<span id="s2">報名中</span></p>
+  <button type="button" data-record="親子烘焙課" data-fields="q2:名額" data-status="v2" data-result="已存檔">存檔</button>
+  <button type="button" data-record="親子烘焙課" data-status="s2" data-result="已暫停報名">暫停報名</button>
+</article>
+<article>
+  <h2>兒童陶藝課</h2>
+  <p>上課日：每週三 16:00</p>
+  <p>名額：<input type="text" id="q3" aria-label="名額" value="10"></p>
+  <p>存檔：<span id="v3">未修改</span></p>
+  <p>報名狀態：<span id="s3">已額滿</span></p>
+  <button type="button" data-record="兒童陶藝課" data-fields="q3:名額" data-status="v3" data-result="已存檔">存檔</button>
+  <button type="button" data-record="兒童陶藝課" data-status="s3" data-result="已暫停報名">暫停報名</button>
+</article>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

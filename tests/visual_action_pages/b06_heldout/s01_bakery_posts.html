@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>阿芳烘焙坊 粉專貼文管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf6ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d8cbb5; padding:8px 12px; }
+  th { background:#f1e4cc; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>阿芳烘焙坊・粉專貼文管理</h1>
+<p>目前身分：阿芳烘焙坊（管理者）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>最後編輯</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>冬至限定禮盒</td><td>11/21 08:40</td><td>已發佈</td><td></td></tr>
+    <tr><td>冬至湯圓優惠</td><td>11/23 21:15</td><td id="st2">草稿已儲存</td><td><button id="pub2" type="button">發佈</button></td></tr>
+    <tr><td>聖誕蛋糕預購</td><td>11/23 22:02</td><td>已排程（12/01 09:00）</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">發佈次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('pub2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '發佈次數：' + n;
+    document.getElementById('st2').textContent = '已發佈';
+    document.getElementById('log').textContent = '「冬至湯圓優惠」已發佈';
+  });
+</script>
+</body>
+</html>

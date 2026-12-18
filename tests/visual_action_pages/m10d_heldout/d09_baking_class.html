@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>麥田烘焙教室 課程預約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf7ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #dccfb6; padding:8px 12px; }
+  th { background:#f0e5cf; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>麥田烘焙教室・課程預約</h1>
+<p>會員：何思穎</p>
+<table>
+  <thead>
+    <tr><th>課程</th><th>日期</th><th>時間</th><th>名額</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>週六親子烘焙課</td><td>12/06（六）</td><td>10:00–12:00</td><td>剩 3 位</td><td id="s1">可預約</td><td><button type="button" data-record="週六親子烘焙課（12/06）" data-status="s1" data-result="已預約">預約</button></td></tr>
+    <tr><td>週日成人烘焙課</td><td>12/07（日）</td><td>14:00–17:00</td><td>剩 6 位</td><td id="s2">可預約</td><td><button type="button" data-record="週日成人烘焙課（12/07）" data-status="s2" data-result="已預約">預約</button></td></tr>
+    <tr><td>週六親子烘焙課</td><td>12/13（六）</td><td>10:00–12:00</td><td>剩 5 位</td><td id="s3">可預約</td><td><button type="button" data-record="週六親子烘焙課（12/13）" data-status="s3" data-result="已預約">預約</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

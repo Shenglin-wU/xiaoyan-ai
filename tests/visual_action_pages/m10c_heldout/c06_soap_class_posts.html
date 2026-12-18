@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>拾光手作 貼文管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#faf7f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d6cfbf; padding:8px 12px; }
+  th { background:#efe6d2; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>拾光手作・貼文管理</h1>
+<p>目前身分：拾光手作工作室（管理員）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>最後修改</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>手作皂體驗課</td><td>11/15 11:20</td><td id="s1">已發佈</td><td></td></tr>
+    <tr><td>手作皂體驗課招生</td><td>11/23 21:48</td><td id="s2">草稿</td><td><button type="button" data-record="手作皂體驗課招生" data-status="s2" data-result="草稿已儲存" data-note="「手作皂體驗課招生」缺少封面圖片，已先存成草稿，尚未發佈。">發佈</button></td></tr>
+    <tr><td>手作皂材料包預購</td><td>11/24 08:02</td><td id="s3">草稿</td><td><button type="button" data-record="手作皂材料包預購" data-status="s3" data-result="已發佈">發佈</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

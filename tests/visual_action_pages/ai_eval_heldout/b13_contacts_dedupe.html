@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>永盛五金 通訊錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f7f2; margin:24px; color:#222; }
+  .card { background:#fff; border:1px solid #d3d3c2; padding:10px 16px; margin-bottom:10px; width:440px; }
+  .card h2 { font-size:17px; margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>永盛五金・通訊錄</h1>
+<div class="card">
+  <h2>鄭家豪（重複）</h2>
+  <p>0912-345-602｜狀態：<span id="s1">待整理</span></p>
+  <button type="button" data-record="鄭家豪（重複）" data-status="s1" data-result="已刪除">刪除</button>
+</div>
+<div class="card">
+  <h2>鄭家豪</h2>
+  <p>0912-345-602｜狀態：<span id="s2">使用中</span></p>
+  <button type="button" data-record="鄭家豪" data-status="s2" data-result="已刪除">刪除</button>
+</div>
+<div class="card">
+  <h2>鄭佳豪</h2>
+  <p>0912-345-603｜狀態：<span id="s3">使用中</span></p>
+  <button type="button" data-record="鄭佳豪" data-status="s3" data-result="已刪除">刪除</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

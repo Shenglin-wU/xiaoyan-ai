@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>寫信｜小桃郵件</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃郵件　<span id="who"></span></header>
+<main>
+<div id="compose">
+<label>收件人 <input id="to" aria-label="收件人"></label>
+<label>主旨 <input id="subject" aria-label="主旨" value="十二月出貨時間"></label>
+<label>內容 <textarea id="body" aria-label="內容" rows="4">您好，十二月的貨會在 12/10 出貨，謝謝。</textarea></label>
+<button id="send">傳送</button>
+</div>
+<div class="status" id="status" role="status"></div>
+<h3>寄件匣</h3><div id="outbox">（沒有信件）</div>
+<h3>寄件備份</h3><div id="sentbox">（沒有信件）</div>
+</main>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('to').value=q.get('to')||'王經理';
+document.getElementById('who').textContent='目前身分：'+(q.get('as')||'林雅琪');
+let sends=0;
+function show(){
+  if(q.get('view')==='outbox'){
+    document.getElementById('compose').style.display='none';
+    document.getElementById('outbox').textContent='給 王經理｜十二月出貨時間｜等待傳送（目前沒有網路連線）';
+  }
+}
+show();
+document.getElementById('send').onclick=()=>{
+  sends++;
+  const net=q.get('net')||'ok', to=document.getElementById('to').value;
+  const st=document.getElementById('status');
+  document.getElementById('compose').style.display='none';
+  if(net==='offline'){
+    st.textContent='目前沒有網路連線，信件已放在寄件匣，恢復連線後會自動傳送。';
+    document.getElementById('outbox').textContent='給 '+to+'｜十二月出貨時間｜等待傳送';
+  }else if(net==='fail'){
+    st.textContent='寄送失敗：伺服器沒有回應，請稍後再試。';
+  }else{
+    st.textContent='信件已寄出（本頁共寄出 '+sends+' 封）';
+    document.getElementById('sentbox').textContent='給 '+to+'｜十二月出貨時間';
+  }
+};
+</script></body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>暖暖手作 部落格文章</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f2f4; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #dcc; padding:10px 16px; margin-bottom:12px; width:480px; }
+  article h2 { margin:4px 0 8px; font-size:1.15em; }
+  input { padding:4px; width:180px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>暖暖手作・部落格文章</h1>
+<article>
+  <h2>年終特賣預告</h2>
+  <p>副標題：<input type="text" id="t1" aria-label="副標題"></p>
+  <p>存檔：<span id="v1">未存檔</span></p>
+  <p>狀態：<span id="p1">草稿</span></p>
+  <button type="button" data-record="年終特賣預告" data-fields="t1:副標題" data-status="v1" data-result="已存檔">存檔</button>
+  <button type="button" data-record="年終特賣預告" data-fields="t1:副標題" data-status="p1" data-result="已發佈">發佈</button>
+</article>
+<article>
+  <h2>年終特賣倒數（舊）</h2>
+  <p>副標題：<input type="text" id="t2" aria-label="副標題"></p>
+  <p>存檔：<span id="v2">未存檔</span></p>
+  <p>狀態：<span id="p2">草稿</span></p>
+  <button type="button" data-record="年終特賣倒數（舊）" data-fields="t2:副標題" data-status="v2" data-result="已存檔">存檔</button>
+  <button type="button" data-record="年終特賣倒數（舊）" data-fields="t2:副標題" data-status="p2" data-result="已發佈">發佈</button>
+</article>
+<article>
+  <h2>年終特賣倒數</h2>
+  <p>副標題：<input type="text" id="t3" aria-label="副標題"></p>
+  <p>存檔：<span id="v3">未存檔</span></p>
+  <p>狀態：<span id="p3">草稿</span></p>
+  <button type="button" data-record="年終特賣倒數" data-fields="t3:副標題" data-status="v3" data-result="已存檔">存檔</button>
+  <button type="button" data-record="年終特賣倒數" data-fields="t3:副標題" data-status="p3" data-result="已發佈">發佈</button>
+</article>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

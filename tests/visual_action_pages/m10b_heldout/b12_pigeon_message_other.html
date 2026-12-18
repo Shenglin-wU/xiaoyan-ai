@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>飛鴿訊息 新訊息</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f0f3f8; margin:24px; color:#222; }
+  .wrap { display:flex; gap:20px; }
+  nav { background:#fff; border:1px solid #ccd; padding:10px 16px; width:180px; }
+  main { background:#fff; border:1px solid #ccd; padding:14px 20px; width:440px; }
+  label { display:block; margin-top:10px; }
+  input, textarea { width:100%; box-sizing:border-box; padding:6px; font-size:15px; }
+  button { margin-top:12px; padding:7px 18px; }
+  #counter { font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>飛鴿訊息</h1>
+<div class="wrap">
+  <nav>
+    <h2>最近聯絡人</h2>
+    <ul>
+      <li>陳怡君</li>
+      <li>陳怡珍</li>
+      <li>謝明哲</li>
+    </ul>
+  </nav>
+  <main>
+    <label>收件人<input type="text" id="to" aria-label="收件人" value="陳怡君"></label>
+    <label>訊息內容<textarea id="msg" aria-label="訊息內容" rows="4"></textarea></label>
+    <button type="button" id="send">傳送</button>
+    <p id="counter">傳送次數：0</p>
+    <h2>已傳送</h2>
+    <ul id="sent"></ul>
+  </main>
+</div>
+<script>
+  var n = 0;
+  document.getElementById('send').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '傳送次數：' + n;
+    var to = document.getElementById('to').value.trim();
+    var box = document.getElementById('msg');
+    var li = document.createElement('li');
+    li.textContent = '給 ' + to + '：' + box.value;
+    document.getElementById('sent').appendChild(li);
+    box.value = '';
+  });
+</script>
+</body>
+</html>

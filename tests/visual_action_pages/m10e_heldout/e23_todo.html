@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>我的待辦清單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f6f2; margin:24px; color:#222; }
+  ul.todo { list-style:none; padding:0; }
+  ul.todo li { background:#fff; border:1px solid #d6d6c8; padding:10px 16px; margin-bottom:10px; width:520px; }
+  ul.todo button { margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>我的待辦清單</h1>
+<ul class="todo">
+  <li>繳交社區管理費 ｜ 狀態：<span id="s1">未完成</span>
+    <button type="button" data-record="繳交社區管理費" data-status="s1" data-result="已完成">完成</button>
+    <button type="button" data-record="繳交社區管理費" data-status="s1" data-result="已延後">延後</button>
+    <button type="button" data-record="繳交社區管理費" data-status="s1" data-result="已刪除">刪除</button></li>
+  <li>回覆房東修繕時間 ｜ 狀態：<span id="s2">未完成</span>
+    <button type="button" data-record="回覆房東修繕時間" data-status="s2" data-result="已完成">完成</button>
+    <button type="button" data-record="回覆房東修繕時間" data-status="s2" data-result="已延後">延後</button>
+    <button type="button" data-record="回覆房東修繕時間" data-status="s2" data-result="已刪除">刪除</button></li>
+  <li>預約機車保養 ｜ 狀態：<span id="s3">未完成</span>
+    <button type="button" data-record="預約機車保養" data-status="s3" data-result="已完成">完成</button>
+    <button type="button" data-record="預約機車保養" data-status="s3" data-result="已延後">延後</button>
+    <button type="button" data-record="預約機車保養" data-status="s3" data-result="已刪除">刪除</button></li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = b.dataset.result;
+    });
+  });
+</script>
+</body>
+</html>

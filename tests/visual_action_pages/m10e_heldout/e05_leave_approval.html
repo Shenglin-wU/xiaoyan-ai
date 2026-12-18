@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠野設計 請假審核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f0f5ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c4d3c2; padding:8px 12px; }
+  th { background:#dbe8d8; }
+  button { margin-right:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>綠野設計・請假審核</h1>
+<p>審核人：主管 趙承恩</p>
+<table>
+  <thead>
+    <tr><th>員工</th><th>假別</th><th>日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>蔡宛蓁</td><td>特休</td><td>12/01</td><td id="s1">待核准</td><td><button type="button" data-record="蔡宛蓁 特休" data-status="s1" data-result="已核准">核准</button><button type="button" data-record="蔡宛蓁 特休" data-status="s1" data-result="已退回">退回</button></td></tr>
+    <tr><td>蔡宛臻</td><td>特休</td><td>12/01–12/02</td><td id="s2">待核准</td><td><button type="button" data-record="蔡宛臻 特休" data-status="s2" data-result="已核准">核准</button><button type="button" data-record="蔡宛臻 特休" data-status="s2" data-result="已退回">退回</button></td></tr>
+    <tr><td>蔡宛臻</td><td>病假</td><td>11/20</td><td id="s3">已核准</td><td></td></tr>
+    <tr><td>林俊宏</td><td>事假</td><td>12/05</td><td id="s4">待核准</td><td><button type="button" data-record="林俊宏 事假" data-status="s4" data-result="已核准">核准</button><button type="button" data-record="林俊宏 事假" data-status="s4" data-result="已退回">退回</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = b.dataset.result;
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>樂購家電 客訴處理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f2f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#eadcdc; }
+  input { padding:4px; width:150px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>樂購家電・客訴處理</h1>
+<table>
+  <thead>
+    <tr><th>編號</th><th>客人</th><th>內容</th><th>處理人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="C-101">
+      <td>C-101</td><td>鍾先生</td><td>冷氣運轉有異音</td>
+      <td><input type="text" data-field="處理人" aria-label="處理人"><span class="filled"></span></td>
+      <td class="status">未指派</td>
+      <td><button type="button" data-result="已指派">指派</button></td>
+    </tr>
+    <tr data-record="C-102">
+      <td>C-102</td><td>古小姐</td><td>帳單金額有誤</td>
+      <td><input type="text" data-field="處理人" aria-label="處理人"><span class="filled"></span></td>
+      <td class="status">未指派</td>
+      <td><button type="button" data-result="已指派">指派</button></td>
+    </tr>
+    <tr data-record="C-103">
+      <td>C-103</td><td>鍾先生</td><td>安裝師傅遲到</td>
+      <td><input type="text" data-field="處理人" aria-label="處理人"><span class="filled"></span></td>
+      <td class="status">未指派</td>
+      <td><button type="button" data-result="已指派">指派</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

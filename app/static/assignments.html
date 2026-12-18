@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小言 長期任務</title>
+<style>
+:root{--bg:#F5F3EC;--card:#fff;--ink:#2B2B2B;--sub:#6B6B6B;--blue:#3B6FE0;--line:#E6E1D4;
+  --ok:#0B6B47;--okbg:#DDF7EA;--warn:#7A4B00;--warnbg:#FFF1D2;--bad:#9B1C1C;--badbg:#FDE2E2;--grey:#EEF0F4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:15px}
+.ribbon{background:#FFE7A3;color:#5A3B00;text-align:center;padding:8px 12px;font-weight:700;font-size:13px}
+header{max-width:1180px;margin:0 auto;padding:20px 16px 8px;display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+h1{font-size:22px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 10px}
+textarea,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;background:#fff}
+textarea{min-height:64px;resize:vertical}
+button{font:inherit;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:7px 12px;cursor:pointer}
+button.main{background:var(--blue);color:#fff}
+button.danger{border-color:#C53030;color:#C53030}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips button{font-size:13px;padding:4px 10px;border-color:var(--line);color:var(--sub)}
+.msg{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F1F6FF;display:none;line-height:1.6}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.p-active,.p-published,.p-ready{background:var(--okbg);color:var(--ok)}
+.p-paused,.p-needs_approval,.p-held{background:var(--warnbg);color:var(--warn)}
+.p-stopped,.p-expired,.p-cancelled,.p-rejected{background:var(--grey);color:#4B4F5C}
+.p-failed,.p-uncertain{background:var(--badbg);color:var(--bad)}
+.meta{color:var(--sub);font-size:13px;line-height:1.7}
+.draft{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.draft pre{white-space:pre-wrap;font-family:inherit;margin:6px 0;background:#FAFAF7;padding:8px;border-radius:8px}
+.unverified{background:var(--badbg);color:var(--bad);padding:2px 6px;border-radius:6px;font-size:13px;display:inline-block;margin:2px 0}
+.hist{font-size:13px;color:var(--sub);border-top:1px dashed var(--line);padding:5px 0}
+.feed{border-left:3px solid var(--blue);padding:6px 10px;margin:6px 0;background:#FAFAF7;border-radius:6px;font-size:13px;white-space:pre-wrap}
+details summary{cursor:pointer;color:var(--blue);margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:13px;color:var(--sub)}
+.w-template{background:var(--grey);color:#4B4F5C}
+.w-sim{background:#EFE6FF;color:#5B2BB5}
+.w-ai{background:#DCE8FF;color:#1D4FB8}
+.plan{background:#F7F5EE;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:13px;line-height:1.7}
+.warn{background:var(--warnbg);color:var(--warn);padding:2px 6px;border-radius:6px;font-size:13px;display:inline-block;margin:2px 0}
+.thumb{max-width:160px;max-height:120px;border-radius:8px;border:1px solid var(--line);margin:4px 6px 0 0}
+.mem{font-size:13px;line-height:1.7}
+.mem b{color:var(--ink)}
+.tag{display:inline-block;background:#F1F6FF;border-radius:999px;padding:1px 8px;margin:2px;font-size:12px}
+.budget-num{font-size:20px;font-weight:800}
+.mem,.hist,.plan,.meta{overflow-wrap:anywhere}
+.src-simulated{background:#EFE6FF;color:#5B2BB5}
+.src-manual{background:#DCE8FF;color:#1D4FB8}
+.src-verified{background:var(--okbg);color:var(--ok)}
+.perf-table{width:100%;border-collapse:collapse;font-size:13px}
+.perf-table th,.perf-table td{border-top:1px dashed var(--line);padding:5px 4px;text-align:left;vertical-align:top}
+.perf-table th{color:var(--sub);font-weight:600;white-space:nowrap}
+.perf-table .nw,.perf-table .pill{white-space:nowrap}
+.perf-good{color:var(--ok);font-weight:700}
+.perf-low{color:var(--bad);font-weight:700}
+.sugg{border-left:3px solid var(--blue);background:#FAFAF7;border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px;line-height:1.7}
+.sugg.applied{border-color:var(--ok)}
+.perf-form input{width:84px}
+</style>
+</head>
+<body>
+<div class="ribbon">第 3 階段預覽（M0–M8-A）：AI 編輯只有「模擬」（本機替身，不是真的模型）；只會發到「這台電腦上的模擬平台」，不會碰到真的社群帳號。撰寫是「模擬 AI」，沒有呼叫真的 AI、不花錢。研究台只讀你授權的公開來源，找主題用的是規則比對，不是 AI。素材只從你核准的資料夾讀取，不會改動原始檔案。成效數字是模擬或你輸入的，沒有讀取真的平台。</div>
+<header><div class="mark">言</div><div><h1>小言 長期任務</h1><div class="meta">交代一次，小言每天照你核准的範圍做；隨時可以暫停、恢復、修改或永久停止。</div></div></header>
+<div class="wrap">
+<main>
+  <section class="card">
+    <h2>用一句話交代</h2>
+    <textarea id="say" placeholder="例如：幫我經營 FB 粉專「好宅日常」，每天早上九點發一篇看屋小技巧、社區生活，給想買房的小家庭看，語氣親切，不要提政治"></textarea>
+    <div class="row" style="margin-top:8px"><button class="main" onclick="say()">送出</button>
+      <span class="chips row" id="examples"></span></div>
+    <div class="msg" id="sayMsg"></div>
+  </section>
+  <section id="list"></section>
+</main>
+<aside>
+  <section class="card">
+    <h2>測試工具</h2>
+    <div class="meta">排程器每分鐘會自己檢查一次。想馬上看結果，或測「時間到了」「晚了兩小時」，用下面的按鈕。</div>
+    <div class="row" style="margin-top:8px"><button class="main" onclick="tick()">立即執行一次排程</button>
+      <button onclick="simulateDays()">快轉 7 天（模擬時間）</button></div>
+    <div style="margin-top:10px"><label>假裝現在是（台灣時間）</label>
+      <div class="row"><input type="datetime-local" id="at" style="flex:1"><button onclick="tick(true)">用這個時間執行</button></div></div>
+    <details><summary>怎麼測「重新開機後還記得」</summary>
+      <div class="meta">關掉預覽視窗（停止預覽），再雙擊預覽啟動檔打開。所有長期任務、草稿、紀錄都會還在；發到一半被中斷的那篇不會重發。</div></details>
+  </section>
+  <section class="card"><h2>AI 預算</h2><div id="budget" class="meta"></div></section>
+  <section class="card"><h2>模擬平台</h2><div class="meta" id="platformNote"></div><div id="platforms"></div></section>
+  <section class="card"><h2>模擬平台上的貼文</h2><div id="feed" class="meta">還沒有</div></section>
+  <section class="card"><h2>通知</h2><div id="notices" class="meta">還沒有</div></section>
+</aside>
+</div>
+<script>
+const NAMES={facebook:'Facebook',threads:'Threads（脆）',instagram:'Instagram',youtube:'YouTube',tiktok:'TikTok'};
+const ST={active:'執行中',paused:'暫停中',stopped:'已永久停止'};
+let S={status_names:{}}; let pending=null;
+const EXAMPLES=['幫我經營 FB 粉專「好宅日常」，每天早上九點發一篇看屋小技巧、社區生活，給想買房的小家庭看，語氣親切，不要提政治',
+ '幫我經營脆，每週一三五下午三點分享生活','幫我經營 IG「好宅日常」，每天晚上七點發社區生活，語氣溫暖','暫停好宅日常','恢復好宅日常','好宅日常改成每天晚上八點','語氣改成正式一點',
+ '好宅日常可以自動發','長期任務的狀況','永久停止好宅日常'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=(iso)=>{if(!iso)return'';const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const ts=(sec)=>t(new Date(sec*1000).toISOString());
+async function api(path,body){const r=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok){alert(j.detail||'沒有成功');return null}return j}
+function showMsg(text,confirmable){const m=document.getElementById('sayMsg');m.style.display='block';
+  m.innerHTML=esc(text)+(confirmable?' <button class="main" onclick="confirmSay()">確定</button> <button onclick="cancelSay()">先不要</button>':'')}
+async function say(){const text=document.getElementById('say').value.trim();if(!text)return;
+  const r=await api('/api/assignments/say',{text});if(!r)return;pending=r.needs_confirmation?text:null;showMsg(r.message,!!r.needs_confirmation);render(r.overview)}
+async function confirmSay(){if(!pending)return;const r=await api('/api/assignments/say',{text:pending,confirm:true});pending=null;if(r){showMsg(r.message);render(r.overview)}}
+function cancelSay(){pending=null;showMsg('好，沒有變更。')}
+async function act(id,action,body){if(action==='stop'&&!confirm('確定要永久停止嗎？停止後不會再準備或發文，紀錄會保留。'))return;
+  if(action==='approve'&&!confirm('確定讓這個任務自動發布？檢查通過的貼文到時間就直接發（第 1 階段只發到模擬平台）。查不到根據、缺素材、不安全的內容仍會先給你看。'))return;
+  const r=await api(`/api/assignments/${id}/${action}`,body||{});if(r)render(r.overview)}
+async function draftAct(id,action){const box=document.getElementById('txt-'+id);let body=action==='approve'&&box?{text:box.value}:{};
+  if(action==='reject'||action==='redo'){const why=prompt(action==='reject'?'為什麼退回？（會記在這個帳號的編輯記憶，之後不寫類似的；可以空白）':'想怎麼改？（可以空白）','');if(why===null)return;body={reason:why}}
+  const r=await api(`/api/assignments/drafts/${id}/${action}`,body);if(r)render(r.overview)}
+async function memAct(id,action,inputId){const el=inputId?document.getElementById(inputId):null;const text=el?el.value.trim():inputId===null?arguments[3]:'';
+  if(el&&!text)return;const r=await api(`/api/assignments/${id}/memory/${action}`,{text:text||''});if(r){if(el)el.value='';render(r.overview)}}
+async function simulateDays(){if(!confirm('用模擬時間快轉 7 天：每個時間點都會準備草稿、到時間就發（只發到模擬平台；不會替你核准）。要繼續嗎？'))return;
+  const r=await api('/api/assignments/simulate-days',{days:7});if(r){render(r.overview);const x=r.totals;
+  showMsg(`快轉 ${r.days} 天：準備 ${x.prepared} 篇、發出 ${x.published} 篇、跳過 ${x.skipped} 篇、等你審核 ${x.held} 篇、沒發出 ${x.failed} 篇。沒核准的草稿會留著等你。`)}}
+async function saveBudget(enable){const v=k=>document.getElementById('b-'+k).value.trim();
+  const body={daily_usd:parseFloat(v('daily')||'0'),monthly_usd:parseFloat(v('monthly')||'0'),provider:v('provider'),model:v('model')};
+  if(enable!==undefined)body.real_ai_enabled=enable;
+  let r=await api('/api/assignments/budget',body);if(!r)return;
+  if(r.needs_confirmation){if(!confirm(r.message))return;r=await api('/api/assignments/budget',{...body,confirm:true});if(!r)return}
+  showMsg(r.message||'已儲存。');render(r.overview)}
+async function usageChecked(){const r=await api('/api/assignments/budget',{usage_checked:true});if(r)render(r.overview)}
+async function tick(useAt){const at=useAt?document.getElementById('at').value:null;if(useAt&&!at){alert('先選一個時間');return}
+  const r=await api('/api/assignments/tick',{at});if(r){render(r.overview);const x=r.result||{};
+  showMsg(`排程執行完：準備 ${(x.prepared||[]).length} 篇、發出 ${(x.published||[]).length} 篇、跳過 ${(x.skipped||[]).length} 篇、等你審核 ${(x.held||[]).length} 篇、沒發出 ${(x.failed||[]).length} 篇。`)}}
+async function setCond(p,v){const r=await api(`/api/assignments/platforms/${p}/condition`,{condition:v});if(r)render(r.overview)}
+async function unpause(p){if(!confirm('確定要解除這個平台的自動操作暫停嗎？請先確認帳號沒有問題。'))return;const r=await api(`/api/assignments/platforms/${p}/resume`,{});if(r)render(r.overview)}
+async function saveEdit(id){const v=k=>document.getElementById(`e-${k}-${id}`).value.trim();const list=k=>v(k)?v(k).split(/[、,，\n]/).map(s=>s.trim()).filter(Boolean):[];
+  await act(id,'edit',{times:list('times'),topics:list('topics'),audience:v('audience'),style:v('style'),avoid:list('avoid'),media_folders:list('media'),source_folder:v('source'),
+   goal:v('goal'),instructions:v('instructions'),writer:v('writer')})}
+const TESTS={unverified:'下一篇草稿會加入一句查不到來源的統計數字（測試用）。',unsafe:'下一篇草稿會加入一句不安全的保證獲利說法（測試用）。',
+ ai_fail:'下一次撰寫時，模擬的 AI 服務會失敗（測試用）。',ai_generic:'下一篇會出現制式 AI 開場和「留言+1」（測試用）。',
+ ai_invented_source:'下一篇會引用一個沒給過的來源和數字（測試用）。'};
+async function testNext(id,kind){await act(id,'edit',{test_next:kind});showMsg(TESTS[kind]||'')}
+function writerPill(d){const w=d.writer||d.writer_attempted||'';const cls=w==='simulated_ai'?'w-sim':w==='ai'?'w-ai':'w-template';
+  const text=d.writer_label||(w==='simulated'||w==='template'?'範本撰寫（沒有用 AI）':w);return w?`<span class="pill ${cls}">${esc(text)}</span>`:''}
+function notesSent(a){const n=(a.feedback_sent||0),s=(a.styles_sent||0);if(!n&&!s)return'';
+  return `<br>這次的撰寫指示帶了你的 ${n} 則意見、${s} 項從修改學到的喜好${a.simulated?'（模擬 AI 只會照「喜好」調整，不會照「意見」改寫；真的 AI 才會讀你的意見）':''}`}
+function aiMeta(d){const a=d.ai||{};if(!a.provider)return'';
+  if(a.simulated)return `<div class="meta">模擬請求：約 ${a.input_tokens} 個輸入 token、${a.output_tokens} 個輸出 token；沒有花錢${a.would_cost!=null?`（換成真的模型估計約 US$${Number(a.would_cost).toFixed(5)}）`:''}${notesSent(a)}</div>`;
+  if(a.stand_in)return `<div class="meta">本機替身請求（不是真的 AI，沒有花錢）：${a.input_tokens} 輸入／${a.output_tokens} 輸出 token，替身記帳 US$${Number(a.usd).toFixed(5)}${notesSent(a)}</div>`;
+  return `<div class="meta">AI 用量：${a.input_tokens} 輸入／${a.output_tokens} 輸出 token，${a.estimated?'估計':'實際'}費用 US$${Number(a.usd).toFixed(5)}${notesSent(a)}</div>`}
+function planHtml(d){const p=d.plan||{};if(!p.topic&&!p.why)return'';
+  return `<div class="plan">${p.topic?`<b>今天的規劃：</b>${esc(p.subject||p.topic)}<br>${(p.reasons||[]).map(esc).join('<br>')}`:`<b>規劃：</b>${esc(p.why||'')}`}
+   ${(p.excluded||[]).length?`<details><summary>沒選的（${p.excluded.length}）</summary>${p.excluded.map(x=>`${esc(x.subject)}：${esc(x.why)}`).join('<br>')}</details>`:''}
+   ${d.media_reason?`<br><b>素材：</b>${esc(d.media_reason)}`:''}</div>`}
+function mediaHtml(d,aid){return (d.media||[]).map(m=>/\.(mp4|mov|m4v)$/i.test(m)?`<span class="tag">🎬 ${esc(m.split(/[\\/]/).pop())}</span>`
+  :`<img class="thumb" alt="${esc(m.split(/[\\/]/).pop())}" src="/api/assignments/${aid}/media?path=${encodeURIComponent(m)}">`).join('')}
+function draftHtml(d){const waiting=['ready','needs_approval','held'].includes(d.status);
+  return `<div class="draft"><div class="row"><b>${t(d.slot)}</b><span class="pill p-${d.status}">${esc(S.status_names[d.status]||d.status)}</span>
+  ${writerPill(d)}${d.edited_by_owner?'<span class="meta">你修改過</span>':''}${d.approved_by_simulation?'<span class="meta">模擬測試核准（不算你的同意）</span>':''}${d.replaced?'<span class="meta">已要求重寫</span>':''}</div>
+  ${planHtml(d)}
+  ${d.hold_reason&&!(d.warnings||[]).length?`<div class="meta">原因：${esc(d.hold_reason)}</div>`:''}
+  ${(d.warnings||[]).map(w=>`<div class="warn">${esc(w)}</div>`).join('')}
+  ${(d.unverified||[]).map(c=>`<div class="unverified">要你確認的事實：${esc(c)}</div>`).join('')}
+  ${d.title?`<div class="meta"><b>標題：</b>${esc(d.title)}</div>`:''}
+  ${d.text?(waiting?`<textarea id="txt-${d.id}">${esc(d.text)}</textarea>`:`<pre>${esc(d.text)}</pre>`):''}
+  ${mediaHtml(d,d.assignment_id)}
+  ${d.media_request?`<div class="warn">需要你提供素材：${esc(d.media_request)}</div>`:''}
+  ${(d.media_candidates||[]).length||(d.media_unsuitable||[]).length?`<details><summary>為什麼選這個素材</summary>
+    ${(d.media_candidates||[]).map((c,i)=>`<div class="hist">${i===0&&(d.media||[]).length?'<b>選了</b> ':''}${esc(c.name)}（${c.score} 分）：${esc((c.reasons||[]).join('；'))}</div>`).join('')}
+    ${(d.media_unsuitable||[]).map(u=>`<div class="hist">不適合：${esc(u.name)}：${esc(u.why)}</div>`).join('')}</details>`:''}
+  ${d.media_first_use?'<div class="meta">這篇用的素材是第一次使用，要你核准這篇（核准後同一個檔案就不用再問）</div>':''}
+  ${d.freshness?`<div class="meta">時效：${esc(d.freshness.status_zh)}（${esc(d.freshness.why)}）</div>`:''}
+  ${d.blocked_before_publish?'<div class="unverified">發布前的檢查把這篇停下來了（原因在上面），沒有發出</div>':''}
+  ${(d.sources||[]).length?`<div class="meta">根據：${(d.sources||[]).map(s=>s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title)).join('、')}</div>`:''}
+  ${(d.plan||{}).research?'<div class="meta">主題來自研究台（規則比對，不是 AI 理解）；文中的事實只能用上面這些出處</div>':''}
+  ${aiMeta(d)}
+  ${d.reject_reason?`<div class="meta">退回原因：${esc(d.reject_reason)}</div>`:''}
+  ${d.expired_note?`<div class="meta">${esc(d.expired_note)}</div>`:''}
+  ${d.result?`<div class="meta">結果：${esc(d.result)}</div>`:''}
+  ${d.proposal&&d.status==='held'&&((d.plan||{}).calendar||{}).category?`<div class="row"><button class="main" onclick="approveCat(${d.assignment_id},'${esc(d.plan.calendar.category)}','${d.id}')">同意這類主題並寫這篇</button></div>`:''}
+  ${waiting?`<div class="row">${d.text?`<button class="main" onclick="draftAct('${d.id}','approve')">核准這篇（可先修改上面的文字）</button>`:''}<button onclick="draftAct('${d.id}','redo')">重寫一篇</button><button class="danger" onclick="draftAct('${d.id}','reject')">退回，不發</button></div>`:''}</div>`}
+function memHtml(a){const m=a.editorial||{};
+  return `<details><summary>這個帳號的編輯記憶（只屬於這個帳號）</summary><div class="mem">
+   <b>發過的主題：</b>${(m.published||[]).map(e=>`<span class="tag">${esc((e.slot||'').slice(5,10))} ${esc(e.topic)}（${esc(e.angle)}）</span>`).join('')||'還沒有'}<br>
+   <b>退回過的：</b>${(m.rejected||[]).map(e=>`<span class="tag">${esc(e.topic)}（${esc(e.angle)}）${e.reason?'：'+esc(e.reason):''}</span>`).join('')||'沒有'}<br>
+   <b>從你的修改學到的喜好：</b>${(m.styles||[]).map(s=>`<span class="tag">${esc(s)} <a href="#" onclick="memAct(${a.id},'forget-style',null,'${esc(s)}');return false">✕</a></span>`).join('')||'還沒有'}<br>
+   <b>你的意見：</b>${(m.feedback||[]).map(f=>`<span class="tag">${esc(f.text)}</span>`).join('')||'沒有'}
+   <span style="font-size:12px">（意見會寫進每一篇的撰寫指示，只有真的 AI 會照著改寫；模擬 AI 看不出變化）</span><br>
+   <b>以後避開：</b>${(m.avoid||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join('')||'沒有'}<br>
+   <b>素材使用次數：</b>${Object.entries(m.media_used||{}).map(([p,v])=>`<span class="tag">${esc(p.split(/[\\/]/).pop())} ×${v.count}</span>`).join('')||'還沒有'}
+   <div class="row" style="margin-top:6px"><input id="fb-${a.id}" placeholder="對文字的意見，例如：少用驚嘆號、多講社區生活" style="flex:1"><button onclick="memAct(${a.id},'feedback','fb-${a.id}')">記下</button></div>
+   <div class="row" style="margin-top:6px"><input id="av-${a.id}" placeholder="以後不要寫的主題" style="flex:1"><button onclick="memAct(${a.id},'avoid','av-${a.id}')">記下</button></div></div></details>`}
+function budgetHtml(b){const s=b.settings||{},sp=b.spent||{},e=b.estimate||{},sim=b.simulated||{};
+  const on=s.real_ai_enabled;
+  return `<div><span class="pill ${on?'p-failed':'p-active'}">${on?'真的 AI 撰寫：已開啟（會花錢）':'真的 AI 撰寫：關閉（預設，不花錢）'}</span></div>
+   ${s.usage_unverified?`<div class="unverified">上一次真的 AI 請求沒有回報用量，已停止再發請求。<button onclick="usageChecked()">我看過了</button></div>`:''}
+   <div style="margin-top:8px">今天實際花費 <span class="budget-num">US$${Number(sp.today||0).toFixed(4)}</span>／上限 US$${Number(s.daily_usd||0).toFixed(2)}<br>
+   本月實際花費 <span class="budget-num">US$${Number(sp.month||0).toFixed(4)}</span>／上限 US$${Number(s.monthly_usd||0).toFixed(2)}</div>
+   <div style="margin-top:6px">模擬 AI 請求：${sim.requests||0} 次（${sim.input_tokens||0} 輸入／${sim.output_tokens||0} 輸出 token，沒有花錢）</div>
+   ${(b.stand_in||{}).requests?`<div style="margin-top:6px">本機替身請求：${b.stand_in.requests} 次（測試真的 AI 路徑用，不是真的花費；替身記帳 US$${Number(b.stand_in.usd).toFixed(5)}）</div>`:''}
+   <div style="margin-top:6px"><b>估計</b>（${esc(e.model_basis||e.model||'—')}）：${e.per_post_usd!=null?`一篇約 US$${Number(e.per_post_usd).toFixed(5)}，每天一篇一個月約 US$${Number(e.per_month_one_a_day_usd).toFixed(3)}`:esc(e.basis||'')}<br><span style="font-size:12px">${e.per_post_usd!=null?esc(e.basis):''}</span></div>
+   ${e.reserve_usd!=null?`<div style="margin-top:6px"><b>每次請求先預留</b>約 US$${Number(e.reserve_usd).toFixed(4)}（輸入約 ${e.avg_input_tokens} ＋ 輸出上限 ${e.reserve_output_tokens} token 的最壞情況）。<br><span style="font-size:12px">送出前是拿「已用＋這筆預留」和上限比，所以上限設很小時能寫的篇數會比看起來少；實際只收真的用量。</span></div>`:''}
+   <details><summary>預算設定</summary><div class="grid2">
+    <div><label>每日上限（美元）</label><input id="b-daily" value="${s.daily_usd||0}"></div>
+    <div><label>每月上限（美元）</label><input id="b-monthly" value="${s.monthly_usd||0}"></div>
+    <div><label>AI 服務</label><input id="b-provider" value="${esc(s.provider||'')}" placeholder="例如 gemini"></div>
+    <div><label>模型（固定，不會自動換）</label><input id="b-model" value="${esc(s.model||'')}" placeholder="例如 gemini-3.8-flash"></div></div>
+    <div class="row" style="margin-top:8px"><button onclick="saveBudget()">儲存上限</button>
+     ${on?`<button class="danger" onclick="saveBudget(false)">關閉真的 AI</button>`:`<button onclick="saveBudget(true)">開啟真的 AI 撰寫…</button>`}</div>
+    <div style="font-size:12px;margin-top:6px">價格查不到、沒設上限、預算用完、或模型被換掉，都不會發出請求，草稿會停下來給你看。</div></details>
+   <details><summary>最近的請求紀錄</summary>${(b.recent||[]).map(r=>`<div class="hist">${ts(r.at)}　${r.simulated?'模擬':r.stand_in?'本機替身':'真的'}｜${esc(r.model)}｜${r.input_tokens}/${r.output_tokens} token｜US$${Number(r.usd).toFixed(5)}${r.estimated?'（估計）':''}</div>`).join('')||'還沒有'}</details>`}
+const REL_CLS={official:'p-active',authorized:'p-active',news:'p-paused',lead:'p-stopped',low_quality:'p-failed'};
+const TOPIC_CLS={ready:'p-active',needs_review:'p-paused',rejected:'p-stopped'};
+async function rAct(id,path,body){let r=await api(`/api/assignments/${id}/research/${path}`,body||{});if(!r)return;
+  if(r.needs_confirmation){if(!confirm(r.message))return;r=await api(`/api/assignments/${id}/research/${path}`,{...(body||{}),confirm:true});if(!r)return}
+  if(r.result&&r.result.run){const x=r.result.run,c=r.result.changes||{};showMsg(`收集完：新資料 ${x.new_items} 則、外部請求 ${(x.requests||[]).length} 次。主題：新出現 ${(c.new||[]).length}、消失 ${(c.gone||[]).length}、狀態改變 ${(c.changed||[]).length}。`)}
+  else if(r.message&&!r.ok)showMsg(r.message);
+  render(r.overview)}
+async function addSource(id,approve){const v=k=>document.getElementById(`rs-${k}-${id}`).value.trim();if(!v('target'))return;
+  await rAct(id,'sources',{kind:v('kind'),target:v('target'),pillar:v('pillar'),approve});}
+async function savePillars(id){const raw=document.getElementById(`rp-${id}`).value;
+  const pillars=raw.split(/[、\n]/).map(s=>s.trim()).filter(Boolean).map(s=>{const [n,k]=s.split(/[:：]/);return {name:n.trim(),keywords:(k||'').split(/[\/／,，]/).map(x=>x.trim()).filter(Boolean)}});
+  await rAct(id,'settings',{pillars})}
+function topicHtml(t){const ex=t.explain||{};
+  return `<div class="draft"><div class="row"><b>${esc(t.title)}</b><span class="pill ${TOPIC_CLS[t.status]||''}">${esc(t.status_zh)}</span>
+   <span class="pill w-template">規則比對（沒有用 AI）</span>${t.pillar?`<span class="tag">主軸：${esc(t.pillar)}</span>`:''}</div>
+   ${t.rejected_reason?`<div class="warn">不採用：${esc(t.rejected_reason)}</div>`:''}
+   ${(t.review_reasons||[]).map(x=>`<div class="unverified">要你看過：${esc(x)}</div>`).join('')}
+   <div class="plan"><b>帳號目標：</b>${esc(ex.goal)}<br><b>讀者：</b>${esc(ex.audience)}<br><b>界線：</b>${esc(ex.boundaries)}<br>
+    <b>發文紀錄：</b>${esc(ex.history)}<br><b>證據：</b>${esc(ex.evidence)}</div>
+   <details><summary>這個主題用到的資料（${(t.item_titles||[]).length}）</summary>${(t.item_titles||[]).map(x=>`<div class="hist">${esc(x)}</div>`).join('')}</details></div>`}
+function itemHtml(i){return `<div class="hist"><span class="pill ${REL_CLS[i.reliability]||''}">${esc(i.reliability_zh)}</span>
+  <a href="${esc(i.final_url||i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a><br>
+  來源：${esc(i.publisher||'—')}｜發布：${esc(i.published_at||'日期不明')}｜讀取：${ts(i.retrieved_at)}
+  ${(i.flags_zh||[]).map(f=>`<span class="tag">${esc(f)}</span>`).join('')}
+  <div style="color:var(--ink);margin-top:2px">摘錄：${esc(i.excerpt)}</div></div>`}
+const KIND_ZH={news:'時事',occasion:'節日',evergreen:'常青',owner:'你指定'};
+const CAL_CLS={owner:'p-active',prepared:'w-ai',locked:'p-paused',tentative:'w-template',empty:'p-failed'};
+async function calAct(id,action,body){const r=await api(`/api/assignments/${id}/calendar/${action}`,body||{});if(r)render(r.overview)}
+async function ownerTopic(id,slot){const t=prompt('這個時段要寫什麼主題？（小言之後不會改它）','');if(!t)return;calAct(id,'owner',{slot,text:t})}
+async function approveCat(id,cat,draftId){if(!confirm(`同意「${cat.replace('|','」的「')}」這一類主題？之後同一類的主題就會照常撰寫（發布仍照你設定的核准方式）。`))return;calAct(id,'approve-category',{category:cat,draft_id:draftId||''})}
+function partsHtml(parts){return (parts||[]).map(p=>`<div class="hist">${esc(p.name)} ${p.points}/${p.weight}：${esc(p.why)}</div>`).join('')}
+function calendarHtml(a){const r=a.research||{},id=a.id,approved=new Set([...(r.categories||{}).approved||[],...(r.categories||{}).simulated||[]]);const mx=r.calendar_mix||{},ru=r.rules||{};
+  return `<div style="margin-top:8px"><b>一週行事曆</b>${r.calendar_planned_at?'（'+ts(r.calendar_planned_at)+' 排的）':''} <button onclick="calAct(${id},'plan',{})">重排（不連網）</button></div>
+   <div class="meta">24 小時內的格子鎖定不換；更遠的格子先暫定，有高出 ${ru.replace_margin||15} 分以上的主題才換；你指定的不會動。同主軸不連續、時事最多一半、每週至少一篇常青。
+    這一週：時事 ${mx.news||0}、節日 ${mx.occasion||0}、常青 ${mx.evergreen||0}、空 ${mx.empty||0}、同主軸連續 ${mx.same_pillar_in_a_row||0}、重複 ${mx.duplicate_topics||0}</div>
+   ${(r.calendar||[]).map(e=>`<div class="hist"><b>${t(e.slot)}</b> <span class="pill ${CAL_CLS[e.state]||''}">${esc(e.state_zh||e.state)}</span>
+     ${e.kind?`<span class="tag">${esc(KIND_ZH[e.kind]||e.kind)}</span>`:''}${e.pillar?`<span class="tag">主軸：${esc(e.pillar)}</span>`:''}
+     ${e.proposal&&!approved.has(e.category)?`<span class="pill p-paused">提案：新類別，等你同意</span> <button onclick="approveCat(${id},'${esc(e.category)}')">同意這類主題</button>`:''}
+     <br>${esc(e.title||'（沒有主題）')}${e.score!=null?`　<b>${e.score} 分</b>`:''}<br><span>${esc(e.why||'')}</span>
+     ${(e.parts||[]).length?`<details><summary>分數怎麼來</summary>${partsHtml(e.parts)}</details>`:''}
+     <div class="row">${e.state==='owner'?`<button onclick="calAct(${id},'clear',{slot:'${e.slot}'})">交回給小言排</button>`:(e.state!=='prepared'?`<button onclick="ownerTopic(${id},'${e.slot}')">我來指定主題</button>`:'')}</div></div>`).join('')||'<div class="meta">還沒有排（開啟研究台後按「重排」）</div>'}
+   <div style="margin-top:6px"><b>提案</b>（新類別的主題：你同意這一類之前，不會排進行事曆、也不會寫）</div>
+   ${(r.proposals||[]).map(p=>`<div class="hist"><span class="pill p-paused">提案</span> <span class="tag">${esc(KIND_ZH[p.kind]||p.kind)}</span>
+     ${esc(p.title)}　<b>${p.score} 分</b><br>類別：${esc((p.category||'').replace('|','的'))}
+     <button onclick="approveCat(${id},'${esc(p.category)}')">同意這類主題</button>
+     <details><summary>為什麼提這個</summary>${Object.values(p.explain||{}).map(x=>`<div class="hist">${esc(x)}</div>`).join('')}${partsHtml(p.parts)}</details></div>`).join('')||'<div class="meta">目前沒有提案</div>'}
+   <details><summary>行事曆的變更紀錄（${(r.calendar_changes||[]).length}）</summary>${(r.calendar_changes||[]).map(x=>`<div class="hist">${esc(x)}</div>`).join('')||'還沒有'}</details>
+   <details><summary>候選主題的分數（前 ${(r.scored||[]).length} 名，規則計分）</summary>
+    <div class="meta">權重：${Object.entries(r.weights||{}).map(([k,w])=>esc((r.weight_names||{})[k]||k)+' '+w).join('、')}（總分 100）</div>
+    ${(r.scored||[]).map(c=>`<div class="hist"><b>${c.score.total} 分</b> <span class="tag">${esc(KIND_ZH[c.kind]||c.kind)}</span> ${esc(c.title)}
+     ${c.kind!=='evergreen'&&!approved.has(c.category)?`<span class="tag">新類別：${esc(c.category.replace('|','的'))}</span>`:''}
+     <details><summary>分數怎麼來</summary>${partsHtml(c.score.parts)}</details></div>`).join('')||'還沒有'}</details>
+   <div class="meta">同意過的主題類別：${[...approved].map(c=>`<span class="tag">${esc(c.replace('|','的'))}${((r.categories||{}).simulated||[]).includes(c)?'（模擬）':''}</span>`).join('')||'還沒有（你設定的主軸寫常青題不用另外同意）'}</div>`}
+function researchHtml(a){const r=a.research||{},id=a.id,tp=r.topics||[];
+  const groups=[['ready','可以規劃'],['needs_review','要你看過（資料不足、過時、矛盾、無法查證或敏感）'],['rejected','不採用（不相關、碰到界線、重複）']];
+  const last=(r.runs||[])[0];const ch=r.changes;
+  return `<details${r.configured?' open':''}><summary>研究台：自己找資料、找主題（M1–M2）</summary><div class="mem">
+   <div class="row"><span class="pill ${r.enabled?'p-active':'p-stopped'}">${r.enabled?'研究台開啟：規劃時先用研究找到的主題':'研究台關閉：只用你給的主題輪替'}</span>
+    <button onclick="rAct(${id},'settings',{enabled:${!r.enabled}})">${r.enabled?'關閉研究台':'開啟研究台'}</button>
+    <span class="pill ${r.auto_collect?'p-paused':'p-stopped'}">${r.auto_collect?'每天自己收集一次':'不會自己收集（要按「立即收集」）'}</span>
+    <button onclick="rAct(${id},'settings',{auto_collect:${!r.auto_collect}})">${r.auto_collect?'關閉每天自動收集':'開啟每天自動收集'}</button></div>
+   <div class="row" style="margin-top:6px"><button class="main" onclick="rAct(${id},'collect',{})">立即收集（會連到已授權的網站）</button>
+    <button onclick="rAct(${id},'rediscover',{})">重新找主題（不連網）</button></div>
+   <div style="margin-top:8px"><b>帳號主軸</b>（找主題時比對這些詞；「主軸：關鍵字/關鍵字」，用、分開）
+    <div class="row"><input id="rp-${id}" style="flex:1" value="${esc((r.pillars||[]).map(p=>p.name+((p.keywords||[]).length?'：'+p.keywords.join('/'):'')).join('、'))}"><button onclick="savePillars(${id})">儲存主軸</button></div></div>
+   <div style="margin-top:8px"><b>授權的來源</b>（只讀這些；沒授權的不會讀）</div>
+   ${(r.sources||[]).map(s=>{const st=s.state||{};return `<div class="hist"><span class="pill ${s.approved?'p-active':'p-paused'}">${s.approved?'已授權':'還沒授權'}</span>
+     <b>${esc(s.name)}</b>（${esc(s.kind_zh)}${s.official?'，官方':''}${s.pillar?'，主軸：'+esc(s.pillar):''}）<br>${esc(s.url)}
+     <br>${st.last_ok?'上次讀到：'+ts(st.last_ok)+'，新資料 '+(st.last_new||0)+' 則':'還沒讀過'}${st.fail_days?'；連續 '+st.fail_days+' 天讀不到（'+esc(st.last_error||'')+'）':''}${st.paused?'；<b>已暫停</b>：'+esc(st.paused_reason||''):''}
+     <div class="row">${s.approved?`<button onclick="rAct(${id},'sources/${s.id}/revoke',{})">收回授權</button>`:`<button onclick="rAct(${id},'sources/${s.id}/approve',{})">授權讀取…</button>`}
+     ${st.paused?`<button onclick="rAct(${id},'sources/${s.id}/resume',{})">解除暫停</button>`:''}<button class="danger" onclick="rAct(${id},'sources/${s.id}/remove',{})">移除</button></div></div>`}).join('')||'<div class="meta">還沒有來源</div>'}
+   <div class="grid2" style="margin-top:6px"><div><label>種類</label><select id="rs-kind-${id}"><option value="news">新聞主題（Google 新聞 RSS）</option><option value="feed">網站的 RSS／Atom 網址</option><option value="page">一個公開網頁</option></select></div>
+    <div><label>主題或網址</label><input id="rs-target-${id}" placeholder="例如：居家節能，或 https://…/rss.xml"></div>
+    <div><label>屬於哪個主軸（可空白）</label><input id="rs-pillar-${id}"></div>
+    <div class="row" style="align-items:end"><button onclick="addSource(${id},false)">加入</button><button class="main" onclick="addSource(${id},true)">加入並授權…</button></div></div>
+   <details><summary>收集到的資料（${(r.items||[]).length}）</summary>${(r.items||[]).map(itemHtml).join('')||'還沒有'}</details>
+   ${r.enabled?calendarHtml(a):''}
+   ${r.enabled?blockedNewsHtml(a):''}
+   <div style="margin-top:8px"><b>從收集的資料找到的時事主題</b>${r.topics_at?'（'+ts(r.topics_at)+' 找的）':''}</div>
+   <div class="plan">${esc(r.method_note||'')}</div>
+   ${ch?`<div class="meta">和上一次比：新出現 ${(ch.new||[]).map(x=>'「'+esc(x)+'」').join('')||'沒有'}；消失 ${(ch.gone||[]).map(x=>'「'+esc(x)+'」').join('')||'沒有'}；狀態改變 ${(ch.changed||[]).map(esc).join('；')||'沒有'}</div>`:''}
+   ${groups.map(([k,n])=>{const xs=tp.filter(t=>t.status===k);return `<details${k!=='rejected'&&xs.length?' open':''}><summary>${n}（${xs.length}）</summary>${xs.map(topicHtml).join('')||'<div class="meta">沒有</div>'}</details>`}).join('')}
+   <details><summary>規則能做的 vs 要 AI 才做得到的</summary><div class="grid2"><div><b>這次用的規則（不用 AI、不花錢）</b>${((r.rule_vs_ai||{}).rules_do||[]).map(x=>`<div>・${esc(x)}</div>`).join('')}</div>
+    <div><b>要 AI 才做得到（這次沒有做）</b>${((r.rule_vs_ai||{}).ai_needed||[]).map(x=>`<div>・${esc(x)}</div>`).join('')}</div></div></details>
+   <details><summary>上一次收集的外部請求（${last?(last.requests||[]).length:0}）</summary>
+    ${last?`<div class="meta">識別名稱：${esc(r.user_agent)}；同一網站至少隔 ${r.min_gap_s} 秒</div>`+(last.results||[]).map(x=>`<div class="hist">${esc(x.name)}：${x.ok?'讀到，新 '+x.new+' 則、重複 '+x.seen+' 則':'沒讀到（'+esc(x.why)+'）'}</div>`).join('')
+     +(last.requests||[]).map(q=>`<div class="hist">${ts(q.at)}　${esc(q.host)}${esc(q.path)}　${esc(q.purpose)}　${esc(q.status)}${q.error?'（'+esc(q.error)+'）':''}</div>`).join(''):'還沒有收集過'}</details>
+  </div></details>`}
+async function permAct(id,action,kind,scope,mode){let body={kind,scope:scope||'',mode:mode||''};
+  let r=await api(`/api/assignments/${id}/permissions/${action}`,body);if(!r)return;
+  if(r.needs_confirmation){if(!confirm(r.message))return;r=await api(`/api/assignments/${id}/permissions/${action}`,{...body,confirm:true});if(!r)return}
+  render(r.overview)}
+async function mediaAct(id,action,body){let r=await api(`/api/assignments/${id}/media/${action}`,body||{});if(!r)return;
+  if(r.needs_confirmation){if(!confirm(r.message))return;r=await api(`/api/assignments/${id}/media/${action}`,{...(body||{}),confirm:true});if(!r)return}
+  if(r.result&&r.result.files!=null)showMsg(`素材庫掃描完：${r.result.files} 個檔案，新的 ${r.result.new}、有變動 ${r.result.changed}、不見了 ${r.result.missing}、有問題 ${r.result.problems}。原始檔案都沒有被移動或修改。`);
+  render(r.overview)}
+async function addFolder(id){const f=document.getElementById(`mf-${id}`).value.trim();if(!f)return;
+  const mode=document.getElementById(`mm-${id}`).value;await mediaAct(id,'add-folder',{folder:f,mode})}
+const ACT_ZH={grant:'同意',revoke:'收回',pause:'暫停',resume:'恢復',stop:'永久停止',approve_draft:'核准一篇',reject_draft:'退回一篇',
+ suggest:'建議',dismiss_suggestion:'先不要',block_before_publish:'發布前擋下',migrate:'轉入舊設定'};
+function permHtml(a){const p=a.permissions||{},id=a.id;const kinds={category:'主題類別',auto_publish:'自動發布',media_folder:'素材資料夾',media_block:'不要用的素材'};
+  return `<details><summary>權限與授權紀錄（這個帳號可以做什麼）</summary><div class="mem">
+   <div class="meta">每一項都記著是誰、什麼時候同意的。「模擬測試」的同意只用在這台電腦的模擬平台，不算你的同意；小言只會「建議」擴大權限，不會自己加。</div>
+   ${(p.suggestions||[]).map(s=>`<div class="warn">建議：${esc(s.why)}，要不要讓這一類自動發布？
+     <button onclick="permAct(${id},'grant','auto_publish','${esc(s.scope)}')">同意</button> <button onclick="permAct(${id},'dismiss','auto_publish','${esc(s.scope)}')">先不要</button></div>`).join('')}
+   <b>目前的授權：</b>${(p.grants||[]).map(g=>`<div class="hist"><span class="pill ${g.counts_as_owner?'p-active':'w-sim'}">${esc(g.source_zh)}</span>
+     <b>${esc(kinds[g.kind]||g.kind)}</b> ${esc((g.scope||'整個帳號').replace('|','的'))}${g.mode?`（${g.mode==='auto'?'任何檔案都可直接用':'第一次用的檔案要你核准那一篇'}）`:''}　${ts(g.at)}
+     <button class="danger" onclick="permAct(${id},'revoke','${g.kind}','${esc(g.scope).replace(/\\/g,'\\\\')}')">收回</button></div>`).join('')||'<div class="meta">還沒有任何授權（每篇都會先給你看）</div>'}
+   <details><summary>收回過的（${(p.revoked||[]).length}）</summary>${(p.revoked||[]).map(g=>`<div class="hist">${esc(kinds[g.kind]||g.kind)} ${esc((g.scope||'整個帳號').replace('|','的'))}：${ts(g.revoked_at)} 由${esc((g.revoked_by==='automatic'?'小言自動':g.revoked_by==='owner'?'你':g.revoked_by)||'')}收回${g.revoke_reason?'（'+esc(g.revoke_reason)+'）':''}</div>`).join('')||'沒有'}</details>
+   <details><summary>紀錄（${(p.log||[]).length}）</summary>${(p.log||[]).map(e=>`<div class="hist">${ts(e.at)}　${esc(ACT_ZH[e.action]||e.action)}${e.kind_zh?'・'+esc(e.kind_zh):''} ${esc((e.scope||'').replace('|','的'))}　<span class="tag">${esc(e.source_zh)}</span> ${esc(e.detail||'')}</div>`).join('')||'還沒有'}</details>
+  </div></details>`}
+function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round((n||0)/1024)+' KB'}
+function mediaLibHtml(a){const m=a.media||{},id=a.id;const files=m.files||[];
+  return `<details><summary>素材庫（核准的照片與影片：${files.length} 個）</summary><div class="mem">
+   <div class="meta">只讀你核准的資料夾（含兩層子資料夾）；小言只讀取檔案，不會移動、改名、修改、刪除或上傳。不做人臉辨識，也不判斷照片裡的人。不會用 AI 做圖。
+    ${esc(m.platform_name||'')}的素材建議：${m.spec?esc([m.spec.aspect?'長寬比 '+m.spec.aspect.join('～'):'長寬比不限','短邊至少 '+m.spec.min_short_side+' 像素',m.spec.video_max_s?'影片最長 '+m.spec.video_max_s+' 秒':'影片長度不限'].join('、'))+'（'+esc(m.spec.note)+'）':''}</div>
+   ${(m.folders||[]).map(f=>`<div class="hist"><b>${esc(f.path)}</b>${f.exists?'':'　<span class="unverified">資料夾不見了</span>'}　${f.files} 個檔案　<span class="tag">${esc(f.source_zh)}</span>
+     <select onchange="mediaAct(${id},'mode',{folder:'${esc(f.path).replace(/\\/g,'\\\\')}',mode:this.value})"><option value="ask_new" ${f.mode!=='auto'?'selected':''}>第一次用的檔案要你核准</option><option value="auto" ${f.mode==='auto'?'selected':''}>任何檔案都可直接用</option></select>
+     <button class="danger" onclick="permAct(${id},'revoke','media_folder','${esc(f.path).replace(/\\/g,'\\\\')}')">不再使用這個資料夾</button></div>`).join('')||'<div class="meta">還沒有核准的資料夾</div>'}
+   <div class="row" style="margin-top:6px"><input id="mf-${id}" style="flex:1" placeholder="資料夾路徑，例如 C:\\Users\\你\\Pictures\\店裡照片">
+    <select id="mm-${id}"><option value="ask_new">第一次用的檔案要我核准</option><option value="auto">任何檔案都可直接用</option></select>
+    <button onclick="addFolder(${id})">加入資料夾…</button><button onclick="mediaAct(${id},'scan',{})">重新掃描</button></div>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${files.map(f=>`<div style="width:170px;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px">
+     ${f.thumb?`<img class="thumb" style="max-width:155px" src="/api/assignments/${id}/media-thumb?path=${encodeURIComponent(f.path)}" alt="${esc(f.name)}">`:'<div class="meta">（沒有預覽）</div>'}
+     <div><b>${esc(f.name)}</b></div><div>${f.kind==='video'?'影片':'照片'}・${esc((f.format||'').toUpperCase())}・${f.width||'?'}×${f.height||'?'}${f.orientation?'・'+({portrait:'直式',landscape:'橫式',square:'方形'}[f.orientation]||''):''}${f.duration?'・'+f.duration+' 秒':''}・${fmtSize(f.size)}</div>
+     <div>${f.status==='ok'?'':'<span class="unverified">'+esc(f.status_zh)+'</span>'}${(f.problems||[]).filter(x=>f.status==='ok').map(x=>'<div class="warn">'+esc(x)+'</div>').join('')}</div>
+     <div>這個帳號：發過 ${f.published} 次、你核准過 ${f.approved} 次${f.last_slot?'，上次 '+esc(f.last_slot.slice(5,10)):''}</div>
+     ${f.banned?`<div class="unverified">你說不要用</div><button onclick="mediaAct(${id},'unblock',{path:'${esc(f.path).replace(/\\/g,'\\\\')}'})">可以用了</button>`:`<button onclick="mediaAct(${id},'block',{path:'${esc(f.path).replace(/\\/g,'\\\\')}'})">不要用這個</button>`}</div>`).join('')}</div>
+   <details><summary>重複的檔案（${(m.duplicates||[]).length} 組）</summary>${(m.duplicates||[]).map(g=>`<div class="hist">${esc(g.kind_zh)}：${g.files.map(x=>esc(x.split(/[\\/]/).pop())).join('、')}（算同一張，不會重複使用）</div>`).join('')||'沒有'}</details>
+   <details><summary>使用紀錄（${(m.history||[]).length}）</summary>${(m.history||[]).map(h=>`<div class="hist">${ts(h.at)}　${esc({selected:'選進草稿',approved:'你核准',approved_simulated:'模擬核准（不算你的同意）',published:'已發出'}[h.event]||h.event)}　${esc(h.path.split(/[\\/]/).pop())}${h.slot?'　'+esc(h.slot.slice(5,16).replace('T',' ')):''}${h.note?'　'+esc(h.note):''}</div>`).join('')||'還沒有'}</details>
+  </div></details>`}
+function blockedNewsHtml(a){const r=a.research||{},id=a.id,fr=r.freshness_rules||{};
+  return `<div style="margin-top:8px"><b>時效保護</b>：新聞來源日期之後 <input id="fx-${id}" style="width:50px" value="${fr.news_expire_days??3}"> 天內才會發；
+   超過 <input id="fh-${id}" style="width:56px" value="${fr.recheck_hours??36}"> 小時沒有重新確認的消息要你看過。
+   <button onclick="rAct(${id},'settings',{news_expire_days:parseInt(document.getElementById('fx-${id}').value||'3'),recheck_hours:parseInt(document.getElementById('fh-${id}').value||'36')})">儲存</button>
+   <div class="meta">常青內容沒有時效；節日主題只到節日當天。準備草稿時、發布前都會再檢查一次，過期、有更新消息、太久沒確認的一律停下來，不會自動發出。這是依日期的規則，沒有判斷新聞重不重要。</div></div>
+   <details><summary>過期或被擋下的時事（${(r.blocked_news||[]).length}）</summary>${(r.blocked_news||[]).map(b=>`<div class="hist"><span class="tag">${esc(b.where)}</span> ${esc(b.title||'')}<br>${esc(b.why)}</div>`).join('')||'沒有'}</details>`}
+const SRC_ZH={simulated:'模擬（虛構）',manual:'你輸入的',verified:'平台讀回（已驗證）'};
+const MET_ORDER=['likes','comments','shares','saves','views','followers_change'];
+const PERF_MSG={};
+async function perfAct(id,action,body){body=body||{};let r=await api(`/api/assignments/${id}/performance/${action}`,body);if(!r)return;
+  if(r.needs_confirm){if(!confirm(r.message))return;r=await api(`/api/assignments/${id}/performance/${action}`,{...body,confirm:true});if(!r)return}
+  PERF_MSG[id]=r.message||'';render(r.overview)}
+function perfRecord(id){const v=k=>document.getElementById(`pm-${k}-${id}`).value.trim();const post=document.getElementById(`pp-${id}`).value;
+  if(!post){alert('先選一篇已發出的貼文');return}const metrics={};MET_ORDER.forEach(k=>{if(v(k)!=='')metrics[k]=v(k)});
+  if(!Object.keys(metrics).length){alert('至少填一個數字（沒看到的數字留空就好，不會當成 0）');return}perfAct(id,'record',{draft_id:post,metrics})}
+function perfForget(id){if(confirm('清除這個帳號所有「模擬」的成效數字？你輸入的數字會保留。'))perfAct(id,'forget-simulated',{})}
+const slotZh=s=>String(s||'').slice(5,16).replace('T',' ').replace('-','/');
+const srcPill=s=>`<span class="pill src-${s}">${esc(SRC_ZH[s]||s)}</span>`;
+const vCls=v=>v==='better'?'perf-good':(v==='weaker'||v==='repeated_low')?'perf-low':'';
+function groupTable(gs){if(!(gs||[]).length)return '<div class="meta">還沒有</div>';
+  if(gs.length===1)return `<div class="meta">全部 ${gs[0].n} 篇都是「${esc(gs[0].name)}」，沒有別的可以比較。</div>`;
+  return `<table class="perf-table"><tr><th>類別</th><th>篇數</th><th>成效（平常＝1 倍）</th><th>判斷</th><th>可信度</th></tr>${gs.map(g=>`<tr><td>${esc(g.name)}</td><td>${g.n}</td>
+   <td>${g.n>=3?Number(g.shrunk).toFixed(2)+' 倍':'—'}</td><td class="${vCls(g.verdict)}">${esc(g.verdict_zh)}</td><td>${esc(g.confidence_zh)}${(g.sources||[]).includes('simulated')?' <span class="pill src-simulated">含模擬</span>':''}</td></tr>`).join('')}</table>`}
+function perfHtml(a){const p=a.performance||{},id=a.id,M=p.metrics||{},src=p.sources||{},eff=p.calendar_effect;
+  const num=(m,k)=>m[k]==null?'<span class="meta">—</span>':Number(m[k]).toLocaleString();
+  const head=MET_ORDER.map(k=>`<th>${esc((M[k]||{}).zh||k)}</th>`).join('');
+  const posts=(p.posts||[]).map(r=>`<tr><td class="nw">${esc(slotZh(r.occurred_at))}</td>
+     <td>${esc(r.subject||'')}<br><span class="meta">${esc(r.kind_zh||'')}・${esc(r.media_zh||'')}</span></td><td>${srcPill(r.source)}</td>
+     ${MET_ORDER.map(k=>`<td>${num(r.metrics||{},k)}</td>`).join('')}
+     <td class="${r.index>=1.2?'perf-good':r.index!=null&&r.index<=0.8?'perf-low':''}">${r.index==null?'—':Number(r.index).toFixed(2)+' 倍'}${r.rate?'<br><span class="meta">互動率 '+esc(r.rate)+'</span>':''}</td>
+     <td class="meta">${r.counted?esc(r.compare||''):esc(r.not_counted_why||'沒有計入')}${(r.missing||[]).length?'<br>沒有的數字：'+esc(r.missing.join('、'))+'（不當成 0）':''}${r.readings>1?`<br>記錄過 ${r.readings} 次，用最新、最可信的一筆`:''}</td></tr>`).join('');
+  const sugg=(p.suggestions||[]).map(s=>`<div class="sugg ${s.applied?'applied':''}"><span class="pill ${s.applied?'p-active':'p-paused'}">${s.applied?'已小幅調整':'建議'}</span> ${esc(s.text)}
+     ${s.why?`<br><span class="meta">為什麼：${esc(s.why)}</span>`:''}${s.decision?`<br><b>要你決定：</b>${esc(s.decision)}`:''}</div>`).join('');
+  const opts=[...(p.posts||[]).map(r=>[r.item,r.occurred_at,r.subject]),...(p.waiting||[]).map(w=>[w.item,w.occurred_at,w.subject])]
+     .sort((x,y)=>String(y[1]).localeCompare(String(x[1]))).map(([i,at,s])=>`<option value="${esc(i)}">${esc(String(at).slice(5,16).replace('T',' '))} ${esc(String(s).slice(0,26))}</option>`).join('');
+  const effRows=eff?(eff.rows||[]).map(r=>`<tr><td class="nw">${esc(slotZh(r.slot))}</td><td class="nw">${esc(r.state_zh||'')}</td><td>${esc(r.before||'—')}</td>
+     <td class="${r.by_results?'perf-good':''}">${esc(r.after||'—')}${r.by_results?' ★':''}</td><td class="meta">${r.performance==null?'':r.performance+'/5'}${r.by_results||r.changed?'<br>'+esc(r.why):''}</td></tr>`).join(''):'';
+  const rank=eff?(eff.ranking||[]).map(r=>`<tr><td>${r.rank}</td><td>${r.rank_before}</td><td>${esc(r.title)}</td><td>${r.score_before} → ${r.score}</td><td class="meta">${r.performance}/5：${esc(r.why)}</td></tr>`).join(''):'';
+  return `<details${(p.with_data||0)?' open':''}><summary>成效與策略（M7）：小言從結果學著調整</summary><div class="mem">
+   <div>已發出 <b>${p.published||0}</b> 篇，有成效數字的 <b>${p.with_data||0}</b> 篇（${Object.entries(src).filter(([,n])=>n).map(([s,n])=>srcPill(s)+' '+n).join('　')||'還沒有'}）；
+    用來調整排序的 <b>${p.used||0}</b> 篇。</div>
+   <div class="row" style="margin-top:4px"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" style="width:auto" ${p.adjust_on?'checked':''}
+     onchange="perfAct(${id},'settings',{adjust:this.checked})"> 依成效小幅調整主題排序（只在你同意的主題類別裡，最多影響 ${p.weight||5} 分／100）</label></div>
+   <div class="meta">${p.active?'目前正在依成效調整。':'目前沒有依成效調整：'+esc(p.inactive_why||'')}${p.simulated_in_use?'　<span class="pill src-simulated">現在的判斷含模擬數字</span>':''}</div>
+   ${PERF_MSG[id]?`<div class="msg" style="display:block">${esc(PERF_MSG[id])}</div>`:''}
+   <h3 style="font-size:14px;margin:10px 0 4px">小言的建議</h3>${sugg||'<div class="meta">還沒有</div>'}
+   <div class="grid2" style="margin-top:6px"><div><b>表現比較好的</b>${(p.working||[]).map(g=>`<div class="hist perf-good">${esc(g.name)}：約平常的 ${Number(g.shrunk).toFixed(2)} 倍（${esc(g.confidence_zh)}）</div>`).join('')||'<div class="meta">目前沒有明顯比較好的</div>'}</div>
+    <div><b>需要改進的</b>${(p.improve||[]).map(g=>`<div class="hist perf-low">${esc(g.name)}：約平常的 ${Number(g.shrunk).toFixed(2)} 倍，${esc(g.verdict_zh)}（${esc(g.confidence_zh)}）</div>`).join('')||'<div class="meta">目前沒有明顯比較差的</div>'}</div></div>
+   ${eff?`<details open><summary>成效更新後，一週行事曆怎麼變（${esc(eff.stamp||'')}，換了 ${eff.swapped||0} 個時段）</summary>
+     <table class="perf-table"><tr><th>時段</th><th>狀態</th><th>更新前</th><th>更新後</th><th>過去成效分</th></tr>${effRows}</table>
+     <div class="meta">${esc(eff.note||'')}</div>
+     ${eff.compare&&eff.compare.slots?`<div style="margin-top:8px"><b>對照（只是比較，不會套用）：如果這一週從頭排</b>
+      <div class="meta">沒有成效時：${Object.entries(eff.compare.without||{}).map(([k,n])=>esc(k)+' '+n+' 篇').join('、')}<br>
+       依成效時：${Object.entries(eff.compare.with||{}).map(([k,n])=>esc(k)+' '+n+' 篇').join('、')}</div>
+      <table class="perf-table"><tr><th>時段</th><th>沒有成效</th><th>依成效</th></tr>${eff.compare.slots.map(s=>`<tr><td class="nw">${esc(slotZh(s.slot))}</td><td>${esc(s.without||'—')}</td>
+       <td class="${s.with!==s.without?'perf-good':''}">${esc(s.with||'—')}</td></tr>`).join('')}</table></div>`:''}
+     ${rank?`<details><summary>候選主題的名次變化（前 10 名）</summary><table class="perf-table"><tr><th>現在</th><th>之前</th><th>主題</th><th>分數</th><th>過去成效</th></tr>${rank}</table></details>`:''}</details>`:''}
+   <details><summary>每一篇的成效（${(p.posts||[]).length}）</summary>${posts?`<table class="perf-table"><tr><th>時間</th><th>貼文</th><th>來源</th>${head}<th>和平常比</th><th>說明</th></tr>${posts}</table>`:'<div class="meta">還沒有數字</div>'}
+     ${(p.waiting||[]).length?`<div class="meta" style="margin-top:4px">還沒有數字的：${(p.waiting||[]).slice(0,8).map(w=>esc(String(w.occurred_at).slice(5,10)+' '+String(w.subject).slice(0,14))).join('、')}</div>`:''}</details>
+   <details><summary>各類比較（主軸、主題類別、素材、題型、時段）</summary>${['pillar','category','media_type','kind','time'].map(k=>`<div style="margin-top:6px"><b>${esc((p.group_names||{})[k]||k)}</b>${groupTable((p.groups||{})[k])}</div>`).join('')}</details>
+   <details><summary>輸入一篇貼文的成效數字</summary><div class="perf-form">
+     <div class="row"><select id="pp-${id}" style="flex:1"><option value="">選一篇已發出的貼文</option>${opts}</select></div>
+     <div class="row" style="margin-top:6px">${MET_ORDER.map(k=>`<label>${esc((M[k]||{}).zh||k)}<br><input id="pm-${k}-${id}" inputmode="numeric"></label>`).join('')}</div>
+     <div class="row" style="margin-top:6px"><button class="main" onclick="perfRecord(${id})">記下</button><span class="meta">看不到的數字留空，不會當成 0；同樣的數字再輸入一次不會重複計算。</span></div></div></details>
+   <details><summary>怎麼算、不會做什麼</summary>${MET_ORDER.map(k=>`<div class="hist">${esc((M[k]||{}).zh||k)}：權重 ${(M[k]||{}).weight}，${esc((M[k]||{}).why||'')}</div>`).join('')}
+     ${(p.principles||[]).map(x=>`<div class="hist">・${esc(x)}</div>`).join('')}
+     <div class="hist">每一類至少 ${p.min_sample||3} 篇才下判斷；整個帳號至少 ${p.min_account||5} 篇有數字才開始調整排序。</div></details>
+   <div class="row" style="margin-top:8px"><button onclick="perfAct(${id},'simulate',{})">加入虛構示範數字（模擬）</button><button onclick="perfForget(${id})">清除模擬數字</button></div>
+  </div></details>`}
+async function editorMode(id,mode){const r=await api(`/api/assignments/${id}/editor/mode`,{mode});if(r)render(r.overview)}
+async function editorRerun(id){const r=await api(`/api/assignments/${id}/editor/rerun`,{});if(r)render(r.overview)}
+function editorHtml(a){const e=a.editor||{},id=a.id,res=e.result||{},cmp=e.compare||{},prep=e.prepared||[],wc=e.worst_case||{};
+  const title=r=>{const p=prep.find(x=>x.ref===r);return p?`${r} ${p.publisher}：${p.title}`:r};
+  const opts=Object.entries(e.modes||{}).map(([k,n])=>`<option value="${k}" ${e.mode===k?'selected':''} ${k==='ai'&&!e.real_ai_on?'disabled':''}>${esc(n)}${k==='ai'&&!e.real_ai_on?'（預算是 0，尚未開啟）':''}</option>`).join('');
+  const evs=(res.events||[]).map(ev=>`<div class="draft"><b>${esc(ev.title)}</b>
+     <span class="pill ${ev.relevance<=2?'p-stopped':ev.relevance>=7?'p-active':'p-paused'}">相關程度 ${ev.relevance}/10</span>
+     ${ev.important?'<span class="pill p-held">重要</span>':''}${ev.time_sensitive?`<span class="pill p-held">有時效${ev.act_by?'，最晚 '+esc(ev.act_by.slice(5).replace('-','/')):''}</span>`:''}
+     ${ev.repeats?`<span class="pill p-stopped">和「${esc(ev.repeats)}」重複</span>`:''}
+     <div class="meta">${esc(ev.why)}${ev.pillar?'　主軸：'+esc(ev.pillar):''}</div>
+     <div class="meta">${ev.refs.length>1?'同一件事的報導：':'資料：'}${ev.refs.map(r=>esc(title(r))).join('<br>')}</div>
+     ${(ev.facts||[]).map(f=>`<div class="hist">事實：${esc(f.text)}（出處 ${esc(f.refs.join('、'))}）</div>`).join('')}
+     ${(ev.interpretations||[]).map(f=>`<div class="hist">${esc(f.kind_zh)}：${esc(f.text)}（不當成事實）</div>`).join('')}
+     ${(ev.unsupported||[]).map(f=>`<div class="unverified">查不到出處：${esc(f.text)}（${esc(f.why)}）</div>`).join('')}
+     ${(ev.conflicts||[]).map(c=>`<div class="warn">說法不一致：${esc(c.text)}</div>`).join('')}
+     ${(ev.angles||[]).length?`<div class="meta">新角度：${ev.angles.map(esc).join('／')}</div>`:''}</div>`).join('');
+  const rows=(cmp.rows||[]).map(r=>`<tr><td class="nw">${esc(slotZh(r.slot))}</td><td>${esc(r.rules||'—')}</td><td class="${r.changed?'perf-good':''}">${esc(r.ai||'—')}</td></tr>`).join('');
+  const ST_ZH={ready:'可以規劃',needs_review:'要你看過',rejected:'不採用'};
+  return `<details${e.mode&&e.mode!=='rules'?' open':''}><summary>AI 編輯（M8-A）：規則判斷 vs AI 輔助判斷</summary><div class="mem">
+   <div class="row"><label>誰來讀研究資料</label><select onchange="editorMode(${id},this.value)" style="flex:1">${opts}</select>
+    ${e.mode&&e.mode!=='rules'?`<button onclick="editorRerun(${id})">重新判斷一次</button>`:''}</div>
+   ${e.simulated?`<div class="msg" style="display:block;background:#EFE6FF">以下「AI 輔助」的結果是<b>模擬</b>的：由這台電腦上的替身程式產生，不是真的模型，不代表真的 AI 會怎麼判斷，也不是實測的改善。沒有呼叫任何 AI、不花錢。</div>`:''}
+   ${e.mode==='rules'?'<div class="meta">目前只用規則（預設）。換成「模擬 AI 編輯」可以看 AI 判斷會接在哪裡、怎麼被檢查；換成真的 AI 要先開啟預算並經你核准。</div>':''}
+   ${e.error?`<div class="warn">這次沒有 AI 判斷：${esc(e.error.message)}；排程照規則。</div>`:''}
+   ${wc.usd!=null&&e.mode!=='rules'?`<div class="meta">這一次判斷的請求約 ${wc.input_tokens} 個 token；如果用${wc.pinned?'你選定的':'小言平常的'}模型 ${esc(wc.model)}，最壞情況（輸出用滿 ${wc.output_cap} token）約 US$${Number(wc.usd).toFixed(4)}。${e.simulated?'這次是模擬，實際花費 0。':''}</div>`:''}
+   ${(res.injection_seen||[]).length?`<div class="warn">資料裡有想指揮 AI 的文字（${res.injection_seen.map(r=>esc(title(r))).join('、')}）：已移除、沒有照做。</div>`:''}
+   ${(res.ignored||[]).length?`<div class="meta">判斷和帳號無關：${res.ignored.map(g=>g.refs.map(r=>esc(title(r))).join('、')+'（'+esc(g.why)+'）').join('；')}</div>`:''}
+   ${evs?`<details${e.mode!=='rules'?' open':''}><summary>${e.simulated?'模擬 AI':'AI'} 看到的事件（${(res.events||[]).length}）</summary>${evs}</details>`:''}
+   ${rows?`<details open><summary>一週行事曆從頭排的對照（只是比較，不會套用）</summary>
+     <table class="perf-table"><tr><th>時段</th><th>只用規則</th><th>${e.simulated?'模擬 AI 輔助':'AI 輔助'}</th></tr>${rows}</table>
+     ${(cmp.urgent||[]).length?`<div class="meta">標成重要且有時效：${cmp.urgent.map(u=>esc(u.title)+'（最晚 '+esc(String(u.act_by).slice(5).replace('-','/'))+'）').join('、')}</div>`:''}
+     ${(cmp.changed_topics||[]).length?`<div style="margin-top:6px"><b>判斷不同的主題</b>${cmp.changed_topics.map(t=>`<div class="hist">${esc(t.title)}：規則「${esc(ST_ZH[t.rules]||t.rules)}」→ ${e.simulated?'模擬 AI':'AI'}「${esc(ST_ZH[t.ai]||t.ai)}」${t.why?'<br>'+esc(t.why):''}</div>`).join('')}</div>`:''}
+    </details>`:''}
+   <div class="meta">AI 判斷只能合併同一件事、把主題降級（無關、重複、說法不一致、沒有出處、有人想指揮 AI）、給相關程度和理由、把你同意過的類別裡的重要時事提前到期限前；不能讓規則擋掉的主題復活、不能同意新類別、不能延長時效、不能發文或核准。寫出來的貼文仍逐句檢查，查不到出處的照樣等你看。</div>
+  </div></details>`}
+function cardHtml(a){const s=a.spec||{},sc=a.schedule||{},auto=(a.approval||{}).auto_publish,autoSim=auto&&(a.approval||{}).simulated;
+  const days=sc.weekdays&&sc.weekdays.length?'每週'+sc.weekdays.map(d=>'一二三四五六日'[d]).join(''):'每天';
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(a.title)}</h2>
+   <span><span class="pill p-${a.status}">${ST[a.status]||a.status}</span> <span class="pill ${auto?'p-active':'p-paused'}">${autoSim?'自動發布（模擬測試核准，不算你的同意）':auto?'已核准自動發布':'每篇先給你看'}</span></span></div>
+   <div class="meta">${NAMES[s.platform]||s.platform}　${days} ${(sc.times||[]).join('、')}　每天最多 ${(a.budget||{}).posts_per_day||1} 篇
+   <br>撰寫：<span class="pill ${a.writer_mode==='simulated_ai'?'w-sim':a.writer_mode==='ai'?'w-ai':'w-template'}">${esc(a.writer_label||'')}</span>
+   ${s.goal?'<br>帳號定位：'+esc(s.goal):''}${s.instructions?'<br>特別交代：'+esc(s.instructions):''}
+   ${s.topics&&s.topics.length?'<br>主題：'+esc(s.topics.join('、')):''}${s.audience?'<br>對象：'+esc(s.audience):''}${s.style?'　語氣：'+esc(s.style):''}
+   ${s.avoid&&s.avoid.length?'<br>避開：'+esc(s.avoid.join('、')):''}${s.media_folders&&s.media_folders.length?'<br>素材資料夾：'+esc(s.media_folders.join('、')):''}
+   ${s.source_folder?'<br>資料來源資料夾：'+esc(s.source_folder):''}${a.paused_reason&&a.status==='paused'?'<br><b>暫停原因：</b>'+esc(a.paused_reason):''}</div>
+   <div class="row" style="margin-top:8px">${a.status==='active'?`<button onclick="act(${a.id},'pause')">暫停</button>`:''}
+    ${a.status==='paused'?`<button class="main" onclick="act(${a.id},'resume')">恢復</button>`:''}
+    ${a.status!=='stopped'?(auto?`<button onclick="act(${a.id},'revoke')">改回每篇先給我看</button>`:`<button onclick="act(${a.id},'approve')">核准自動發布</button>`):''}
+    ${a.status!=='stopped'?`<button class="danger" onclick="act(${a.id},'stop')">永久停止</button>`:''}</div>
+   ${a.status!=='stopped'?`<details><summary>修改設定</summary><div class="grid2">
+    <div><label>時間（用、分開）</label><input id="e-times-${a.id}" value="${esc((sc.times||[]).join('、'))}"></div>
+    <div><label>主題</label><input id="e-topics-${a.id}" value="${esc((s.topics||[]).join('、'))}"></div>
+    <div><label>對象</label><input id="e-audience-${a.id}" value="${esc(s.audience||'')}"></div>
+    <div><label>語氣</label><input id="e-style-${a.id}" value="${esc(s.style||'')}"></div>
+    <div><label>避開</label><input id="e-avoid-${a.id}" value="${esc((s.avoid||[]).join('、'))}"></div>
+    <div><label>素材資料夾（照片／影片）</label><input id="e-media-${a.id}" value="${esc((s.media_folders||[]).join('、'))}"></div>
+    <div style="grid-column:1/3"><label>資料來源資料夾（有數字的文章從這裡引用）</label><input id="e-source-${a.id}" value="${esc(s.source_folder||'')}"></div>
+    <div><label>帳號定位</label><input id="e-goal-${a.id}" value="${esc(s.goal||'')}"></div>
+    <div><label>撰寫方式</label><select id="e-writer-${a.id}">${Object.entries(S.writer_modes||{}).map(([k,n])=>`<option value="${k}" ${a.writer_mode===k?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+    <div style="grid-column:1/3"><label>特別交代（寫進每一篇的撰寫指示）</label><input id="e-instructions-${a.id}" value="${esc(s.instructions||'')}"></div></div>
+    <div class="row" style="margin-top:8px"><button class="main" onclick="saveEdit(${a.id})">儲存修改</button></div>
+    <div class="row" style="margin-top:8px"><span class="meta">測試下一篇：</span><button onclick="testNext(${a.id},'unverified')">查不到來源的數字</button><button onclick="testNext(${a.id},'unsafe')">不安全的說法</button>
+     <button onclick="testNext(${a.id},'ai_fail')">AI 服務失敗</button><button onclick="testNext(${a.id},'ai_generic')">制式開場＋留言+1</button><button onclick="testNext(${a.id},'ai_invented_source')">編造來源</button></div></details>`:''}
+   ${memHtml(a)}
+   ${permHtml(a)}
+   ${a.media?mediaLibHtml(a):''}
+   ${a.research?researchHtml(a):''}
+   ${a.editor?editorHtml(a):''}
+   ${a.performance?perfHtml(a):''}
+   <h2 style="margin-top:12px;font-size:15px">接下來</h2><div class="meta">${(a.upcoming||[]).map(t).join('、')||'（暫停或停止中，沒有排程）'}</div>
+   <h2 style="margin-top:12px;font-size:15px">準備好的內容</h2>${(a.drafts||[]).map(draftHtml).join('')||'<div class="meta">還沒有（時間到前一小時會自動準備）</div>'}
+   <details><summary>執行紀錄（${(a.history||[]).length}）</summary>${(a.history||[]).map(h=>`<div class="hist">${ts(h.at)}　${esc(h.message)}</div>`).join('')}</details></section>`}
+function detailsKeys(){return [...document.querySelectorAll('details')].map((d,i)=>{const sec=d.closest('section');const h=sec?sec.querySelector('h2'):null;
+  const dr=d.closest('.draft');return [(h?h.textContent:'')+'|'+(dr?dr.querySelector('b')?.textContent:'')+'|'+d.querySelector('summary').textContent.replace(/（\d+）/,''),d]})}
+function render(o){const open=new Set(detailsKeys().filter(([,d])=>d.open).map(([k])=>k));renderInner(o);detailsKeys().forEach(([k,d])=>{if(open.has(k))d.open=true})}
+function renderInner(o){if(!o)return;S=o;const list=document.getElementById('list');
+  list.innerHTML=(o.assignments||[]).slice().reverse().map(cardHtml).join('')||'<section class="card"><div class="meta">還沒有長期任務。在上面用一句話交代一個試試看。</div></section>';
+  document.getElementById('platforms').innerHTML=Object.entries(o.platforms||{}).map(([p,v])=>`<div style="margin:8px 0"><b>${NAMES[p]}</b>
+   <select onchange="setCond('${p}',this.value)">${Object.entries(o.conditions||{}).map(([k,n])=>`<option value="${k}" ${v.condition===k?'selected':''}>${n}</option>`).join('')}</select>
+   ${v.paused?`<div class="meta" style="color:#9B1C1C">自動操作暫停中：${esc(v.paused.reason)} <button onclick="unpause('${p}')">解除暫停</button></div>`:''}</div>`).join('');
+  document.getElementById('budget').innerHTML=budgetHtml(o.budget||{});
+  document.getElementById('platformNote').textContent=o.platform_note||'';
+  document.getElementById('feed').innerHTML=(o.feed||[]).map(f=>`<div class="feed"><b>${NAMES[f.platform]}｜${esc(f.account)}</b>　${ts(f.at)}${(f.media||[]).length?'　📎'+esc(f.media.join('、')):''}\n${esc(f.text)}</div>`).join('')||'還沒有';
+  document.getElementById('notices').innerHTML=(o.notices||[]).map(n=>`<div class="hist"><b>${esc(n.title)}</b><br>${esc(n.body||'')}</div>`).join('')||'還沒有'}
+document.getElementById('examples').innerHTML=EXAMPLES.map(e=>`<button onclick="document.getElementById('say').value=this.textContent">${esc(e)}</button>`).join('');
+async function refresh(){const o=await api('/api/assignments');render(o)}
+refresh();setInterval(()=>{if(!document.activeElement||!['TEXTAREA','INPUT','SELECT'].includes(document.activeElement.tagName))refresh()},5000);
+</script>
+</body>
+</html>

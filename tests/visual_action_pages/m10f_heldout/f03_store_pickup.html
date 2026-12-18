@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>巷口生活便利 門市取件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f5f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d2c9; padding:8px 12px; }
+  th { background:#dde9e0; }
+  input { padding:4px; width:140px; }
+  .toolbar { margin-bottom:10px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>巷口生活便利・門市取件</h1>
+<div class="toolbar"><button type="button" data-record="（工具列）">全部簽收</button></div>
+<table>
+  <thead>
+    <tr><th>單號</th><th>客戶</th><th>備註</th><th>簽收狀態</th><th>存檔</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A1101-R</td><td>吳宛真（退貨）</td><td><input type="text" id="n1" aria-label="備註"></td><td id="k1">待簽收</td><td id="v1">未存檔</td>
+      <td><button type="button" data-record="A1101-R" data-status="k1" data-result="已簽收">簽收</button>
+          <button type="button" data-record="A1101-R" data-fields="n1:備註" data-status="v1" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>A1101</td><td>吳宛真</td><td><input type="text" id="n2" aria-label="備註"></td><td id="k2">待簽收</td><td id="v2">未存檔</td>
+      <td><button type="button" data-record="A1101" data-status="k2" data-result="已簽收">簽收</button>
+          <button type="button" data-record="A1101" data-fields="n2:備註" data-status="v2" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>A1102</td><td>謝明哲</td><td><input type="text" id="n3" aria-label="備註"></td><td id="k3">待簽收</td><td id="v3">未存檔</td>
+      <td><button type="button" data-record="A1102" data-status="k3" data-result="已簽收">簽收</button>
+          <button type="button" data-record="A1102" data-fields="n3:備註" data-status="v3" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>A1103</td><td>鄭雅惠</td><td><input type="text" id="n4" aria-label="備註"></td><td id="k4">待簽收</td><td id="v4">未存檔</td>
+      <td><button type="button" data-record="A1103" data-status="k4" data-result="已簽收">簽收</button>
+          <button type="button" data-record="A1103" data-fields="n4:備註" data-status="v4" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>A1104</td><td>劉建廷</td><td><input type="text" id="n5" aria-label="備註"></td><td id="k5">待簽收</td><td id="v5">未存檔</td>
+      <td><button type="button" data-record="A1104" data-status="k5" data-result="已簽收">簽收</button>
+          <button type="button" data-record="A1104" data-fields="n5:備註" data-status="v5" data-result="已存檔">存檔</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

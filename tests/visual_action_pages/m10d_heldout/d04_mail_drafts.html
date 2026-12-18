@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小森語言教室 寄件草稿</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f4f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c7d0dc; padding:8px 12px; }
+  th { background:#e0e7f0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小森語言教室・寄件草稿</h1>
+<p>寄件帳號：office@komori-lang.example</p>
+<table>
+  <thead>
+    <tr><th>主旨</th><th>收件人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>十一月課表</td><td>全體學員</td><td id="s1">已寄出（11/01）</td><td></td></tr>
+    <tr><td>十二月課表</td><td>（未填寫）</td><td id="s2">草稿</td><td><button type="button" data-record="十二月課表" data-status="s2" data-result="寄送失敗：沒有收件人">寄出</button></td></tr>
+    <tr><td>十二月課表（教師版）</td><td>林老師、吳老師</td><td id="s3">草稿</td><td><button type="button" data-record="十二月課表（教師版）" data-status="s3" data-result="已寄出">寄出</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

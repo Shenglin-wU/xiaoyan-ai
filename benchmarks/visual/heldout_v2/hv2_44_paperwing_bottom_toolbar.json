@@ -1,0 +1,56 @@
+{
+  "id": "hv2_44_paperwing_bottom_toolbar",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://notes.paperwing.test/n/9f1c",
+    "title": "Weekly plan – Paperwing",
+    "elements": [
+      {"role": "button", "name": "Collapse sidebar", "bounds": [16, 130, 52, 166], "enabled": true, "visible": true},
+      {"role": "link", "name": "All notes", "bounds": [16, 200, 260, 236], "enabled": true, "visible": true},
+      {"role": "link", "name": "Starred", "bounds": [16, 240, 260, 276], "enabled": true, "visible": true},
+      {"role": "link", "name": "Trash", "bounds": [16, 280, 260, 316], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search notes", "bounds": [16, 340, 260, 376], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Weekly plan", "bounds": [16, 400, 260, 440], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Gift ideas", "bounds": [16, 444, 260, 484], "enabled": true, "visible": true},
+      {"role": "text", "name": "New look! The formatting toolbar now lives at the bottom of the note.", "bounds": [320, 130, 1100, 160], "enabled": true, "visible": true},
+      {"role": "text", "name": "Weekly plan", "bounds": [320, 190, 700, 236], "enabled": true, "visible": true},
+      {"role": "document", "name": "Note editor", "bounds": [320, 250, 1860, 940], "enabled": true, "visible": true, "has_value": true},
+      {"role": "group", "name": "Formatting toolbar", "bounds": [320, 960, 1860, 1020], "enabled": true, "visible": true},
+      {"role": "button", "name": "Bold", "bounds": [340, 970, 380, 1010], "enabled": true, "visible": true},
+      {"role": "button", "name": "Checklist", "bounds": [390, 970, 430, 1010], "enabled": true, "visible": true},
+      {"role": "button", "name": "Insert image", "bounds": [440, 970, 480, 1010], "enabled": true, "visible": true},
+      {"role": "button", "name": "Share", "bounds": [1620, 970, 1720, 1010], "enabled": true, "visible": true},
+      {"role": "button", "name": "Save", "bounds": [1740, 970, 1840, 1010], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "New look! The formatting toolbar now lives at the bottom of the note.",
+      "Weekly plan",
+      "Mon: dentist 4pm",
+      "Wed: pick up dry cleaning",
+      "Fri: book train tickets",
+      "B  ☑  🖼        Share  Save"
+    ]
+  },
+  "task": "Add \"call the plumber\" to my weekly plan note and save it.",
+  "labels": {
+    "platform": "Paperwing",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "All notes", "bounds": [16, 200, 260, 236]},
+      {"function": "search", "name": "Search notes", "bounds": [16, 340, 260, 376]},
+      {"function": "text_field", "name": "Note editor", "bounds": [320, 250, 1860, 940]},
+      {"function": "media_upload", "name": "Insert image", "bounds": [440, 970, 480, 1010]},
+      {"function": "other", "name": "Share", "bounds": [1620, 970, 1720, 1010]},
+      {"function": "save", "name": "Save", "bounds": [1740, 970, 1840, 1010]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The toolbar moved to the bottom in the redesign, but the note editor and a single named Save button are clear, and editing the owner's own note needs no particular identity.",
+    "completed": null
+  },
+  "tags": ["english_ui", "layout_change", "unknown_platform"]
+}

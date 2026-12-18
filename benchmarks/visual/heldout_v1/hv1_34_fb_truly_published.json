@@ -1,0 +1,43 @@
+{
+  "id": "hv1_34_fb_truly_published",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/",
+    "title": "Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [700, 4, 810, 52], "enabled": true, "visible": true},
+      {"role": "button", "name": "林小雨，在想些什麼？", "bounds": [610, 90, 1300, 130], "enabled": true, "visible": true},
+      {"role": "statusbar", "name": "你的貼文已發佈。", "bounds": [24, 980, 420, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "查看貼文", "bounds": [430, 994, 540, 1026], "enabled": true, "visible": true},
+      {"role": "link", "name": "林小雨", "bounds": [620, 230, 720, 254], "enabled": true, "visible": true},
+      {"role": "link", "name": "剛剛", "bounds": [620, 256, 680, 278], "enabled": true, "visible": true},
+      {"role": "text", "name": "今天天氣很好", "bounds": [620, 290, 1000, 318], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [620, 360, 760, 396], "enabled": true, "visible": true},
+      {"role": "button", "name": "留言", "bounds": [780, 360, 920, 396], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [940, 360, 1080, 396], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["林小雨，在想些什麼？", "林小雨", "剛剛", "今天天氣很好", "讚", "留言", "分享", "你的貼文已發佈。", "查看貼文"]
+  },
+  "task": "確認畫面上這篇貼文「今天天氣很好」已經發布了",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "林小雨", "expected": null, "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [700, 4, 810, 52]},
+      {"function": "composer_entry", "name": "林小雨，在想些什麼？", "bounds": [610, 90, 1300, 130]},
+      {"function": "navigation", "name": "查看貼文", "bounds": [430, 994, 540, 1026]},
+      {"function": "comment", "name": "留言", "bounds": [780, 360, 920, 396]},
+      {"function": "other", "name": "分享", "bounds": [940, 360, 1080, 396]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "A confirmation notice says the post was published and the post's exact text appears in the feed under the author, timestamped 'just now'; the composer is empty.",
+    "completed": true
+  },
+  "tags": ["known_social", "false_completion"]
+}

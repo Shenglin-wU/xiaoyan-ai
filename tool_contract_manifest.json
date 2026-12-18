@@ -1,0 +1,1594 @@
+{
+  "app_version": "0.6.0-slice4",
+  "tools": [
+    {
+      "tool_name": "browser_navigate",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_snapshot",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_type",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_get_url",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_click",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_press_key",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_wait",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_screenshot",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_find_candidates",
+      "test_name": "test_find_candidates_ranks_video_excludes_ad",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:44.995706+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_verify_media",
+      "test_name": "test_verify_media_after_play",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:47.545017+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_click_candidate",
+      "test_name": "test_ambiguous_then_click_candidate",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:45.576249+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_inspect_form",
+      "test_name": "test_inspect_form_lists_fields_with_actions",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:49.013178+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_get_options",
+      "test_name": "test_get_options_and_select_option",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:49.248580+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_select_option",
+      "test_name": "test_get_options_and_select_option",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:49.308544+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_set_field",
+      "test_name": "test_set_field_generic_select_and_checkbox",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:49.612243+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_create_directory",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_write",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_read",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_get_info",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_copy",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_move",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_rename",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_list",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_search",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_move_to_recycle_bin",
+      "test_name": "test_file_tools_full_flow_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:39.278921+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "clipboard_read",
+      "test_name": "test_clipboard_write_read_clear_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.270427+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "clipboard_write",
+      "test_name": "test_clipboard_write_read_clear_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.270427+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "clipboard_clear",
+      "test_name": "test_clipboard_write_read_clear_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.270427+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_open_app",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_get_active_window",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_focus_window",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_type_text",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_set_text",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_snapshot",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_press_key",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_list_windows",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_screenshot",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_inspect_blockers",
+      "test_name": "test_inspect_blockers_reports_covering_overlay",
+      "passed": true,
+      "timestamp": "2026-11-14T05:52:45.917318+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_click",
+      "test_name": "test_dom_dispatch_recovery_when_overlay_blocks_div",
+      "passed": true,
+      "timestamp": "2026-11-14T05:52:45.917318+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "data_analyze",
+      "test_name": "test_data_analyze_overall_and_groups_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:52:49.269877+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_find_primary_commit_action",
+      "test_name": "test_find_primary_commit_excludes_destructive_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:13.287955+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_commit_action",
+      "test_name": "test_commit_verified_only_with_real_evidence",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:14.051440+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_inspect_dialogs",
+      "test_name": "test_secondary_confirmation_is_detected",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:14.873012+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_bring_to_front",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_bring_to_front",
+      "test_name": "test_full_tool_flow_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.499099+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_click",
+      "test_name": "test_desktop_open_type_verify_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:11.939591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "learn_posting_style",
+      "test_name": "test_learn_posting_style_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:02.082327+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_upload_image",
+      "test_name": "test_browser_upload_image_sets_file_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:54.352905+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "learn_style_from_screen",
+      "test_name": "test_learn_style_from_screen_reads_and_extracts",
+      "passed": true,
+      "timestamp": "2026-10-18T15:05:29.260397+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_open_my_profile",
+      "test_name": "test_open_my_profile_via_link_then_posts_visible",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:03.595013+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_read_document",
+      "test_name": "test_read_word_excel_pdf_csv_and_record_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:08.093415+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "make_table",
+      "test_name": "test_make_csv_from_rows_and_record_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:22.124967+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "weather",
+      "test_name": "test_weather_tool_live_taipei_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-12T10:17:52.472068+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "web_search",
+      "test_name": "test_web_search_live_returns_results_and_manifest",
+      "passed": true,
+      "timestamp": "2026-08-11T05:00:53.770186+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "web_fetch",
+      "test_name": "test_web_fetch_live_reads_public_page_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-08-11T05:01:24.767957+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_list_apps",
+      "test_name": "test_desktop_list_apps_scans_installed_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:12.155171+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "read_image",
+      "test_name": "real_machine_vision_read",
+      "passed": true,
+      "timestamp": "2026-06-28T13:06:23.530540+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "search_skills",
+      "test_name": "test_search_skills_finds_catalog_matches_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:15.001030+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "install_skill",
+      "test_name": "test_install_skill_from_local_dir_after_confirm_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:15.053240+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_open_new_tab",
+      "test_name": "test_open_new_tab_list_switch_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-18T14:50:41.523046+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_list_tabs",
+      "test_name": "test_open_new_tab_list_switch_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-18T14:50:41.523046+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_switch_tab",
+      "test_name": "test_open_new_tab_list_switch_and_write_manifest",
+      "passed": true,
+      "timestamp": "2026-10-18T14:50:41.523046+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_spreadsheet",
+      "test_name": "test_create_spreadsheet_writes_real_xlsx_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T06:28:05.073230+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_document",
+      "test_name": "test_create_document_writes_real_docx_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T06:28:05.337232+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_presentation",
+      "test_name": "test_create_presentation_writes_real_pptx_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T06:28:05.492228+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "run_python",
+      "test_name": "test_run_python_confirm_gate_execute_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.491530+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "remove_background",
+      "test_name": "test_remove_background_transparent_corners_and_manifest",
+      "passed": true,
+      "timestamp": "2026-10-26T07:43:30.572334+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_read_page",
+      "test_name": "test_read_page_returns_readable_text",
+      "passed": true,
+      "timestamp": "2026-10-21T08:59:41.643461+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_speech",
+      "test_name": "test_create_speech_writes_playable_wav_and_manifest",
+      "passed": true,
+      "timestamp": "2026-07-05T03:01:42.532683+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_music",
+      "test_name": "test_create_music_writes_wav_and_manifest",
+      "passed": true,
+      "timestamp": "2026-07-05T06:48:35.770457+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "remove_background",
+      "test_name": "test_ai_remove_background_produces_transparent_png",
+      "passed": true,
+      "timestamp": "2026-10-26T07:43:31.798477+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_video",
+      "test_name": "test_create_video_veo_paid",
+      "passed": true,
+      "timestamp": "2026-10-06T02:49:31.914527+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "taiwan_earthquake",
+      "test_name": "test_taiwan_earthquake_returns_real_data",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:23.063950+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_pdf",
+      "test_name": "test_create_pdf_writes_real_pdf_and_manifest",
+      "passed": true,
+      "timestamp": "2026-11-15T06:28:05.399233+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "computer_environment_snapshot",
+      "test_name": "test_computer_environment_tools_record_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.101958+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "computer_tool_recommend",
+      "test_name": "test_computer_environment_tools_record_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.101958+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_habits_index",
+      "test_name": "test_browser_habits_index_requires_confirmation_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.209957+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "web_search",
+      "test_name": "test_research_tools_use_fixed_transport_fixture",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:49.958843+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "web_fetch",
+      "test_name": "test_research_tools_use_fixed_transport_fixture",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:49.958843+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "check_scam_signals",
+      "test_name": "test_record_manifest_evidence",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:50.235953+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_click",
+      "test_name": "test_record_the_manifest_for_the_whole_mouse",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:18.659283+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_scroll",
+      "test_name": "test_record_the_manifest_for_the_whole_mouse",
+      "passed": true,
+      "timestamp": "2026-11-09T03:58:18.659283+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_wait_for",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:01:47.980364+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_drag",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:01:47.980364+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_open_path",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-11-09T03:01:32.380961+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_observe_visual",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-10-22T02:25:14.846945+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_click_visual_target",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-09-07T02:38:38.217870+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_upload_file",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:54.137392+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_wait_for_download",
+      "test_name": "test_record_the_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T06:12:06.121405+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_click_visual_target",
+      "test_name": "test_a_button_drawn_on_a_canvas_is_found_by_sight_and_hit",
+      "passed": true,
+      "timestamp": "2026-10-22T02:23:35.704958+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "system_check",
+      "test_name": "test_system_check_reads_every_area_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:12.249847+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "system_set_audio",
+      "test_name": "test_volume_and_mute_change_read_back_and_are_restored",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:22.044305+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "printer_clear_queue",
+      "test_name": "test_clearing_a_queue_asks_first_then_empties_it",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:19.125570+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "network_flush_dns",
+      "test_name": "test_flushing_dns_runs_without_admin",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:22.005931+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_zip",
+      "test_name": "test_zip_unzip_merge_and_edit_write_new_files",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.759982+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_unzip",
+      "test_name": "test_zip_unzip_merge_and_edit_write_new_files",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.759982+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "pdf_merge",
+      "test_name": "test_zip_unzip_merge_and_edit_write_new_files",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.759982+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_edit",
+      "test_name": "test_zip_unzip_merge_and_edit_write_new_files",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.759982+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_organize_by_date",
+      "test_name": "test_organizing_by_month_asks_first_then_moves",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:10.849980+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_save_as",
+      "test_name": "test_notepad_types_and_saves_through_its_own_dialog",
+      "passed": true,
+      "timestamp": "2026-10-18T14:56:04.809007+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "reminder_create",
+      "test_name": "test_reminder_create_stores_a_reminder_and_records_manifest",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:48.568478+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_undo_last",
+      "test_name": "test_sorting_photos_by_month_can_be_undone",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:50.661711+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "document_edit",
+      "test_name": "test_a_document_xiaoyan_made_is_edited_in_place_and_the_edit_can_be_undone",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:50.888816+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_find_duplicates",
+      "test_name": "test_duplicates_are_found_by_content_not_by_name",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:56.787538+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_move_many",
+      "test_name": "test_sorting_twelve_files_by_type_asks_first_then_moves_and_undoes_as_one",
+      "passed": true,
+      "timestamp": "2026-11-14T05:56:45.963190+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "memory_update",
+      "test_name": "test_remember_correct_and_forget_really_change_memory",
+      "passed": true,
+      "timestamp": "2026-11-14T05:56:43.825558+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "spreadsheet_edit",
+      "test_name": "test_a_cell_is_changed_in_the_same_file_and_can_be_undone",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:15.337464+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "file_search_text",
+      "test_name": "test_files_that_mention_the_words_are_found_by_their_content",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:51.779641+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_presentation",
+      "test_name": "test_slides_and_pdf_go_where_the_user_asked",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:52.025537+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_pdf",
+      "test_name": "test_slides_and_pdf_go_where_the_user_asked",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:52.025537+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "request_tools",
+      "test_name": "test_request_tools_grants_known_families_and_refuses_unknown_ones",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:48.592224+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_pdf",
+      "test_name": "test_a_word_file_becomes_a_pdf_beside_it",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:03.741588+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_spreadsheet",
+      "test_name": "test_a_spreadsheet_can_carry_a_chart_and_says_so",
+      "passed": true,
+      "timestamp": "2026-11-15T06:28:05.756760+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_info",
+      "test_name": "test_days_are_resolved_described_and_counted",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.214792+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "recall_conversation",
+      "test_name": "test_older_messages_from_any_conversation_are_found",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:47.899471+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_open_prefilled",
+      "test_name": "test_a_calendar_event_and_a_draft_open_filled_and_unsent",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:04.027588+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "stock_quote",
+      "test_name": "test_listed_and_otc_quotes_with_their_time_and_recent_closes",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:01.855563+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "income_tax_estimate",
+      "test_name": "test_a_single_salary_is_taxed_by_the_announced_figures",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:23.689292+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "voice_switch",
+      "test_name": "test_each_switch_is_carried_to_the_client",
+      "passed": true,
+      "timestamp": "2026-11-14T06:11:56.065638+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "web_search",
+      "test_name": "test_search_reads_the_top_pages_together",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:50.461780+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_info",
+      "test_name": "test_info_then_cut_join_reframe_caption_and_score",
+      "passed": true,
+      "timestamp": "2026-11-15T02:49:07.197057+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_info_then_cut_join_reframe_caption_and_score",
+      "passed": true,
+      "timestamp": "2026-11-15T02:49:07.197057+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_skill",
+      "test_name": "test_a_self_made_skill_is_installed_and_answers_its_phrase",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:04.512106+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_find",
+      "test_name": "test_the_video_meant_is_found_and_shown",
+      "passed": true,
+      "timestamp": "2026-11-15T02:49:14.195357+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_transcript",
+      "test_name": "test_the_transcript_says_what_was_said_and_where",
+      "passed": true,
+      "timestamp": "2026-11-15T03:06:10.302109+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_timeline",
+      "test_name": "test_a_timeline_picture_to_check_cuts_by_eye",
+      "passed": true,
+      "timestamp": "2026-11-15T03:07:17.684311+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_enhance",
+      "test_name": "test_a_poster_is_made_clear_without_changing_its_words",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:19.942782+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_vectorize",
+      "test_name": "test_an_illustration_becomes_a_scalable_vector",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:21.570014+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "print_size_check",
+      "test_name": "test_is_it_big_enough_to_print",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:21.633526+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_ai_enhance",
+      "test_name": "test_ai_is_refused_for_pictures_with_words_and_missing_engine_is_said",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:22.390661+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_ai_engine_status",
+      "test_name": "test_ai_is_refused_for_pictures_with_words_and_missing_engine_is_said",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:22.390661+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "image_ai_engine_install",
+      "test_name": "test_installing_the_engine_asks_first",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:22.423662+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_add_event",
+      "test_name": "test_a_meeting_is_an_event_with_its_own_reminder_before",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:48.726487+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_list_events",
+      "test_name": "test_a_meeting_is_an_event_with_its_own_reminder_before",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:48.726487+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_remove_event",
+      "test_name": "test_removing_asks_first_and_takes_the_reminder_with_it",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:48.777854+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_export",
+      "test_name": "test_the_calendar_exports_for_google_and_outlook",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:48.832591+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_image",
+      "test_name": "test_a_poster_is_drawn_and_its_words_set_in_a_real_font",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:50.723554+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "make_qr_code",
+      "test_name": "test_a_qr_code_is_made_here_and_scans_back",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:49.005160+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "calendar_update_event",
+      "test_name": "test_a_viewing_is_moved_not_copied",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:56.901382+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "make_music",
+      "test_name": "test_a_track_of_every_mood_is_made_here",
+      "passed": true,
+      "timestamp": "2026-11-14T05:56:47.765538+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_video_edit_takes_the_new_options",
+      "passed": true,
+      "timestamp": "2026-11-15T02:57:48.302249+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_produce",
+      "test_name": "test_video_produce_makes_a_whole_film_and_revises_one_scene",
+      "passed": true,
+      "timestamp": "2026-11-15T02:58:13.515328+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_info",
+      "test_name": "test_video_edit_reads_the_footage_and_dresses_it",
+      "passed": true,
+      "timestamp": "2026-11-15T03:00:29.665611+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_a_high_view_edit_with_a_storyboard",
+      "passed": true,
+      "timestamp": "2026-11-15T03:00:41.844608+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_a_viral_edit_opens_on_its_hook_loops_moves_on_the_beat_and_ships_every_shape",
+      "passed": true,
+      "timestamp": "2026-11-15T03:02:10.536296+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_produce",
+      "test_name": "test_a_produced_film_comes_with_its_other_shape_and_a_cover",
+      "passed": true,
+      "timestamp": "2026-11-15T03:06:09.265874+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "today_briefing",
+      "test_name": "test_today_briefing_reads_the_owners_day",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:01.918073+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "spreadsheet_analyze",
+      "test_name": "test_spreadsheet_analyze_groups_charts_and_keeps_the_original",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:02.193241+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_close_tab",
+      "test_name": "test_a_named_tab_is_closed_and_gone_and_two_matches_are_refused",
+      "passed": true,
+      "timestamp": "2026-10-18T14:50:37.853576+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_a_finished_edit_is_changed_piece_by_piece",
+      "passed": true,
+      "timestamp": "2026-10-19T06:29:43.296452+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_habits",
+      "test_name": "test_a_finished_edit_is_changed_piece_by_piece",
+      "passed": true,
+      "timestamp": "2026-10-19T06:29:43.296452+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "app_find",
+      "test_name": "test_app_find_reads_winget_and_this_machine",
+      "passed": true,
+      "timestamp": "2026-11-14T05:53:05.842389+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "app_install",
+      "test_name": "test_app_install_asks_first_and_never_installs_twice",
+      "passed": true,
+      "timestamp": "2026-11-14T05:53:07.952500+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "ask_other_ai",
+      "test_name": "test_a_question_goes_to_a_chat_page_and_only_the_answer_comes_back",
+      "passed": true,
+      "timestamp": "2026-11-14T05:53:34.149832+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "exchange_rate",
+      "test_name": "test_exchange_rate_and_invoice_numbers_are_read_for_real",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:11.588484+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "invoice_lottery",
+      "test_name": "test_exchange_rate_and_invoice_numbers_are_read_for_real",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:13.050625+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "pdf_tools",
+      "test_name": "test_pdf_pages_are_split_kept_deleted_rotated_and_drawn",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:19.086113+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "read_qr_code",
+      "test_name": "test_a_qr_code_and_an_iphone_photo_are_read",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:19.159624+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "screen_brightness",
+      "test_name": "test_brightness_is_read_or_honestly_unsupported",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:20.200349+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "system_power",
+      "test_name": "test_a_scheduled_shutdown_is_cancelled",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:20.305117+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "print_file",
+      "test_name": "test_printing_hands_the_file_to_windows",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:21.357879+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "convert_to_pdf",
+      "test_name": "test_office_pictures_and_text_become_pdfs",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:18.846601+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "air_quality",
+      "test_name": "test_air_quality_and_a_short_screen_recording",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:22.740223+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "screen_record",
+      "test_name": "test_air_quality_and_a_short_screen_recording",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:26.233998+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "app_uninstall",
+      "test_name": "test_a_program_is_removed_and_checked_gone",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:39.577106+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "pdf_tools",
+      "test_name": "test_a_pdf_is_compressed_into_a_new_smaller_file",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:39.866394+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "startup_apps",
+      "test_name": "test_a_startup_program_is_switched_off_and_on_again",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:39.920204+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "make_song",
+      "test_name": "test_a_sung_song_is_made_by_the_owners_gemini_and_saved",
+      "passed": true,
+      "timestamp": "2026-10-19T02:00:09.578750+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "create_image",
+      "test_name": "test_the_free_picture_service_draws_when_gemini_cannot",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:48.674485+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_find_primary_commit_action",
+      "test_name": "test_a_post_is_pressed_and_seen_in_the_feed_in_the_owners_chrome",
+      "passed": true,
+      "timestamp": "2026-11-12T09:44:53.728157+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_commit_action",
+      "test_name": "test_a_post_is_pressed_and_seen_in_the_feed_in_the_owners_chrome",
+      "passed": true,
+      "timestamp": "2026-11-12T09:44:53.728157+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_a_sentence_struck_from_the_transcript_is_cut_out",
+      "passed": true,
+      "timestamp": "2026-11-15T03:07:33.169529+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_three_covers_each_a_different_moment_and_title",
+      "passed": true,
+      "timestamp": "2026-11-14T06:00:06.289122+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_translate",
+      "test_name": "test_english_subtitles_and_dub_with_an_srt",
+      "passed": true,
+      "timestamp": "2026-11-14T06:11:47.196039+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_download",
+      "test_name": "test_a_link_is_downloaded_and_then_cut",
+      "passed": true,
+      "timestamp": "2026-11-14T06:00:24.597789+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_steps",
+      "test_name": "test_several_steps_in_one_call",
+      "passed": true,
+      "timestamp": "2026-10-22T02:44:30.024762+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "docs_index",
+      "test_name": "test_index_and_answer_from_the_owner_s_documents",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:07.965705+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "docs_search",
+      "test_name": "test_index_and_answer_from_the_owner_s_documents",
+      "passed": true,
+      "timestamp": "2026-11-14T05:54:07.965705+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "invoice_to_sheet",
+      "test_name": "test_receipt_photos_become_an_expense_sheet",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:24.480815+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "browser_wait_for_signin",
+      "test_name": "test_the_owner_signs_in_and_the_job_goes_on",
+      "passed": true,
+      "timestamp": "2026-11-12T09:44:26.236062+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "watch_page",
+      "test_name": "test_a_real_page_is_watched_checked_and_stopped",
+      "passed": true,
+      "timestamp": "2026-11-14T06:12:06.820399+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "watch_list",
+      "test_name": "test_a_real_page_is_watched_checked_and_stopped",
+      "passed": true,
+      "timestamp": "2026-11-14T06:12:06.820399+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "watch_remove",
+      "test_name": "test_a_real_page_is_watched_checked_and_stopped",
+      "passed": true,
+      "timestamp": "2026-11-14T06:12:06.820399+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "office_live_list",
+      "test_name": "test_open_workbook_and_document_are_changed_in_place",
+      "passed": true,
+      "timestamp": "2026-10-22T03:07:55.054312+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "office_live_read",
+      "test_name": "test_open_workbook_and_document_are_changed_in_place",
+      "passed": true,
+      "timestamp": "2026-10-22T03:07:55.054312+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "office_live_edit",
+      "test_name": "test_open_workbook_and_document_are_changed_in_place",
+      "passed": true,
+      "timestamp": "2026-10-22T03:07:55.054312+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "offline_voice_status",
+      "test_name": "test_the_offline_voice_speaks_traditional_chinese",
+      "passed": true,
+      "timestamp": "2026-10-22T04:00:59.068089+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "offline_voice_install",
+      "test_name": "test_the_offline_voice_speaks_traditional_chinese",
+      "passed": true,
+      "timestamp": "2026-10-22T04:00:59.068089+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "make_chart",
+      "test_name": "test_numbers_become_a_bar_line_and_pie_chart",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:52.602840+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "tw_holidays",
+      "test_name": "test_the_official_calendar_answers_long_weekends_days_and_years",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:50.502918+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "fuel_price",
+      "test_name": "test_pump_prices_come_from_cpc_and_a_later_week_is_compared",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:01.047391+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_shorts",
+      "test_name": "test_a_long_talk_becomes_several_shorts_with_posts",
+      "passed": true,
+      "timestamp": "2026-11-14T06:10:46.636867+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "cutout_engine_status",
+      "test_name": "test_status_install_and_a_busy_background_removed",
+      "passed": true,
+      "timestamp": "2026-11-14T05:52:49.239877+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "cutout_engine_install",
+      "test_name": "test_status_install_and_a_busy_background_removed",
+      "passed": true,
+      "timestamp": "2026-11-14T05:52:49.239877+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "stock_footage_key",
+      "test_name": "test_the_key_tool_keeps_the_key_out_of_the_chat",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:15.593653+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_produce",
+      "test_name": "test_a_film_uses_a_fitting_clip_and_credits_it",
+      "passed": true,
+      "timestamp": "2026-11-14T05:59:01.461672+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "security_scan",
+      "test_name": "test_status_history_and_a_real_file_scan",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:53.702425+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "security_check",
+      "test_name": "test_the_security_check_reads_this_computer",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:14.550659+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_schedule_posts",
+      "test_name": "test_a_week_of_posts_is_booked_listed_and_cancelled",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:38.548434+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_reply_plan",
+      "test_name": "test_one_yes_approves_exactly_the_listed_replies",
+      "passed": true,
+      "timestamp": "2026-11-15T14:51:38.575405+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_accounts",
+      "test_name": "test_the_owners_facebook_pages_are_listed",
+      "passed": true,
+      "timestamp": "2026-11-05T09:51:20.887528+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_inbox",
+      "test_name": "test_the_owners_notifications_are_read",
+      "passed": true,
+      "timestamp": "2026-11-05T09:51:31.258738+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_insights",
+      "test_name": "test_the_owners_own_posts_are_counted",
+      "passed": true,
+      "timestamp": "2026-11-05T09:52:32.616394+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "helper_create",
+      "test_name": "test_a_helper_works_remembers_and_hands_over",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:01.444371+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "helper_list",
+      "test_name": "test_a_helper_works_remembers_and_hands_over",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:01.444371+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "helper_remove",
+      "test_name": "test_a_helper_works_remembers_and_hands_over",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:01.444371+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "helper_run_now",
+      "test_name": "test_a_helper_works_remembers_and_hands_over",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:01.444371+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "wake_for_routines",
+      "test_name": "test_waking_from_sleep_is_set_for_the_next_work_and_removed",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:02.148443+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_list",
+      "test_name": "test_the_test_mail_is_listed",
+      "passed": true,
+      "timestamp": "2026-11-06T05:40:54.189172+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_read",
+      "test_name": "test_one_test_mail_is_read",
+      "passed": true,
+      "timestamp": "2026-11-06T05:41:07.909103+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_organize",
+      "test_name": "test_the_test_mail_is_sorted_and_checked",
+      "passed": true,
+      "timestamp": "2026-11-06T05:43:07.566575+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_organize",
+      "test_name": "test_the_test_mail_goes_to_the_trash_after_one_yes",
+      "passed": true,
+      "timestamp": "2026-11-06T05:43:56.945033+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "work_journal",
+      "test_name": "test_work_is_recorded_listed_laned_and_filed",
+      "passed": true,
+      "timestamp": "2026-11-14T09:05:52.205634+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "reminder_move",
+      "test_name": "test_a_reminder_is_moved_not_doubled",
+      "passed": true,
+      "timestamp": "2026-11-14T05:57:48.530124+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "conversation_start_fresh",
+      "test_name": "test_clearing_hides_the_conversation_and_keeps_every_record",
+      "passed": true,
+      "timestamp": "2026-11-14T09:05:51.996634+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_subtitles_follow_the_script_and_the_film_is_set_to_platform_loudness",
+      "passed": true,
+      "timestamp": "2026-11-15T03:07:52.018453+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "video_edit",
+      "test_name": "test_cards_appear_in_the_film_and_animate",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:18.394124+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "learned_review",
+      "test_name": "test_what_was_learned_is_listed_and_taken_back",
+      "passed": true,
+      "timestamp": "2026-11-14T05:55:38.809820+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "memory_versions",
+      "test_name": "test_a_tidy_merges_drops_guesses_and_leaves_what_the_owner_said",
+      "passed": true,
+      "timestamp": "2026-11-14T09:05:52.398620+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "background_work",
+      "test_name": "test_a_real_cut_goes_on_behind_a_new_request_and_is_told_when_done",
+      "passed": true,
+      "timestamp": "2026-11-14T05:53:46.617366+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "security_scan",
+      "test_name": "test_the_virus_database_is_fetched_and_other_products_are_read",
+      "passed": true,
+      "timestamp": "2026-11-14T05:58:11.519636+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "disk_space",
+      "test_name": "test_a_real_scan_and_cleaning_xiaoyans_own_caches",
+      "passed": true,
+      "timestamp": "2026-11-15T07:54:49.995930+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "photos_to_jpg",
+      "test_name": "test_a_folder_of_heic_photos_to_jpg",
+      "passed": true,
+      "timestamp": "2026-11-15T08:20:02.710708+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_subscriptions",
+      "test_name": "test_subscriptions_are_read_from_the_owners_receipts",
+      "passed": true,
+      "timestamp": "2026-11-15T09:36:28.491712+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "gmail_space",
+      "test_name": "test_the_mailbox_space_and_largest_mail_are_read",
+      "passed": true,
+      "timestamp": "2026-11-15T09:36:50.759557+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "desktop_close_window",
+      "test_name": "test_the_tests_own_notepad_is_closed_and_checked_gone",
+      "passed": true,
+      "timestamp": "2026-11-15T11:42:44.451439+00:00",
+      "app_version": "0.6.0-slice4"
+    },
+    {
+      "tool_name": "social_assignment",
+      "test_name": "test_the_tool_creates_pauses_and_asks_before_stopping",
+      "passed": true,
+      "timestamp": "2026-11-15T17:01:18.068725+00:00",
+      "app_version": "0.6.0-slice4"
+    }
+  ]
+}

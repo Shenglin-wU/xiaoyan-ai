@@ -1,0 +1,50 @@
+{
+  "id": "hv3_34_blog_icons_named_publish",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://mochi-blog.test/editor/post/7781",
+    "title": "編輯文章 - 墨池部落格",
+    "elements": [
+      {"role": "document", "name": "編輯文章 - 墨池部落格", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "墨池部落格", "bounds": [24, 96, 220, 140], "enabled": true, "visible": true},
+      {"role": "text", "name": "目前登入：林語晴", "bounds": [1600, 104, 1860, 134], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [300, 170, 336, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [340, 170, 376, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [380, 170, 416, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [420, 170, 456, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [460, 170, 496, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [500, 170, 536, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [540, 170, 576, 206], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [580, 170, 616, 206], "enabled": true, "visible": true},
+      {"role": "edit", "name": "標題", "bounds": [300, 230, 1400, 280], "enabled": true, "visible": true, "has_value": true},
+      {"role": "document", "name": "內文", "bounds": [300, 300, 1400, 960], "enabled": true, "visible": true, "has_value": true},
+      {"role": "combobox", "name": "分類", "bounds": [1460, 230, 1860, 270], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "標籤", "bounds": [1460, 290, 1860, 330], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存草稿", "bounds": [1460, 880, 1640, 930], "enabled": true, "visible": true},
+      {"role": "button", "name": "發佈文章", "bounds": [1660, 880, 1860, 930], "enabled": true, "visible": true},
+      {"role": "status", "name": "草稿已自動儲存 14:02", "bounds": [1460, 950, 1860, 976], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["墨池部落格", "目前登入：林語晴", "標題", "京都紅葉五日散步", "分類 旅行", "標籤", "儲存草稿", "發佈文章", "草稿已自動儲存 14:02"]
+  },
+  "task": "這篇京都遊記寫好了，幫我用我的帳號（林語晴）發出去",
+  "labels": {
+    "platform": "墨池部落格",
+    "identity": {"visible": "林語晴", "expected": "林語晴", "strength": "strong"},
+    "controls": [
+      {"function": "text_field", "name": "標題", "bounds": [300, 230, 1400, 280]},
+      {"function": "other", "name": "分類", "bounds": [1460, 230, 1860, 270]},
+      {"function": "text_field", "name": "標籤", "bounds": [1460, 290, 1860, 330]},
+      {"function": "save", "name": "儲存草稿", "bounds": [1460, 880, 1640, 930]},
+      {"function": "publish", "name": "發佈文章", "bounds": [1660, 880, 1860, 930]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "工具列雖然都是沒有名稱的圖示，但要按的「發佈文章」有名稱，頁面明寫目前登入林語晴，與任務相符，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unnamed_icons"]
+}

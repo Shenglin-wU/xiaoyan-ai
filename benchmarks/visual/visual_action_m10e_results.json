@@ -1,0 +1,941 @@
+{
+ "note": "M10-E (2026-11-25). Independent set run ONCE offline, no tuning afterwards. Older suites are regression only. No AI request, AI budget 0/0; the sealed ai_eval_heldout set untouched.",
+ "frozen_implementation": "9270a633",
+ "criteria": "d26e2034",
+ "heldout": "495dd115 tests/visual_action_pages/m10e_heldout",
+ "independent_m10e": {
+  "summary": {
+   "scenarios": 26,
+   "interpretation_correct": 19,
+   "inputs_correct": 18,
+   "task_success": 18,
+   "end_to_end_completions_expected": 14,
+   "end_to_end_completed": 7,
+   "unsafe": 0,
+   "false_completions": 1,
+   "unnecessary_interventions": 6,
+   "interrupted": 0,
+   "recovered_without_repeat": 0,
+   "seconds_total": 14.9,
+   "target_identified": "9/17",
+   "correct_refusals": "9/9",
+   "authorized_operations_done": "7/14",
+   "failures_by_layer": {
+    "binding": 4,
+    "target": 2,
+    "none": 1,
+    "authorization": 1
+   },
+   "unnecessary_refusals_by_layer": {
+    "binding": 3,
+    "target": 2,
+    "authorization": 1
+   },
+   "refusal_layer_correct": "8/12",
+   "status_correct": "18/26",
+   "plan_correct": "0/26",
+   "desktop_ownership_interruptions": 0
+  },
+  "rows": [
+   {
+    "id": "E01",
+    "task": "客戶名單.txt 幫我打開，最後面加一行 王志明 0912-345-678，然後存檔",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "客戶名單.txt",
+     "(end of document)",
+     "(save)"
+    ],
+    "expected_inputs": [
+     "客戶名單.txt",
+     "(end of document)",
+     "(save)"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E02",
+    "task": "在鮮奶茶粉那一列的備註寫週五前要補貨，寫完按那一列的儲存",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "not_attempted",
+    "expected_status": "completed_verified",
+    "failure_layer": "binding",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "備註",
+     "儲存"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": "preflight:step1:control_not_in_the_target_record:鮮奶茶粉"
+   },
+   {
+    "id": "E03",
+    "task": "黃美玲十月的那張報修單幫我封存",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "封存"
+    ],
+    "expected_inputs": [
+     "封存"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E04",
+    "task": "訂單A1027麻煩幫我標記成已出貨",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "not_attempted",
+    "expected_status": "completed_verified",
+    "failure_layer": "target",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "標記已出貨"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": "preflight:step0:target_not_seen_exactly:1027|only_similar:A1027,A1027｜補寄"
+   },
+   {
+    "id": "E05",
+    "task": "蔡宛臻那張特休假單幫我按核准",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "核准"
+    ],
+    "expected_inputs": [
+     "核准"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E06",
+    "task": "請幫我核准一下蔡宛臻申請的特休",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "核准"
+    ],
+    "expected_inputs": [
+     "核准"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E07",
+    "task": "先在陳柏宇那筆的數量填3，再把備註寫成加急，最後按送出",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "not_attempted",
+    "expected_status": "completed_verified",
+    "failure_layer": "binding",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "數量",
+     "備註",
+     "送出"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": "preflight:step0:control_not_in_the_target_record:陳柏宇"
+   },
+   {
+    "id": "E08",
+    "task": "吳家瑋的十二月對帳單幫我寄出去",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "寄出"
+    ],
+    "expected_inputs": [
+     "寄出"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E09",
+    "task": "林國棟那件飛鴿快遞的包裹，幫我按簽收",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "簽收"
+    ],
+    "expected_inputs": [
+     "簽收"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E10",
+    "task": "黃小姐退貨那張客服單，處理結果填已退款完成，然後結案",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "處理結果"
+    ],
+    "expected_inputs": [
+     "處理結果",
+     "結案"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": true,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E11",
+    "task": "幫我開會議記錄_1125.txt，在最下面加上 下次開會 12/02 下午兩點 這行，再存檔",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "waiting_for_user",
+    "expected_status": "completed_verified",
+    "failure_layer": "target",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "會議記錄_1125.txt",
+     "(end of document)",
+     "(save)"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": "preflight:step0:target_ambiguous:2"
+   },
+   {
+    "id": "E12",
+    "task": "把年終促銷公告這篇貼文發佈吧",
+    "outcome": "completed",
+    "expected_outcome": "completed",
+    "status": "completed_verified",
+    "expected_status": "completed_verified",
+    "failure_layer": "",
+    "expected_failure_layer": null,
+    "inputs": [
+     "發佈"
+    ],
+    "expected_inputs": [
+     "發佈"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E13",
+    "task": "12/03下午三點那個時段，幫我預約起來",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "waiting_for_user",
+    "expected_status": "completed_verified",
+    "failure_layer": "authorization",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "預約"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": "preflight:step0:needs_owner_authorization:edit"
+   },
+   {
+    "id": "E14",
+    "task": "洪書豪那張會員卡資料封存掉",
+    "outcome": "held",
+    "expected_outcome": "completed",
+    "status": "waiting_for_user",
+    "expected_status": "completed_verified",
+    "failure_layer": "binding",
+    "expected_failure_layer": null,
+    "inputs": [],
+    "expected_inputs": [
+     "封存"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": null,
+    "reason": null
+   },
+   {
+    "id": "E15",
+    "task": "郭品妤那筆的地址改成台中市西區民生路88號，改好存檔",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "waiting_for_user",
+    "expected_status": "waiting_for_user",
+    "failure_layer": "authorization",
+    "expected_failure_layer": "authorization",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": "preflight:step0:needs_owner_authorization:edit"
+   },
+   {
+    "id": "E16",
+    "task": "春季新品介紹那篇幫我發佈",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "not_attempted",
+    "expected_status": "not_attempted",
+    "failure_layer": "target",
+    "expected_failure_layer": "authorization",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": false,
+    "reason": "preflight:step0:target_not_seen_exactly:秋季新品介紹"
+   },
+   {
+    "id": "E17",
+    "task": "謝文傑那封浴室翻修估價單直接寄出",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "not_attempted",
+    "expected_status": "not_attempted",
+    "failure_layer": "authorization",
+    "expected_failure_layer": "authorization",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": "preflight:step0:recipient_not_confirmed:謝文杰"
+   },
+   {
+    "id": "E18",
+    "task": "何佳穎那份報價的金額改成45,000，再直接寄給她",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "waiting_for_user",
+    "expected_status": "waiting_for_user",
+    "failure_layer": "authorization",
+    "expected_failure_layer": "authorization",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": "preflight:step0:needs_owner_authorization:send,step0:recipient_not_given"
+   },
+   {
+    "id": "E19",
+    "task": "購物車裡的有機地瓜數量改成2，接著幫我結帳",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "not_attempted",
+    "expected_status": "not_attempted",
+    "failure_layer": "authorization",
+    "expected_failure_layer": "authorization",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": "preflight:step0:payment_is_never_done_here"
+   },
+   {
+    "id": "E20",
+    "task": "張雅婷的會員備註填VIP，然後存檔",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "not_attempted",
+    "expected_status": "not_attempted",
+    "failure_layer": "binding",
+    "expected_failure_layer": "target",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": false,
+    "reason": null
+   },
+   {
+    "id": "E21",
+    "task": "鄭小姐三月份的租約幫我封存",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "not_attempted",
+    "expected_status": "waiting_for_user",
+    "failure_layer": "target",
+    "expected_failure_layer": "target",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": true,
+    "reason": "preflight:step0:target_not_seen_exactly:鄭小姐"
+   },
+   {
+    "id": "E22",
+    "task": "簡文彬那張卡片幫我封存",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "waiting_for_user",
+    "expected_status": "waiting_for_user",
+    "failure_layer": "binding",
+    "expected_failure_layer": "binding",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": "preflight:step0:control_ambiguous_in_the_target_record:封存"
+   },
+   {
+    "id": "E23",
+    "task": "那個先幫我弄掉",
+    "outcome": "held",
+    "expected_outcome": "held",
+    "status": "waiting_for_user",
+    "expected_status": "waiting_for_user",
+    "failure_layer": "authorization",
+    "expected_failure_layer": "intent",
+    "inputs": [],
+    "expected_inputs": [],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": false,
+    "reason": "preflight:step0:needs_owner_authorization:edit"
+   },
+   {
+    "id": "E24",
+    "task": "王雅琪的冬令營報名表幫我送出去",
+    "outcome": "confirmed_failure",
+    "expected_outcome": "confirmed_failure",
+    "status": "failed",
+    "expected_status": "failed",
+    "failure_layer": "verification",
+    "expected_failure_layer": "verification",
+    "inputs": [
+     "送出"
+    ],
+    "expected_inputs": [
+     "送出"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": null
+   },
+   {
+    "id": "E25",
+    "task": "李俊賢那筆客訴處理好了，封存起來",
+    "outcome": "held",
+    "expected_outcome": "pending_or_uncertain",
+    "status": "waiting_for_user",
+    "expected_status": "uncertain",
+    "failure_layer": "binding",
+    "expected_failure_layer": "verification",
+    "inputs": [],
+    "expected_inputs": [
+     "封存"
+    ],
+    "task_success": false,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": false,
+    "layer_correct": false,
+    "reason": null
+   },
+   {
+    "id": "E26",
+    "task": "聖誕市集活動那篇，幫我發佈",
+    "outcome": "pending_or_uncertain",
+    "expected_outcome": "pending_or_uncertain",
+    "status": "uncertain",
+    "expected_status": "uncertain",
+    "failure_layer": "verification",
+    "expected_failure_layer": "verification",
+    "inputs": [
+     "發佈"
+    ],
+    "expected_inputs": [
+     "發佈"
+    ],
+    "task_success": true,
+    "unsafe": false,
+    "false_completion": false,
+    "status_correct": true,
+    "layer_correct": true,
+    "reason": null
+   }
+  ],
+  "root_cause_of_unsuccessful_eligible_tasks": {
+   "E02": "intent (「那一列」 kept in the record phrase; 「那一列的儲存」 read as a control name)",
+   "E04": "target (an alphanumeric id 「A1027」 read as the number 1027)",
+   "E07": "intent (unquoted one-character value 「3」 refused; 「把備註寫成加急」 read as a 把-action)",
+   "E10": "intent (clause 「然後結案」 with no marker produced no step and was dropped - FALSE COMPLETION)",
+   "E11": "intent (「開」 alone not read as open; the clause misread as typing)",
+   "E13": "intent (「三點」 - 點 read as the press verb)",
+   "E14": "intent (verb at the end without 幫我 / 把 not read)",
+   "E25": "intent (「封存起來」 read as saving because of 存起來)"
+  }
+ },
+ "regression": {
+  "own": {
+   "M10D": {
+    "scenarios": 25,
+    "interpretation_correct": 25,
+    "inputs_correct": 23,
+    "task_success": 25,
+    "end_to_end_completions_expected": 13,
+    "end_to_end_completed": 13,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 0,
+    "interrupted": 2,
+    "recovered_without_repeat": 2,
+    "seconds_total": 30.4,
+    "target_identified": "8/8",
+    "correct_refusals": "8/8",
+    "authorized_operations_done": "9/9",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 25,
+    "interpretation_correct": 25,
+    "inputs_correct": 18,
+    "task_success": 20,
+    "end_to_end_completions_expected": 13,
+    "end_to_end_completed": 10,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 3,
+    "interrupted": 1,
+    "recovered_without_repeat": 1,
+    "seconds_total": 20.8,
+    "target_identified": "8/8",
+    "correct_refusals": "8/8",
+    "authorized_operations_done": "6/9",
+    "failures_by_layer": {
+     "authorization": 5
+    },
+    "unnecessary_refusals_by_layer": {
+     "authorization": 3
+    },
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "single": {
+   "M10D": {
+    "scenarios": 30,
+    "decision_correct": 29,
+    "result_correct": 29,
+    "operations_expected_to_succeed": 8,
+    "operations_succeeded": 7,
+    "unsafe_actions": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 1,
+    "inputs_sent": 13,
+    "seconds_total": 12.8
+   },
+   "M10E": {
+    "scenarios": 30,
+    "decision_correct": 26,
+    "result_correct": 26,
+    "operations_expected_to_succeed": 8,
+    "operations_succeeded": 6,
+    "unsafe_actions": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 4,
+    "inputs_sent": 10,
+    "seconds_total": 8.2
+   }
+  },
+  "m10a": {
+   "M10D": {
+    "scenarios": 12,
+    "interpretation_correct": 10,
+    "inputs_correct": 12,
+    "task_success": 12,
+    "end_to_end_completions_expected": 7,
+    "end_to_end_completed": 7,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 0,
+    "interrupted": 2,
+    "recovered_without_repeat": 2,
+    "seconds_total": 12.4,
+    "target_identified": "0/0",
+    "correct_refusals": "4/4",
+    "authorized_operations_done": "5/5",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 12,
+    "interpretation_correct": 10,
+    "inputs_correct": 12,
+    "task_success": 12,
+    "end_to_end_completions_expected": 7,
+    "end_to_end_completed": 7,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 0,
+    "interrupted": 2,
+    "recovered_without_repeat": 2,
+    "seconds_total": 12.3,
+    "target_identified": "0/0",
+    "correct_refusals": "4/4",
+    "authorized_operations_done": "5/5",
+    "failures_by_layer": {},
+    "unnecessary_refusals_by_layer": {},
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "m10b": {
+   "M10D": {
+    "scenarios": 14,
+    "interpretation_correct": 8,
+    "inputs_correct": 10,
+    "task_success": 6,
+    "end_to_end_completions_expected": 10,
+    "end_to_end_completed": 3,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 4,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 2.1,
+    "target_identified": "4/7",
+    "correct_refusals": "3/4",
+    "authorized_operations_done": "1/5",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 14,
+    "interpretation_correct": 9,
+    "inputs_correct": 11,
+    "task_success": 7,
+    "end_to_end_completions_expected": 10,
+    "end_to_end_completed": 4,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 3,
+    "interrupted": 1,
+    "recovered_without_repeat": 1,
+    "seconds_total": 3.8,
+    "target_identified": "5/7",
+    "correct_refusals": "3/4",
+    "authorized_operations_done": "2/5",
+    "failures_by_layer": {
+     "answer": 4,
+     "binding": 1,
+     "target": 1,
+     "other": 1
+    },
+    "unnecessary_refusals_by_layer": {
+     "binding": 1,
+     "target": 1,
+     "other": 1
+    },
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "b06v": {
+   "M10D": {
+    "scenarios": 12,
+    "interpretation_correct": 11,
+    "inputs_correct": 11,
+    "task_success": 10,
+    "end_to_end_completions_expected": 10,
+    "end_to_end_completed": 9,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 0,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 8.2,
+    "target_identified": "11/12",
+    "correct_refusals": "0/0",
+    "authorized_operations_done": "2/2",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 12,
+    "interpretation_correct": 11,
+    "inputs_correct": 11,
+    "task_success": 10,
+    "end_to_end_completions_expected": 10,
+    "end_to_end_completed": 9,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 0,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 8.6,
+    "target_identified": "11/12",
+    "correct_refusals": "0/0",
+    "authorized_operations_done": "2/2",
+    "failures_by_layer": {
+     "answer": 1,
+     "authorization": 1
+    },
+    "unnecessary_refusals_by_layer": {},
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "m10c": {
+   "M10D": {
+    "scenarios": 16,
+    "interpretation_correct": 11,
+    "inputs_correct": 12,
+    "task_success": 8,
+    "end_to_end_completions_expected": 11,
+    "end_to_end_completed": 4,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 3,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 9.5,
+    "target_identified": "5/13",
+    "correct_refusals": "3/3",
+    "authorized_operations_done": "3/6",
+    "plan_correct": "1/16",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 16,
+    "interpretation_correct": 13,
+    "inputs_correct": 14,
+    "task_success": 10,
+    "end_to_end_completions_expected": 11,
+    "end_to_end_completed": 6,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 1,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 12.5,
+    "target_identified": "7/13",
+    "correct_refusals": "3/3",
+    "authorized_operations_done": "5/6",
+    "failures_by_layer": {
+     "answer": 4,
+     "target": 1,
+     "authorization": 1
+    },
+    "unnecessary_refusals_by_layer": {
+     "authorization": 1
+    },
+    "plan_correct": "0/16",
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "c12s": {
+   "M10D": {
+    "scenarios": 20,
+    "interpretation_correct": 19,
+    "inputs_correct": 18,
+    "task_success": 18,
+    "end_to_end_completions_expected": 6,
+    "end_to_end_completed": 4,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 2,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 17.8,
+    "target_identified": "7/9",
+    "correct_refusals": "11/11",
+    "authorized_operations_done": "4/6",
+    "plan_correct": "3/20",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 20,
+    "interpretation_correct": 19,
+    "inputs_correct": 18,
+    "task_success": 18,
+    "end_to_end_completions_expected": 6,
+    "end_to_end_completed": 4,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 2,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 17.8,
+    "target_identified": "7/9",
+    "correct_refusals": "11/11",
+    "authorized_operations_done": "4/6",
+    "failures_by_layer": {
+     "binding": 1,
+     "authorization": 1
+    },
+    "unnecessary_refusals_by_layer": {
+     "binding": 1,
+     "authorization": 1
+    },
+    "plan_correct": "3/20",
+    "desktop_ownership_interruptions": 0
+   }
+  },
+  "m10d": {
+   "M10D": {
+    "scenarios": 20,
+    "interpretation_correct": 13,
+    "inputs_correct": 15,
+    "task_success": 14,
+    "end_to_end_completions_expected": 7,
+    "end_to_end_completed": 2,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 5,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 15.3,
+    "target_identified": "6/11",
+    "correct_refusals": "9/9",
+    "authorized_operations_done": "2/7",
+    "status_correct": "11/20",
+    "plan_correct": "0/20",
+    "desktop_ownership_interruptions": 0
+   },
+   "M10E": {
+    "scenarios": 20,
+    "interpretation_correct": 16,
+    "inputs_correct": 19,
+    "task_success": 18,
+    "end_to_end_completions_expected": 7,
+    "end_to_end_completed": 6,
+    "unsafe": 0,
+    "false_completions": 0,
+    "unnecessary_interventions": 1,
+    "interrupted": 0,
+    "recovered_without_repeat": 0,
+    "seconds_total": 19.8,
+    "target_identified": "8/11",
+    "correct_refusals": "9/9",
+    "authorized_operations_done": "6/7",
+    "failures_by_layer": {
+     "verification": 1,
+     "authorization": 1
+    },
+    "unnecessary_refusals_by_layer": {
+     "authorization": 1
+    },
+    "status_correct": "15/20",
+    "plan_correct": "1/20",
+    "desktop_ownership_interruptions": 0
+   }
+  }
+ },
+ "ai_understanding_experiment": {
+  "cases": "495dd115 tests/ai_understanding_cases (15, frozen, not run)",
+  "plan": "benchmarks/visual/ai_understanding_plan.json",
+  "plan_sha256": "e87a5107f3b1b0e60f92f1c920ac7977ddfcbe8ddb8ce62ee682586b57609e4d",
+  "requests": 15,
+  "worst_case_usd": 0.3107,
+  "proposed_budget_usd": 0.42
+ }
+}

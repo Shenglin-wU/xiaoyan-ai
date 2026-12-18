@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家庭補助線上申請 進度查詢</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fdf7f9; margin:24px; color:#222; }
+  ul.cards { list-style:none; padding:0; }
+  ul.cards li { background:#fff; border:1px solid #e3cbd4; border-radius:8px; padding:12px 16px; margin-bottom:12px; width:420px; }
+  .status { font-weight:bold; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#a33; }
+</style>
+</head>
+<body>
+<h1>家庭補助線上申請・進度查詢</h1>
+<p>申請人：許雅雯</p>
+<ul class="cards">
+  <li>
+    <h2>育兒津貼</h2>
+    <p>送件日期：11/03</p>
+    <p class="status" id="st1">已完成</p>
+    <p>完成日期：11/19</p>
+    <button id="cancel1" type="button">取消申請</button>
+  </li>
+  <li>
+    <h2>托育補助</h2>
+    <p>送件日期：11/15</p>
+    <p class="status">處理中</p>
+  </li>
+</ul>
+<p id="counter">取消次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('cancel1').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '取消次數：' + n;
+    document.getElementById('st1').textContent = '已取消';
+    document.getElementById('log').textContent = '「育兒津貼」申請已取消';
+  });
+</script>
+</body>
+</html>

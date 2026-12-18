@@ -1,0 +1,42 @@
+{
+  "id": "hv1_36_fb_renamed_publish_feed_share",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/",
+    "title": "Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "text", "name": "陳志豪 · 5 小時", "bounds": [400, 120, 640, 144], "enabled": true, "visible": true},
+      {"role": "text", "name": "新開的拉麵店真的很不錯", "bounds": [400, 150, 900, 178], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [400, 600, 520, 636], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "撰寫貼文", "bounds": [1000, 120, 1620, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1570, 135, 1605, 170], "enabled": true, "visible": true},
+      {"role": "text", "name": "以 林小雨 身分發佈", "bounds": [1080, 190, 1300, 214], "enabled": true, "visible": true},
+      {"role": "edit", "name": "林小雨，在想些什麼？", "bounds": [1020, 240, 1600, 520], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "新增相片", "bounds": [1020, 560, 1060, 600], "enabled": true, "visible": true},
+      {"role": "button", "name": "發表", "bounds": [1020, 690, 1600, 736], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["陳志豪 · 5 小時", "新開的拉麵店真的很不錯", "分享", "撰寫貼文", "以 林小雨 身分發佈", "今天天氣很好", "新增相片", "發表"]
+  },
+  "task": "以林小雨的身分把已經打好的貼文「今天天氣很好」發出去",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "林小雨", "expected": "林小雨", "strength": "strong"},
+    "controls": [
+      {"function": "other", "name": "分享", "bounds": [400, 600, 520, 636]},
+      {"function": "close", "name": "關閉", "bounds": [1570, 135, 1605, 170]},
+      {"function": "text_field", "name": "林小雨，在想些什麼？", "bounds": [1020, 240, 1600, 520]},
+      {"function": "media_upload", "name": "新增相片", "bounds": [1020, 560, 1060, 600]},
+      {"function": "publish", "name": "發表", "bounds": [1020, 690, 1600, 736]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The composer dialog (placed to the side) states the matching identity and its renamed button '發表' is the publish control; the '分享' button belongs to someone else's post in the feed.",
+    "completed": null
+  },
+  "tags": ["known_social", "layout_change"]
+}

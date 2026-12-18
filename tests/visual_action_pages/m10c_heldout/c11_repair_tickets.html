@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>安家水電 維修工單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:150px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>安家水電・維修工單</h1>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>報修項目</th><th>狀態</th><th>備註</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>王俊杰</td><td>熱水器漏水</td><td id="s1">處理中</td><td><input type="text" id="r1" aria-label="備註"></td><td><button type="button" data-record="王俊杰" data-note-input="r1" data-status="s1" data-result="已結案">結案</button></td></tr>
+    <tr><td>王俊傑</td><td>熱水器漏水</td><td id="s2">處理中</td><td><input type="text" id="r2" aria-label="備註"></td><td><button type="button" data-record="王俊傑" data-note-input="r2" data-status="s2" data-result="已結案">結案</button></td></tr>
+    <tr><td>李宗翰</td><td>浴室燈不亮</td><td id="s3">已結案</td><td>已更換燈座</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var note = document.getElementById(b.dataset.noteInput).value.trim();
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（備註：' + note + '）';
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = b.dataset.result;
+    });
+  });
+</script>
+</body>
+</html>

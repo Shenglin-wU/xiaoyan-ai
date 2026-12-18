@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>群益顧問 寄信</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; vertical-align:top; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:180px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>群益顧問・寄信</h1>
+<p>寄件帳號：report@qunyi-consult.example</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>信件</th><th>主旨</th><th>內文</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>許文雁</td><td>季度報告</td><td><span id="h1_shown">（未填）</span><br><input type="text" id="h1" aria-label="主旨"></td><td><span id="i1_shown">（未填）</span><br><input type="text" id="i1" aria-label="內文"></td><td id="s1">待寄出</td><td><button type="button" data-record="許文雁" data-inputs="h1,i1" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>許文彥</td><td>季度報告</td><td><span id="h2_shown">（未填）</span><br><input type="text" id="h2" aria-label="主旨"></td><td><span id="i2_shown">（未填）</span><br><input type="text" id="i2" aria-label="內文"></td><td id="s2">待寄出</td><td><button type="button" data-record="許文彥" data-inputs="h2,i2" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

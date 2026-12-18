@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>本人個人頁（延遲載入測試）</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  #feed { height: 360px; overflow-y: scroll; border: 1px solid #ccc; }
+  .card { padding: 20px; min-height: 200px; border-bottom: 1px solid #eee; }
+</style>
+</head>
+<body>
+  <h1>我的個人檔案</h1>
+  <nav>動態時報 關於 朋友 相片 編輯個人檔案</nav>
+
+  <!-- The timeline scrolls an INNER container, not the window — body.scrollHeight stays
+       constant, exactly like FB's virtual feed. Window-scroll + body-height checks fail here. -->
+  <div id="feed">
+    <!-- Composer card: it IS a [role=article] but NOT a post → must be skipped. -->
+    <div role="article" class="card">
+      <header>小言測試帳號</header>
+      <div dir="auto">你在想什麼？</div>
+      <div>相片/影片　心情/活動</div>
+    </div>
+    <!-- Post 1 is present from the start; the real body lives in [dir=auto]. -->
+    <div role="article" class="card">
+      <header>小言測試帳號 · 1 小時</header>
+      <div dir="auto">第一篇：今天去吃了拉麵，湯頭超讚 😋 #美食</div>
+      <div>讚　留言　分享</div>
+    </div>
+  </div>
+
+  <script>
+    // Lazy-load: posts 2..4 are appended ONLY as the inner container scrolls near the bottom
+    // (window never moves, body.scrollHeight never grows). The reader must scroll the
+    // container and wait for new posts — otherwise it stops at post 1 (the old 0-posts bug).
+    const feed = document.getElementById('feed');
+    const more = [
+      '第二篇：剛追完一部劇，被結局震到，大家有片單推薦嗎？求分享！',
+      '第三篇：這週工作心得有點長，分點記：專注比加班重要 …… 查看更多',
+      '第四篇：週末爬山拍到超美雲海，整個值得早起 ⛰️ #日常'
+    ];
+    let added = 0;
+    function maybeLoad() {
+      if (added >= more.length) return;
+      if (feed.scrollTop + feed.clientHeight >= feed.scrollHeight - 40) {
+        const d = document.createElement('div');
+        d.setAttribute('role', 'article');
+        d.className = 'card';
+        d.innerHTML = '<header>小言測試帳號 · ' + (added + 2) + ' 天</header>' +
+                      '<div dir="auto">' + more[added] + '</div>' +
+                      '<div>讚　留言　分享</div>';
+        feed.appendChild(d);
+        added++;
+      }
+    }
+    feed.addEventListener('scroll', maybeLoad);
+  </script>
+</body>
+</html>

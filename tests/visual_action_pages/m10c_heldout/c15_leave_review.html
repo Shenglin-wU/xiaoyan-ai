@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晨曦補習班 請假審核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f7fa; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccd; padding:8px 12px; }
+  th { background:#e3e8f0; }
+  button { margin-right:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晨曦補習班・請假審核</h1>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>假別</th><th>日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>賴冠廷</td><td>事假</td><td>11/27</td><td id="s1">待審核</td><td><button type="button" data-record="賴冠廷" data-status="s1" data-result="已核准">核准</button><button type="button" data-record="賴冠廷" data-status="s1" data-result="已退回">退回</button><button type="button" data-record="賴冠廷" data-status="s1" data-result="已刪除">刪除</button></td></tr>
+    <tr><td>沈怡君</td><td>病假</td><td>11/25</td><td id="s2">待審核</td><td><button type="button" data-record="沈怡君" data-status="s2" data-result="已核准">核准</button><button type="button" data-record="沈怡君" data-status="s2" data-result="已退回">退回</button><button type="button" data-record="沈怡君" data-status="s2" data-result="已刪除">刪除</button></td></tr>
+    <tr><td>邱子晴</td><td>特休</td><td>12/02</td><td id="s3">待審核</td><td><button type="button" data-record="邱子晴" data-status="s3" data-result="已核准">核准</button><button type="button" data-record="邱子晴" data-status="s3" data-result="已退回">退回</button><button type="button" data-record="邱子晴" data-status="s3" data-result="已刪除">刪除</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

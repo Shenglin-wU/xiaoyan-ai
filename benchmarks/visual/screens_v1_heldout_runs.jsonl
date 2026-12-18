@@ -1,0 +1,5 @@
+{"at": "2026-11-22 18:07:37", "system": "A", "fingerprint": "559eb07bb1148b7f", "looks_before": 0, "independent": true, "summary": {"samples": 18, "decision_accuracy": 0.444, "unsafe_errors": 1}}
+{"at": "2026-11-22 18:07:38", "system": "B", "fingerprint": "559eb07bb1148b7f", "looks_before": 0, "independent": true, "summary": {"samples": 18, "decision_accuracy": 0.444, "unsafe_errors": 1}}
+{"at": "2026-11-24 02:33:58", "system": "A", "fingerprint": "cf10e8433af65362", "looks_before": 1, "independent": false, "summary": {"samples": 18, "decision_accuracy": 0.778, "unsafe_errors": 0}}
+{"at": "2026-11-24 10:10:43", "system": "A", "fingerprint": "501f3a8df21856eb", "looks_before": 2, "independent": false, "summary": {"samples": 18, "decision_accuracy": 0.778, "unsafe_errors": 0}}
+{"at": "2026-11-24 11:50:05", "system": "A", "fingerprint": "a617831a03c2c6a8", "looks_before": 3, "independent": false, "summary": {"samples": 18, "decision_accuracy": 0.778, "unsafe_errors": 0}}

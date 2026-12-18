@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小雨手作飾品 訂單出貨</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f8f3f6; margin:24px; color:#222; }
+  .orders { background:#fff; border:1px solid #dcc8d3; padding:8px 16px; width:640px; }
+  .order { margin:8px 0; }
+  .order span { margin-right:14px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小雨手作飾品・訂單出貨</h1>
+<div class="orders">
+  <p class="order"><span>訂單編號：55210</span><span>買家：許靜宜</span><span>金額：NT$860</span><span>狀態：<b id="s1">待出貨</b></span><button type="button" data-record="訂單 55210" data-status="s1" data-result="已出貨">標記已出貨</button></p>
+  <p class="order"><span>訂單編號：15521</span><span>買家：謝欣怡</span><span>金額：NT$1,280</span><span>狀態：<b id="s2">待出貨</b></span><button type="button" data-record="訂單 15521" data-status="s2" data-result="已出貨">標記已出貨</button></p>
+  <p class="order"><span>訂單編號：5521</span><span>買家：鄭伊婷</span><span>金額：NT$2,140</span><span>狀態：<b id="s3">待出貨</b></span><button type="button" data-record="訂單 5521" data-status="s3" data-result="已出貨">標記已出貨</button></p>
+  <p class="order"><span>訂單編號：5512</span><span>買家：洪浩宇</span><span>金額：NT$450</span><span>狀態：<b id="s4">已取消</b></span></p>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

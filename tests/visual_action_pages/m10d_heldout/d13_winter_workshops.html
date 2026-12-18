@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>木棉社區大學 冬季工作坊</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f2f2; margin:24px; color:#222; }
+  .board { background:#fff; border:1px solid #dcc9c9; padding:12px 18px; width:460px; }
+  .t { font-weight:bold; font-size:18px; margin-top:12px; }
+  .m { color:#555; }
+  .b { margin:6px 0 10px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>木棉社區大學・冬季工作坊</h1>
+<p>學員：曾郁庭</p>
+<div class="board">
+  <div class="t">冬至湯圓DIY（親子場）</div>
+  <div class="m">12/20（六）10:00　名額已滿</div>
+  <div class="t">冬至湯圓DIY</div>
+  <div class="m">12/21（日）14:00　剩 4 位　狀態：<span id="s1">未報名</span></div>
+  <div class="b"><button type="button" data-record="冬至湯圓DIY" data-status="s1" data-result="已報名">報名</button></div>
+  <div class="t">冬至搓湯圓（長青班）</div>
+  <div class="m">12/22（一）09:30　剩 7 位　狀態：<span id="s2">未報名</span></div>
+  <div class="b"><button type="button" data-record="冬至搓湯圓（長青班）" data-status="s2" data-result="已報名">報名</button></div>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

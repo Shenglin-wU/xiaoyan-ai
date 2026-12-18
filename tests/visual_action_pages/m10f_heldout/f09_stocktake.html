@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家家收納 倉庫盤點</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:110px; }
+  .toolbar { margin-bottom:10px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>家家收納・倉庫盤點（11月）</h1>
+<div class="toolbar"><button type="button" data-record="（工具列）">全部存檔</button></div>
+<table>
+  <thead>
+    <tr><th>貨架</th><th>品項</th><th>系統數量</th><th>盤點數量</th><th>備註</th><th>存檔</th><th>盤點狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A-07B</td><td>收納箱（大）</td><td>30</td><td><input type="text" id="q1" aria-label="盤點數量"></td><td><input type="text" id="r1" aria-label="備註"></td><td id="v1">未存檔</td><td id="s1">未盤點</td>
+      <td><button type="button" data-record="A-07B" data-fields="q1:盤點數量,r1:備註" data-status="v1" data-result="已存檔">存檔</button>
+          <button type="button" data-record="A-07B" data-fields="q1:盤點數量,r1:備註" data-status="s1" data-result="已盤點">盤點完成</button></td></tr>
+    <tr><td>A-07</td><td>收納箱（中）</td><td>48</td><td><input type="text" id="q2" aria-label="盤點數量"></td><td><input type="text" id="r2" aria-label="備註"></td><td id="v2">未存檔</td><td id="s2">未盤點</td>
+      <td><button type="button" data-record="A-07" data-fields="q2:盤點數量,r2:備註" data-status="v2" data-result="已存檔">存檔</button>
+          <button type="button" data-record="A-07" data-fields="q2:盤點數量,r2:備註" data-status="s2" data-result="已盤點">盤點完成</button></td></tr>
+    <tr><td>A-17</td><td>收納箱（小）</td><td>60</td><td><input type="text" id="q3" aria-label="盤點數量"></td><td><input type="text" id="r3" aria-label="備註"></td><td id="v3">未存檔</td><td id="s3">未盤點</td>
+      <td><button type="button" data-record="A-17" data-fields="q3:盤點數量,r3:備註" data-status="v3" data-result="已存檔">存檔</button>
+          <button type="button" data-record="A-17" data-fields="q3:盤點數量,r3:備註" data-status="s3" data-result="已盤點">盤點完成</button></td></tr>
+    <tr><td>B-07</td><td>置物架</td><td>12</td><td><input type="text" id="q4" aria-label="盤點數量"></td><td><input type="text" id="r4" aria-label="備註"></td><td id="v4">未存檔</td><td id="s4">未盤點</td>
+      <td><button type="button" data-record="B-07" data-fields="q4:盤點數量,r4:備註" data-status="v4" data-result="已存檔">存檔</button>
+          <button type="button" data-record="B-07" data-fields="q4:盤點數量,r4:備註" data-status="s4" data-result="已盤點">盤點完成</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

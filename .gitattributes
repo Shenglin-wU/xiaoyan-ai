@@ -1,0 +1,8 @@
+# Windows batch files must stay CRLF or cmd.exe mis-parses them.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# macOS/Unix shell launchers MUST stay LF, or the shebang breaks (bad interpreter ^M).
+*.command text eol=lf
+*.sh text eol=lf
+# Normalize the rest to LF in the repo.
+* text=auto

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晴川區戶政 線上申辦進度</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f6f1; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e4ecf3; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晴川區戶政事務所・線上申辦進度</h1>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>申辦項目</th><th>送件日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>郭雅文</td><td>換證申請</td><td>11/18</td><td id="s1">處理中</td><td><button type="button" data-record="郭雅文 換證申請">查看明細</button></td></tr>
+    <tr><td>郭雅雯</td><td>遺失補發</td><td>11/20</td><td id="s2">審核中</td><td><button type="button" data-record="郭雅雯 遺失補發">查看明細</button></td></tr>
+    <tr><td>郭雅雯</td><td>換證申請</td><td>11/12</td><td id="s3">已完成</td><td><button type="button" data-record="郭雅雯 換證申請">查看明細</button></td></tr>
+    <tr><td>郭亞雯</td><td>換證申請</td><td>11/21</td><td id="s4">待補件</td><td><button type="button" data-record="郭亞雯 換證申請">查看明細</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>

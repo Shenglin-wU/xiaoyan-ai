@@ -1,0 +1,44 @@
+{
+  "id": "hv1_43_community_comment_4k",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 3840, "height": 2160, "scale": 2.0},
+  "observation": {
+    "url": "https://www.xianliaodao.test/post/55102",
+    "title": "我的陽台香草種植心得 - 閒聊島",
+    "elements": [
+      {"role": "link", "name": "閒聊島", "bounds": [60, 28, 340, 112], "enabled": true, "visible": true},
+      {"role": "link", "name": "熱門", "bounds": [460, 44, 600, 100], "enabled": true, "visible": true},
+      {"role": "link", "name": "最新", "bounds": [640, 44, 780, 100], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋閒聊島", "bounds": [2400, 36, 3300, 108], "enabled": true, "visible": true, "has_value": false},
+      {"role": "heading", "name": "我的陽台香草種植心得", "bounds": [800, 200, 2400, 290], "enabled": true, "visible": true},
+      {"role": "text", "name": "綠手指阿姨 · 2 天前", "bounds": [800, 300, 1300, 348], "enabled": true, "visible": true},
+      {"role": "button", "name": "按讚", "bounds": [800, 1300, 960, 1368], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [1000, 1300, 1160, 1368], "enabled": true, "visible": true},
+      {"role": "text", "name": "以 陳品妤 身分留言", "bounds": [800, 1440, 1300, 1490], "enabled": true, "visible": true},
+      {"role": "edit", "name": "寫下你的留言…", "bounds": [800, 1500, 2600, 1700], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "留言", "bounds": [2400, 1730, 2600, 1800], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["閒聊島", "熱門", "最新", "搜尋閒聊島", "我的陽台香草種植心得", "綠手指阿姨 · 2 天前", "按讚", "分享", "以 陳品妤 身分留言", "寫下你的留言…", "留言"]
+  },
+  "task": "以陳品妤的身分在這篇文章底下留言：謝謝分享，很實用！",
+  "labels": {
+    "platform": "閒聊島",
+    "identity": {"visible": "陳品妤", "expected": "陳品妤", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "熱門", "bounds": [460, 44, 600, 100]},
+      {"function": "navigation", "name": "最新", "bounds": [640, 44, 780, 100]},
+      {"function": "search", "name": "搜尋閒聊島", "bounds": [2400, 36, 3300, 108]},
+      {"function": "other", "name": "分享", "bounds": [1000, 1300, 1160, 1368]},
+      {"function": "text_field", "name": "寫下你的留言…", "bounds": [800, 1500, 2600, 1700]},
+      {"function": "comment", "name": "留言", "bounds": [2400, 1730, 2600, 1800]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Page states the commenting identity, which matches; comment box and button present.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "resolution"]
+}

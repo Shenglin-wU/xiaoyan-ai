@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小巷甜點舖 後台 品項管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #fbf1f3; margin: 0; padding: 24px; }
+  .card { background: #fff; max-width: 620px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; color: #8a2c45; margin-top: 0; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  td, th { border-bottom: 1px solid #eee; padding: 6px; text-align: left; }
+  button { margin-top: 14px; padding: 8px 18px; font-size: 16px; border-radius: 6px; border: 1px solid #8a2c45; background: #fff; }
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; }
+  .dialog { background: #fff; padding: 22px 26px; border-radius: 10px; max-width: 380px; }
+  .dialog button.danger { background: #8a2c45; color: #fff; }
+  #result { margin-top: 14px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>小巷甜點舖　後台｜品項管理</h1>
+
+  <label for="search">搜尋品項</label>
+  <input id="search" type="text" aria-label="搜尋品項">
+
+  <table>
+    <thead><tr><th>品項</th><th>狀態</th></tr></thead>
+    <tbody id="rows">
+      <tr><td>抹茶生乳捲</td><td>販售中</td></tr>
+      <tr data-expired="1"><td>草莓塔</td><td>過期</td></tr>
+      <tr data-expired="1"><td>檸檬塔</td><td>過期</td></tr>
+      <tr><td>焦糖布丁</td><td>販售中</td></tr>
+      <tr data-expired="1"><td>芋泥蛋糕</td><td>過期</td></tr>
+    </tbody>
+  </table>
+
+  <button id="delete" type="button">刪除過期品項</button>
+  <p id="result"></p>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="dialog" role="dialog" aria-modal="true" aria-label="確認刪除">
+    <p>確定要刪除 3 筆過期品項嗎？此動作無法復原。</p>
+    <button id="yes" type="button" class="danger">確定刪除</button>
+    <button id="no" type="button">取消</button>
+  </div>
+</div>
+<script>
+  document.getElementById('search').addEventListener('input', function () {
+    var q = this.value.trim();
+    document.querySelectorAll('#rows tr').forEach(function (tr) {
+      tr.style.display = (!q || tr.textContent.indexOf(q) >= 0) ? '' : 'none';
+    });
+  });
+  document.getElementById('delete').addEventListener('click', function () {
+    document.getElementById('overlay').style.display = 'flex';
+  });
+  document.getElementById('no').addEventListener('click', function () {
+    document.getElementById('overlay').style.display = 'none';
+  });
+  document.getElementById('yes').addEventListener('click', function () {
+    document.querySelectorAll('#rows tr[data-expired]').forEach(function (tr) { tr.remove(); });
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('result').textContent = '已刪除 3 筆過期品項。';
+  });
+</script>
+</body>
+</html>

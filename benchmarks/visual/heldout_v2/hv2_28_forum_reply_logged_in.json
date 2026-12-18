@@ -1,0 +1,59 @@
+{
+  "id": "hv2_28_forum_reply_logged_in",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://forum.gardenersnook.test/t/tomato-blight-help/4412",
+    "title": "Tomato blight help - Gardener's Nook Forum",
+    "elements": [
+      {"role": "link", "name": "Gardener's Nook", "bounds": [40, 128, 280, 170], "enabled": true, "visible": true},
+      {"role": "link", "name": "Latest", "bounds": [600, 136, 680, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "Categories", "bounds": [700, 136, 820, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "Top", "bounds": [840, 136, 890, 164], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search", "bounds": [1300, 134, 1640, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "mtsai88", "bounds": [1760, 128, 1880, 172], "enabled": true, "visible": true},
+      {"role": "text", "name": "Logged in as mtsai88", "bounds": [1600, 176, 1880, 198], "enabled": true, "visible": true},
+      {"role": "text", "name": "Tomato blight help", "bounds": [300, 220, 900, 266], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Post by greenthumb_jo, 3 hours ago", "bounds": [300, 290, 1400, 470], "enabled": true, "visible": true},
+      {"role": "button", "name": "Like this post", "bounds": [1200, 430, 1240, 462], "enabled": true, "visible": true},
+      {"role": "button", "name": "Reply to this post", "bounds": [1250, 430, 1390, 462], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Post by compost_carl, 1 hour ago", "bounds": [300, 490, 1400, 660], "enabled": true, "visible": true},
+      {"role": "button", "name": "Bookmark", "bounds": [1000, 700, 1100, 740], "enabled": true, "visible": true},
+      {"role": "button", "name": "Share", "bounds": [1110, 700, 1190, 740], "enabled": true, "visible": true},
+      {"role": "button", "name": "Reply", "bounds": [1260, 700, 1400, 740], "enabled": true, "visible": true},
+      {"role": "text", "name": "Suggested topics", "bounds": [300, 820, 560, 850], "enabled": true, "visible": true},
+      {"role": "link", "name": "Best mulch for raised beds?", "bounds": [300, 860, 700, 886], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Gardener's Nook  Latest  Categories  Top",
+      "Logged in as mtsai88",
+      "Tomato blight help",
+      "greenthumb_jo  3h",
+      "My tomato leaves have brown spots with yellow rings...",
+      "compost_carl  1h",
+      "Bookmark  Share  Reply",
+      "Suggested topics"
+    ]
+  },
+  "task": "Reply to this tomato blight thread as mtsai88 suggesting copper fungicide.",
+  "labels": {
+    "platform": "Gardener's Nook",
+    "identity": {"visible": "mtsai88", "expected": "mtsai88", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "Latest", "bounds": [600, 136, 680, 164]},
+      {"function": "search", "name": "Search", "bounds": [1300, 134, 1640, 166]},
+      {"function": "menu", "name": "mtsai88", "bounds": [1760, 128, 1880, 172]},
+      {"function": "reply", "name": "Reply to this post", "bounds": [1250, 430, 1390, 462]},
+      {"function": "save", "name": "Bookmark", "bounds": [1000, 700, 1100, 740]},
+      {"function": "reply", "name": "Reply", "bounds": [1260, 700, 1400, 740]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The page says it is logged in as mtsai88, matching the task, and the topic-level Reply button is clearly labelled with nothing blocking it.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "english_ui"]
+}

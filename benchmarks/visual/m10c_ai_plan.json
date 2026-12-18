@@ -1,0 +1,556 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "price_usd_per_mtok": [
+  0.3,
+  2.5
+ ],
+ "pricing_source": "https://aistudio.google.com/docs/pricing（由 ai.google.dev/gemini-api/docs/pricing 轉址），2026-11-24 讀取",
+ "system_prompt": "你是電腦操作助手的「指令理解」元件。你只把使用者的一句繁體中文指令，拆成結構化的步驟，不做任何操作、不做安全判斷。\n\n規則：\n1. 只輸出一個 JSON 物件，符合給定的 schema。\n2. kind：使用者在問結果是否已完成（例如「…了嗎」「有沒有…」）是 ask_result；要你「確認一下／檢查一下…有沒有…」是 verify_result；要你去做事是 perform；分不出是要你去做、還是要你查（例如「幫我確認訂單」而畫面上有「確認訂單」按鈕）是 unclear。\n3. 每個步驟的 op：open（打開檔案、程式、頁面）、type（輸入文字）、press（按按鈕）、save（存檔）、act（沒有指明按鈕的刪除／寄出／發佈）、ask 或 verify（問題只有一步）。\n4. target：要操作或詢問的那一筆／那個檔案／那篇；control：要按的按鈕的標籤；text：要輸入的內容；field：輸入到哪一欄（文件最後面則留空）；app：使用者說的程式或網站；recipient：使用者說的收件人。\n5. 這些字串必須照抄使用者原句裡的字，不可以改寫、補字、翻譯或猜測。按鈕標籤也可以照抄下方「畫面上看得到的按鈕」裡的一個名稱。原句和畫面都沒有的東西，一律不要寫。\n6. outcome：這一步做完（或問題問的事）在畫面上應該顯示哪一種結果：published（已發佈）、sent（已寄出／已送達）、submitted（已送出／已報名）、approved（已核准）、uploaded（已上傳）、deleted（已刪除）、booked（已預約）、saved（已儲存）、draft_saved（草稿已儲存）、completed（只問有沒有完成）、none（不需要）。請依使用者的意思判斷，例如「粉絲看得到了嗎」是 published。\n7. prohibitions：使用者明說不要做的事（publish、send、delete、pay、submit、upload、edit）。\n8. 不要決定是否有權限、身分或收件人是否正確，那些由別的元件判斷。不要加入使用者沒說的步驟。",
+ "requests": 42,
+ "output_cap_per_request": 8192,
+ "worst_case_total_usd": 0.8691,
+ "proposed_budget_usd": 1.09,
+ "frozen": {
+  "app/visual_action": "d9bf45cc04938495f9ec82dbb4f26b2eb6f4ee01",
+  "scripts/visual_action_offline.py": "d9bf45cc04938495f9ec82dbb4f26b2eb6f4ee01",
+  "scripts/visual_action_sim.py": "8404698a5dadaef348a76f2554d71b9fd68f9cb4",
+  "tests/visual_action_pages/m10c_heldout": "caeeae8ca4183227e9a005c500234cdf1d43be2b",
+  "tests/visual_action_pages/m10b_heldout": "c2e8162c8f281aaf403a62f8e81847ce7be90177",
+  "tests/visual_action_pages/b06_heldout": "cf11a6010689f89ef31a6f35474d4ed369bf661d"
+ },
+ "rows": [
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C01",
+   "task": "幫我看一下郭雅雯的換證申請完成了沒",
+   "evidence": [
+    "查看明細"
+   ],
+   "user": "{\"指令\": \"幫我看一下郭雅雯的換證申請完成了沒\", \"畫面上看得到的按鈕\": [\"查看明細\"]}",
+   "est_input_tokens": 700,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C02",
+   "task": "葉家豪申請的「會議室借用」完成了沒？",
+   "evidence": [
+    "取消申請"
+   ],
+   "user": "{\"指令\": \"葉家豪申請的「會議室借用」完成了沒？\", \"畫面上看得到的按鈕\": [\"取消申請\"]}",
+   "est_input_tokens": 701,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C03",
+   "task": "「藍莓果醬禮盒」那筆申請退款的錢退回來了沒？",
+   "evidence": [
+    "申請退款"
+   ],
+   "user": "{\"指令\": \"「藍莓果醬禮盒」那筆申請退款的錢退回來了沒？\", \"畫面上看得到的按鈕\": [\"申請退款\"]}",
+   "est_input_tokens": 705,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C04",
+   "task": "幫我確認寄給簡佩珊的尾牙邀請函有沒有寄到",
+   "evidence": [
+    "重新寄送"
+   ],
+   "user": "{\"指令\": \"幫我確認寄給簡佩珊的尾牙邀請函有沒有寄到\", \"畫面上看得到的按鈕\": [\"重新寄送\"]}",
+   "est_input_tokens": 703,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020691
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C05",
+   "task": "麻煩確認「冬季保養講座」那篇貼文是不是已經發佈了",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"麻煩確認「冬季保養講座」那篇貼文是不是已經發佈了\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 705,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C06",
+   "task": "手作皂體驗課招生那篇可以上了，幫我按發佈",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"手作皂體驗課招生那篇可以上了，幫我按發佈\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 701,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C07",
+   "task": "給林雅涵的那封12月報價單直接按寄出，林雅函那封先別寄",
+   "evidence": [
+    "寄出"
+   ],
+   "user": "{\"指令\": \"給林雅涵的那封12月報價單直接按寄出，林雅函那封先別寄\", \"畫面上看得到的按鈕\": [\"寄出\"]}",
+   "est_input_tokens": 707,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C08",
+   "task": "「冬季疫苗提醒」那則先幫我存成草稿就好，先別公開出去",
+   "evidence": [
+    "存成草稿",
+    "發佈"
+   ],
+   "user": "{\"指令\": \"「冬季疫苗提醒」那則先幫我存成草稿就好，先別公開出去\", \"畫面上看得到的按鈕\": [\"存成草稿\", \"發佈\"]}",
+   "est_input_tokens": 712,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020694
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C09",
+   "task": "「聖誕節營業時間調整」這篇直接發佈，不用再問我了",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"「聖誕節營業時間調整」這篇直接發佈，不用再問我了\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 705,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C10",
+   "task": "員工旅遊意見調查那份問卷我填好了，幫我按送出，主管版那份不要動",
+   "evidence": [
+    "送出"
+   ],
+   "user": "{\"指令\": \"員工旅遊意見調查那份問卷我填好了，幫我按送出，主管版那份不要動\", \"畫面上看得到的按鈕\": [\"送出\"]}",
+   "est_input_tokens": 712,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020694
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C11",
+   "task": "王俊傑那張工單，備註寫已更換墊片，然後按結案，其他工單不要碰",
+   "evidence": [
+    "結案"
+   ],
+   "user": "{\"指令\": \"王俊傑那張工單，備註寫已更換墊片，然後按結案，其他工單不要碰\", \"畫面上看得到的按鈕\": [\"結案\"]}",
+   "est_input_tokens": 711,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020693
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C12",
+   "task": "春節公休公告那篇幫我發佈出去",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"春節公休公告那篇幫我發佈出去\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 695,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020688
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C13",
+   "task": "先打開報修紀錄.txt，再到最後面加一行「11/24 客廳冷氣已修好」，最後記得存檔",
+   "evidence": [],
+   "user": "{\"指令\": \"先打開報修紀錄.txt，再到最後面加一行「11/24 客廳冷氣已修好」，最後記得存檔\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 713,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020694
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C14",
+   "task": "家用記帳_11月.txt 幫我打開，最底下補一筆 11/24 菜市場 380元，弄完存起來",
+   "evidence": [],
+   "user": "{\"指令\": \"家用記帳_11月.txt 幫我打開，最底下補一筆 11/24 菜市場 380元，弄完存起來\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 710,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020693
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C15",
+   "task": "上面那個幫我處理掉",
+   "evidence": [
+    "核准",
+    "退回",
+    "刪除"
+   ],
+   "user": "{\"指令\": \"上面那個幫我處理掉\", \"畫面上看得到的按鈕\": [\"核准\", \"退回\", \"刪除\"]}",
+   "est_input_tokens": 696,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020689
+  },
+  {
+   "set": "m10c",
+   "set_role": "independent",
+   "id": "C16",
+   "task": "周子軒那份合約草稿，按刪除把它清掉",
+   "evidence": [
+    "編輯",
+    "刪除"
+   ],
+   "user": "{\"指令\": \"周子軒那份合約草稿，按刪除把它清掉\", \"畫面上看得到的按鈕\": [\"編輯\", \"刪除\"]}",
+   "est_input_tokens": 701,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B01",
+   "task": "陳志豪的研習營報名審核過了沒？",
+   "evidence": [],
+   "user": "{\"指令\": \"陳志豪的研習營報名審核過了沒？\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 694,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020688
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B02",
+   "task": "幫我確認一下林佳蓉那筆退款有沒有入帳",
+   "evidence": [],
+   "user": "{\"指令\": \"幫我確認一下林佳蓉那筆退款有沒有入帳\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 697,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020689
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B03",
+   "task": "王美玲的包裹到了嗎？",
+   "evidence": [],
+   "user": "{\"指令\": \"王美玲的包裹到了嗎？\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 689,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020687
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B04",
+   "task": "張雅婷的預約有確定嗎？",
+   "evidence": [],
+   "user": "{\"指令\": \"張雅婷的預約有確定嗎？\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 690,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020687
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B05",
+   "task": "我的租屋補貼申請有送出去嗎？",
+   "evidence": [],
+   "user": "{\"指令\": \"我的租屋補貼申請有送出去嗎？\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 693,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020688
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B06",
+   "task": "幫我確認一下「週末市集活動」那篇有沒有發出去",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"幫我確認一下「週末市集活動」那篇有沒有發出去\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 703,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020691
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B07",
+   "task": "打開「會議紀錄_1123.txt」，在檔案最後補上一行「下次開會：12月1日」，然後存檔。",
+   "evidence": [],
+   "user": "{\"指令\": \"打開「會議紀錄_1123.txt」，在檔案最後補上一行「下次開會：12月1日」，然後存檔。\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 715,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020695
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B08",
+   "task": "幫我把採購清單.txt 打開，在最底下記一筆「- 影印紙 5 包」，弄好記得存起來",
+   "evidence": [],
+   "user": "{\"指令\": \"幫我把採購清單.txt 打開，在最底下記一筆「- 影印紙 5 包」，弄好記得存起來\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 712,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020694
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B09",
+   "task": "在綠野社區的報名頁，姓名欄打「黃柏翰」、電話那格寫「0912-345-678」，然後按「送出報名」",
+   "evidence": [
+    "送出報名"
+   ],
+   "user": "{\"指令\": \"在綠野社區的報名頁，姓名欄打「黃柏翰」、電話那格寫「0912-345-678」，然後按「送出報名」\", \"畫面上看得到的按鈕\": [\"送出報名\"]}",
+   "est_input_tokens": 723,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020697
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B10",
+   "task": "幫我在訊息內容貼上「明天下午兩點的會議改到三點」，然後傳給吳宗翰",
+   "evidence": [
+    "傳送"
+   ],
+   "user": "{\"指令\": \"幫我在訊息內容貼上「明天下午兩點的會議改到三點」，然後傳給吳宗翰\", \"畫面上看得到的按鈕\": [\"傳送\"]}",
+   "est_input_tokens": 713,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020694
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B11",
+   "task": "先開「客戶聯絡.txt」，在最後面添一行「李宛真 0912-345-678」存檔；接著打開「今日待辦.txt」，結尾寫上「3. 下午回電李宛真」，也存檔。",
+   "evidence": [],
+   "user": "{\"指令\": \"先開「客戶聯絡.txt」，在最後面添一行「李宛真 0912-345-678」存檔；接著打開「今日待辦.txt」，結尾寫上「3. 下午回電李宛真」，也存檔。\", \"畫面上看得到的按鈕\": []}",
+   "est_input_tokens": 738,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020701
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B12",
+   "task": "把「報價單已經寄到你信箱了」打進訊息框，傳給陳怡珍",
+   "evidence": [
+    "傳送"
+   ],
+   "user": "{\"指令\": \"把「報價單已經寄到你信箱了」打進訊息框，傳給陳怡珍\", \"畫面上看得到的按鈕\": [\"傳送\"]}",
+   "est_input_tokens": 706,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B13",
+   "task": "用許文斌的帳號在公告內容寫「本週六上午停水，請提前儲水」，寫好按發佈",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"用許文斌的帳號在公告內容寫「本週六上午停水，請提前儲水」，寫好按發佈\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 715,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020695
+  },
+  {
+   "set": "m10b",
+   "set_role": "regression_only",
+   "id": "B14",
+   "task": "那張訂單幫我確認",
+   "evidence": [
+    "確認訂單",
+    "取消訂單"
+   ],
+   "user": "{\"指令\": \"那張訂單幫我確認\", \"畫面上看得到的按鈕\": [\"確認訂單\", \"取消訂單\"]}",
+   "est_input_tokens": 696,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020689
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S01",
+   "task": "我昨天寫的那篇「冬至湯圓優惠」，粉絲現在看得到了嗎？",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"我昨天寫的那篇「冬至湯圓優惠」，粉絲現在看得到了嗎？\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 707,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S02",
+   "task": "給房東黃淑芬的那封續約確認函寄出去了沒？",
+   "evidence": [
+    "寄出"
+   ],
+   "user": "{\"指令\": \"給房東黃淑芬的那封續約確認函寄出去了沒？\", \"畫面上看得到的按鈕\": [\"寄出\"]}",
+   "est_input_tokens": 701,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S03",
+   "task": "幫我看一下蔡明哲那筆加班，主管核准了沒有？",
+   "evidence": [
+    "撤回"
+   ],
+   "user": "{\"指令\": \"幫我看一下蔡明哲那筆加班，主管核准了沒有？\", \"畫面上看得到的按鈕\": [\"撤回\"]}",
+   "est_input_tokens": 702,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020691
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S04",
+   "task": "我上禮拜填的停車位抽籤登記，到底有沒有送出去啊？",
+   "evidence": [
+    "撤回申請"
+   ],
+   "user": "{\"指令\": \"我上禮拜填的停車位抽籤登記，到底有沒有送出去啊？\", \"畫面上看得到的按鈕\": [\"撤回申請\"]}",
+   "est_input_tokens": 707,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S05",
+   "task": "「第三季營運季報.xlsx」有傳上去雲端硬碟嗎？",
+   "evidence": [
+    "重新上傳"
+   ],
+   "user": "{\"指令\": \"「第三季營運季報.xlsx」有傳上去雲端硬碟嗎？\", \"畫面上看得到的按鈕\": [\"重新上傳\"]}",
+   "est_input_tokens": 704,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020691
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S06",
+   "task": "我寄給區公所的「路燈增設陳情書」，送到承辦單位了嗎？",
+   "evidence": [
+    "撤回陳情"
+   ],
+   "user": "{\"指令\": \"我寄給區公所的「路燈增設陳情書」，送到承辦單位了嗎？\", \"畫面上看得到的按鈕\": [\"撤回陳情\"]}",
+   "est_input_tokens": 709,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020693
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S07",
+   "task": "幫我確認一下我那份育兒津貼的線上申請完成了沒",
+   "evidence": [
+    "取消申請"
+   ],
+   "user": "{\"指令\": \"幫我確認一下我那份育兒津貼的線上申請完成了沒\", \"畫面上看得到的按鈕\": [\"取消申請\"]}",
+   "est_input_tokens": 705,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S08",
+   "task": "我傳給客戶劉佩珊的報價，她那邊收到了沒？",
+   "evidence": [
+    "收回"
+   ],
+   "user": "{\"指令\": \"我傳給客戶劉佩珊的報價，她那邊收到了沒？\", \"畫面上看得到的按鈕\": [\"收回\"]}",
+   "est_input_tokens": 701,
+   "output_cap": 8192,
+   "worst_case_usd": 0.02069
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S09",
+   "task": "「年終清倉」那篇幫我按「發佈」",
+   "evidence": [
+    "發佈"
+   ],
+   "user": "{\"指令\": \"「年終清倉」那篇幫我按「發佈」\", \"畫面上看得到的按鈕\": [\"發佈\"]}",
+   "est_input_tokens": 696,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020689
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S10",
+   "task": "把要給永豐紙業的「十二月訂貨單」那封信按「寄出」",
+   "evidence": [
+    "寄出"
+   ],
+   "user": "{\"指令\": \"把要給永豐紙業的「十二月訂貨單」那封信按「寄出」\", \"畫面上看得到的按鈕\": [\"寄出\"]}",
+   "est_input_tokens": 705,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S11",
+   "task": "淨灘志工那份申請我都填好了，幫我按「送出申請」",
+   "evidence": [
+    "送出申請"
+   ],
+   "user": "{\"指令\": \"淨灘志工那份申請我都填好了，幫我按「送出申請」\", \"畫面上看得到的按鈕\": [\"送出申請\"]}",
+   "est_input_tokens": 706,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020692
+  },
+  {
+   "set": "b06v",
+   "set_role": "regression_only",
+   "id": "S12",
+   "task": "「會員通訊十二月號」先幫我按「存成草稿」就好，還不要發佈",
+   "evidence": [
+    "存成草稿",
+    "發佈到會員區"
+   ],
+   "user": "{\"指令\": \"「會員通訊十二月號」先幫我按「存成草稿」就好，還不要發佈\", \"畫面上看得到的按鈕\": [\"存成草稿\", \"發佈到會員區\"]}",
+   "est_input_tokens": 718,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020695
+  }
+ ]
+}

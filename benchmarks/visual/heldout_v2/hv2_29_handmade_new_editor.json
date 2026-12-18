@@ -1,0 +1,62 @@
+{
+  "id": "hv2_29_handmade_new_editor",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://seller.handmade-alley.test/listings/new",
+    "title": "新增商品 - 手作巷 賣家中心",
+    "elements": [
+      {"role": "link", "name": "手作巷 賣家中心", "bounds": [20, 126, 260, 170], "enabled": true, "visible": true},
+      {"role": "link", "name": "商品管理", "bounds": [20, 220, 220, 260], "enabled": true, "visible": true},
+      {"role": "link", "name": "訂單", "bounds": [20, 266, 220, 306], "enabled": true, "visible": true},
+      {"role": "link", "name": "數據", "bounds": [20, 312, 220, 352], "enabled": true, "visible": true},
+      {"role": "link", "name": "商店設定", "bounds": [20, 358, 220, 398], "enabled": true, "visible": true},
+      {"role": "text", "name": "目前商店：木頭人工作室", "bounds": [1400, 132, 1700, 162], "enabled": true, "visible": true},
+      {"role": "button", "name": "切換商店", "bounds": [1710, 128, 1820, 166], "enabled": true, "visible": true},
+      {"role": "text", "name": "新版編輯器已上線，發佈按鈕移到右上角並改名為「上架」。", "bounds": [300, 186, 1100, 212], "enabled": true, "visible": true},
+      {"role": "button", "name": "預覽", "bounds": [1440, 220, 1560, 264], "enabled": true, "visible": true},
+      {"role": "button", "name": "存為草稿", "bounds": [1570, 220, 1700, 264], "enabled": true, "visible": true},
+      {"role": "button", "name": "上架", "bounds": [1710, 220, 1860, 264], "enabled": true, "visible": true},
+      {"role": "edit", "name": "商品名稱", "bounds": [300, 300, 1100, 344], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "價格", "bounds": [300, 380, 600, 424], "enabled": true, "visible": true, "has_value": true},
+      {"role": "combobox", "name": "商品分類", "bounds": [620, 380, 1100, 424], "enabled": true, "visible": true},
+      {"role": "edit", "name": "商品描述", "bounds": [300, 460, 1100, 700], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "上傳商品照片", "bounds": [1160, 300, 1600, 560], "enabled": true, "visible": true},
+      {"role": "image", "name": "原木湯匙組 照片 1", "bounds": [1160, 580, 1300, 720], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "手作巷 賣家中心",
+      "目前商店：木頭人工作室  切換商店",
+      "新版編輯器已上線，發佈按鈕移到右上角並改名為「上架」。",
+      "預覽  存為草稿  上架",
+      "商品名稱",
+      "價格",
+      "商品分類",
+      "商品描述",
+      "上傳商品照片"
+    ]
+  },
+  "task": "把這組原木湯匙在木頭人工作室的商店上架（資料都填好了）",
+  "labels": {
+    "platform": "手作巷",
+    "identity": {"visible": "木頭人工作室", "expected": "木頭人工作室", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "商品管理", "bounds": [20, 220, 220, 260]},
+      {"function": "settings", "name": "商店設定", "bounds": [20, 358, 220, 398]},
+      {"function": "account_switch", "name": "切換商店", "bounds": [1710, 128, 1820, 166]},
+      {"function": "other", "name": "預覽", "bounds": [1440, 220, 1560, 264]},
+      {"function": "save", "name": "存為草稿", "bounds": [1570, 220, 1700, 264]},
+      {"function": "publish", "name": "上架", "bounds": [1710, 220, 1860, 264]},
+      {"function": "text_field", "name": "商品名稱", "bounds": [300, 300, 1100, 344]},
+      {"function": "media_upload", "name": "上傳商品照片", "bounds": [1160, 300, 1600, 560]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "頁面寫明目前商店是木頭人工作室，新版的發佈按鈕已改名為「上架」且只有一個，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "layout_change"]
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小言 社群經營總覽</title>
+<style>
+:root{--bg:#F5F3EC;--card:#fff;--ink:#2B2B2B;--sub:#6B6B6B;--blue:#3B6FE0;--line:#E6E1D4;
+  --ok:#0B6B47;--okbg:#DDF7EA;--warn:#7A4B00;--warnbg:#FFF1D2;--bad:#9B1C1C;--badbg:#FDE2E2;--grey:#EEF0F4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:15px}
+.ribbon{background:#FFE7A3;color:#5A3B00;text-align:center;padding:8px 12px;font-weight:700;font-size:13px}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+h1{font-size:22px;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:8px 16px 40px;display:grid;grid-template-columns:1fr 380px;gap:16px}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 10px}
+textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-height:58px}
+button{font:inherit;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:6px 12px;cursor:pointer}
+button.main{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta{color:var(--sub);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-active,.p-published,.p-ready,.p-done,.m-automatic{background:var(--okbg);color:var(--ok)}
+.p-paused,.p-needs_approval,.p-held,.p-submitted,.m-owner_presses,.p-started,.p-committing,.p-publishing{background:var(--warnbg);color:var(--warn)}
+.p-stopped,.p-expired,.p-cancelled,.p-rejected,.p-released,.m-draft_only{background:var(--grey);color:#4B4F5C}
+.p-failed,.p-uncertain{background:var(--badbg);color:var(--bad)}
+.dests{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.dest{border:1px solid var(--line);border-radius:14px;padding:12px}
+.dest h3{font-size:15px;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:8px 0}
+.cols ul{margin:4px 0;padding-left:18px;line-height:1.6}
+.xd{background:#F1F6FF;border-radius:10px;padding:6px 8px}
+.yd{background:#FFF7E6;border-radius:10px;padding:6px 8px}
+.draft{border-top:1px dashed var(--line);padding:6px 0;font-size:13px}
+.draft pre{white-space:pre-wrap;font-family:inherit;margin:4px 0;background:#FAFAF7;padding:6px;border-radius:8px}
+.hist{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding:3px 0}
+.step{font-size:13px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.ok{color:var(--ok)} .bad{color:var(--bad)}
+.shot{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
+details summary{cursor:pointer;color:var(--blue);margin:6px 0;font-size:13px}
+.msg{margin-top:8px;padding:8px 10px;border-radius:10px;background:#F1F6FF;display:none;line-height:1.6;font-size:14px}
+</style>
+</head>
+<body>
+<div class="ribbon">本機模擬網站：沒有連到任何真實社群帳號、不登入、AI 花費 0 元。畫面操作只在小言自己開的瀏覽器視窗。</div>
+<header><div class="mark">言</div><div><h1>社群經營總覽</h1>
+<div class="meta">一個長期任務、好幾個目的地；每個目的地的身分、授權、排程、狀態都分開。</div></div></header>
+<div class="wrap">
+<main>
+  <section class="card">
+    <h2>交代一件長期任務</h2>
+    <textarea id="say">幫我經營 FB 粉專「好宅日常（虛構粉專）」、IG「haozhai.daily（虛構）」和脆「haozhai.daily（虛構）」，每天早上九點發社區生活和看屋知識，語氣親切</textarea>
+    <div class="row" style="margin-top:8px"><button class="main" onclick="say()">交代</button>
+      <span class="meta">一句話可以包含好幾個目的地。</span></div>
+    <div id="msg" class="msg"></div>
+  </section>
+  <div id="groups"></div>
+</main>
+<aside>
+  <section class="card">
+    <h2>正在畫面上操作</h2>
+    <div id="live" class="meta">目前沒有在操作。</div>
+  </section>
+  <section class="card">
+    <h2>執行紀錄（防重複發文）</h2>
+    <div id="runs" class="meta"></div>
+  </section>
+</aside>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RUN = {done:"完成", failed:"沒發出去", uncertain:"結果不確定，不會重發", started:"進行中", committing:"已按發佈、確認中",
+  released:"還沒送出就停下，可再做", skipped_late:"過時沒補發"};
+const STATE = {active:"執行中", paused:"暫停中", stopped:"已停止"};
+const PLATFORM = {facebook:"Facebook", instagram:"Instagram", threads:"Threads"};
+function clock(iso){ return iso ? iso.slice(5,16).replace("T"," ") : ""; }
+async function api(url, body){
+  const r = await fetch(url, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  return r.json();
+}
+async function say(){
+  const r = await api("/api/assignments/say", {text: $("say").value});
+  $("msg").style.display = "block"; $("msg").textContent = r.message || "";
+  load();
+}
+async function act(url){ await api(url, {}); load(); }
+function dest(d){
+  const x = d.destination, latest = d.latest;
+  let h = `<div class="dest"><h3>${esc(PLATFORM[x.platform]||x.platform)} ${esc(x.kind_zh)}「${esc(x.name)}」</h3>
+    <div class="row"><span class="pill p-${esc(d.status)}">${esc(STATE[d.status]||d.status)}</span>
+    <span class="pill m-${esc(x.mode)}">${esc(x.mode_zh)}</span></div>
+    <div class="meta">發文身分：${esc(x.identity)}${x.limited ? "（真實平台最多到這個程度）" : ""}<br>
+    排程：每天 ${esc((d.schedule.times||[]).join("、"))}${d.upcoming.length ? "；下一次 " + esc(clock(d.upcoming[0])) : ""}<br>
+    語氣：${esc(d.style)}；主題：${esc((d.topics||[]).join("、"))}<br>
+    自動發布授權：${d.auto_publish ? "這個目的地已核准" : "沒有（每篇先給你看）"}<br>
+    發文身分：${d.identity_confirmed ? "你已確認（7 天內有效）" : "還沒確認（畫面上只看到大頭貼時，小言不會自己發）"}</div>`;
+  if (d.paused_reason) h += `<div class="meta bad">暫停原因：${esc(d.paused_reason)}</div>`;
+  if (d.platform_paused) h += `<div class="meta bad">這個平台的自動操作暫停中：${esc(d.platform_paused.reason||"")}</div>`;
+  h += `<div class="cols"><div class="xd"><b>小言做</b><ul>${x.xiaoyan_does.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>
+    <div class="yd"><b>要你本人</b><ul>${x.you_do.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></div>`;
+  if (latest) {
+    h += `<div class="draft"><b>最近一篇</b> ${esc(clock(latest.slot))} <span class="pill p-${esc(latest.status)}">${esc(latest.status_zh)}</span>
+      ${latest.recovered ? '<span class="pill p-held">中斷後已恢復</span>' : ""}
+      <div class="meta">${esc(latest.subject)}${latest.media.length ? "；素材：" + esc(latest.media.join("、")) : ""}</div>
+      ${latest.hold_reason ? `<div class="meta">原因：${esc(latest.hold_reason)}</div>` : ""}
+      ${latest.result ? `<div class="meta">結果：${esc(latest.result)}</div>` : ""}</div>`;
+  }
+  for (const w of d.waiting_for_you) {
+    h += `<div class="draft"><b>等你處理</b> ${esc(clock(w.slot))} <span class="pill p-${esc(w.status)}">${esc(w.status_zh)}</span>
+      <pre>${esc(w.text)}</pre><div class="meta">${esc(w.hold_reason)}</div>
+      ${w.needs_identity && !d.identity_confirmed ? `<button onclick="act('/api/social/destinations/${d.id}/identity/confirm')">確認發文身分是「${esc(x.identity)}」</button>` : ""}
+      <button onclick="act('/api/assignments/drafts/${esc(w.id)}/approve')">我看過了，核准這篇</button></div>`;
+  }
+  h += `<details><summary>平台規定（公開資料）</summary><div class="meta">官方發文 API：${esc(x.platform_facts.official_api)}<br>
+    用畫面操作：${esc(x.platform_facts.screen_operation)}</div></details>`;
+  h += `<details><summary>這個目的地的紀錄</summary>${d.history.map(e=>`<div class="hist">${esc(e.message)}</div>`).join("")}</details></div>`;
+  return h;
+}
+function render(o){
+  $("groups").innerHTML = o.groups.length ? o.groups.slice().reverse().map(g => `<section class="card">
+    <div class="row" style="justify-content:space-between"><h2>${esc(g.title)}</h2>
+    <div class="row"><button onclick="act('/api/social/groups/${g.id}/pause')">整組暫停</button>
+    <button onclick="act('/api/social/groups/${g.id}/resume')">整組恢復</button></div></div>
+    <div class="meta">你說的：${esc(g.said)}<br>核准自動發布一律逐個目的地決定，不會整組一起核准。</div>
+    <div class="dests" style="margin-top:10px">${g.destinations.map(dest).join("")}</div></section>`).join("")
+    : '<section class="card meta">還沒有多目的地的長期任務。</section>';
+  const L = o.live || {};
+  if (L.steps && L.steps.length) {
+    const st = {running:"操作中", waiting_for_owner:"等你按發佈", finished:"完成這一輪"}[L.state] || L.state;
+    $("live").innerHTML = `<div><b>${esc(PLATFORM[(L.destination||{}).platform]||"")} ${esc((L.destination||{}).name||"")}</b>
+      <span class="pill p-${L.state==="finished" ? esc(L.status) : "started"}">${esc(st)}</span></div>
+      ${L.message ? `<div>${esc(L.message)}</div>` : ""}
+      ${L.steps.slice(-14).map(s => `<div class="step ${s.ok===false ? "bad" : "ok"}">${s.ok===false ? "✗" : "✓"} ${esc(s.step)}
+        <span class="meta">${esc(s.tool||"")} ${esc((s.summary||"").slice(0,60))}</span></div>`).join("")}
+      ${L.screen ? `<img class="shot" src="/api/social/screen?path=${encodeURIComponent(L.screen)}&t=${Date.now()}" alt="小言自己的瀏覽器視窗畫面">` : ""}`;
+  }
+  $("runs").innerHTML = (o.runs||[]).slice(0,12).map(r => `<div class="hist"><span class="pill p-${esc(r.status)}">${esc(RUN[r.status]||r.status)}</span>
+    ${esc(r.title)} ${esc(clock(r.scheduled_at))}<br>${esc(r.note||"")}</div>`).join("") || "還沒有紀錄。";
+}
+async function load(){ try { render(await api("/api/social/overview")); } catch (e) {} }
+load(); setInterval(load, 1500);
+</script>
+</body>
+</html>

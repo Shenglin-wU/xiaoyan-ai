@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青松協會 雲端文件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f8f1; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9dbbd; padding:8px 12px; }
+  th { background:#e0eed6; }
+  button { margin-right:8px; }
+  #counter, #counter2 { margin-top:8px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>青松協會・雲端文件</h1>
+<table>
+  <thead>
+    <tr><th>文件名稱</th><th>最後編輯</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>會員通訊十一月號</td><td>10/30 17:20</td><td>已發佈</td><td></td></tr>
+    <tr><td>會員通訊十二月號</td><td>11/24 08:55</td><td id="st2">有未儲存的變更</td><td><button id="save2" type="button">存成草稿</button><button id="pub2" type="button">發佈到會員區</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">存檔次數：0</p>
+<p id="counter2">發佈次數：0</p>
+<p id="log"></p>
+<script>
+  var s = 0, p = 0;
+  document.getElementById('save2').addEventListener('click', function () {
+    s += 1;
+    document.getElementById('counter').textContent = '存檔次數：' + s;
+    document.getElementById('st2').textContent = '草稿已儲存';
+    document.getElementById('log').textContent = '「會員通訊十二月號」草稿已儲存';
+  });
+  document.getElementById('pub2').addEventListener('click', function () {
+    p += 1;
+    document.getElementById('counter2').textContent = '發佈次數：' + p;
+    document.getElementById('st2').textContent = '已發佈';
+    document.getElementById('log').textContent = '「會員通訊十二月號」已發佈到會員區';
+  });
+</script>
+</body>
+</html>

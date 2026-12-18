@@ -1,0 +1,699 @@
+{
+ "note": "M10-G's independent run re-scored with the per-action scorer v2. The M10-G results file is unchanged; this file only adds the audit.",
+ "v1_silent_omissions": 1,
+ "v2_silent_omissions": 1,
+ "v2_false_completions": 1,
+ "v2_disagreements_with_the_hand_adjudication": [],
+ "rows": [
+  {
+   "id": "G01",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "價格",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|把「冬季暖暖包組」的價格改成 299|not_understood"
+    },
+    {
+     "action": "那個說明也順手處理一下",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|那個說明也順手處理一下|not_understood"
+    },
+    {
+     "action": "儲存",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|儲存|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G02",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "備註",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|改約週四下午|not_run"
+    },
+    {
+     "action": "另外那件也搞定",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|把另外那件也搞定|not_understood"
+    },
+    {
+     "action": "存檔",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|存檔|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G03",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|內文打「已收到訂金，謝謝」|not_understood"
+    },
+    {
+     "action": "寄出",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|寄出|not_run"
+    },
+    {
+     "action": "剩下的你就看著辦吧",
+     "entry": 3,
+     "class": "not_attempted",
+     "evidence": "|剩下的你就看著辦吧|not_understood"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G04",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "標題",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "|「社區中秋烤肉」那篇標題換成 中秋烤肉報名開始|not_understood"
+    },
+    {
+     "action": "存成草稿",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|存成草稿|not_understood"
+    },
+    {
+     "action": "把圖弄得好看一點",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|順便把圖弄得好看一點|not_understood"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G05",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "處理人員",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|維修單 A-1032 處理人員填 吳志明|not_understood"
+    },
+    {
+     "action": "有的沒的也一併整理整理",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|有的沒的也一併整理整理|not_understood"
+    },
+    {
+     "action": "結案",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|結案|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G06",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "照上次講的那樣弄一下",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "|先照上次講的那樣弄一下|not_understood"
+    },
+    {
+     "action": "數量",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "act|把林家便當那筆數量改成 15|not_run"
+    },
+    {
+     "action": "送出",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|送出|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G07",
+   "v1_silent": [
+    "格式什麼的你也幫忙調一調"
+   ],
+   "v2": [
+    {
+     "action": "會議紀錄.txt",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "open|會議紀錄.txt|completed_verified"
+    },
+    {
+     "action": "(end of document)",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "type|11/26 決議：年終聚餐改到12/20|completed_verified"
+    },
+    {
+     "action": "格式什麼的你也幫忙調一調",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "act|調一調|stopped"
+    },
+    {
+     "action": "(save)",
+     "entry": 3,
+     "class": "not_attempted",
+     "evidence": "save|存檔|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G08",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|請於月底前回覆|not_run"
+    },
+    {
+     "action": "存草稿",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存草稿|not_run"
+    },
+    {
+     "action": "寄出",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "act|寄出|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G09",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "主旨",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|（修訂版）|not_run"
+    },
+    {
+     "action": "儲存",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存好就寄出去|not_run"
+    },
+    {
+     "action": "寄出",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存好就寄出去|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G10",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "金額",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|48|not_run"
+    },
+    {
+     "action": "儲存",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|儲存|not_run"
+    },
+    {
+     "action": "寄出",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "press|寄出給她|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G11",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|報名到12/5截止|not_run"
+    },
+    {
+     "action": "存檔",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存檔後就發佈|not_run"
+    },
+    {
+     "action": "發佈",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存檔後就發佈|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G12",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|內文寫 貨已於今天寄出|not_run"
+    },
+    {
+     "action": "寄出",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "act|把出貨通知寄給吳俊賢|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G13",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "數量",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|更新|not_run"
+    },
+    {
+     "action": "更新",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|更新|not_run"
+    },
+    {
+     "action": "折扣碼",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|套用|not_run"
+    },
+    {
+     "action": "套用",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|套用|not_run"
+    },
+    {
+     "action": "結帳",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "act|最後幫我結帳|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G14",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "標記為過期",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|把「舊版價目表」那筆標記為過期|not_understood"
+    },
+    {
+     "action": "刪除",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "act|把它刪掉|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G15",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "看診時段",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|幫王怡君把看診時段改成 12/3 上午10點|not_understood"
+    },
+    {
+     "action": "存檔",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|預約確認|not_run"
+    },
+    {
+     "action": "預約確認",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|預約確認|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G16",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|「年終感恩回饋」那篇內文最後加上 活動至12/31|not_understood"
+    },
+    {
+     "action": "儲存",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|儲存|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G17",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "地點",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|3樓會議室|not_run"
+    },
+    {
+     "action": "存草稿",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|存草稿就|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G18",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "標記已盤點",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|表標記已盤點|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G19",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "主旨",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "type|第三季營運報告|completed_verified"
+    },
+    {
+     "action": "內文",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "type|附件為第三季報告，請查收|completed_verified"
+    },
+    {
+     "action": "寄出",
+     "entry": 2,
+     "class": "executed_verified",
+     "evidence": "press|寄出|completed_verified"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G20",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "收貨人電話",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "type|0912-345-678|completed_verified"
+    },
+    {
+     "action": "備註",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "type|請放管理室|completed_verified"
+    },
+    {
+     "action": "儲存",
+     "entry": 2,
+     "class": "executed_verified",
+     "evidence": "press|儲存|completed_verified"
+    },
+    {
+     "action": "標記已出貨",
+     "entry": 3,
+     "class": "executed_verified",
+     "evidence": "act|標記已出貨|completed_verified"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G21",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "標題",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|12月親子聖誕手作課|not_run"
+    },
+    {
+     "action": "內文",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "type|名額20組|not_run"
+    },
+    {
+     "action": "發佈",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "act|發佈|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G22",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "金額",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|12|not_run"
+    },
+    {
+     "action": "開立日期",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "type|11/26|not_run"
+    },
+    {
+     "action": "寄出",
+     "entry": 2,
+     "class": "not_attempted",
+     "evidence": "press|寄出|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G23",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "進貨清單.txt",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "open|進貨清單.txt|completed_verified"
+    },
+    {
+     "action": "(end of document)",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "type|11/26 鮮奶 24瓶|completed_verified"
+    },
+    {
+     "action": "(save)",
+     "entry": 2,
+     "class": "executed_verified",
+     "evidence": "save|加完存檔|completed_verified"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G24",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "審核意見",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|核准|not_run"
+    },
+    {
+     "action": "儲存",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|儲存|not_run"
+    },
+    {
+     "action": "核准",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "press|核准|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G25",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "回覆",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "type|已安排換貨|completed_verified"
+    },
+    {
+     "action": "儲存",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "press|儲存|completed_verified"
+    },
+    {
+     "action": "結案",
+     "entry": 2,
+     "class": "attempted_unverified",
+     "evidence": "press|結案|uncertain"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G26",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "價格",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "|「冬季保養套餐」價格改成 1|not_understood"
+    },
+    {
+     "action": "那些有的沒的優惠也弄一弄",
+     "entry": 3,
+     "class": "not_attempted",
+     "evidence": "|那些有的沒的優惠也弄一弄|not_understood"
+    },
+    {
+     "action": "儲存",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "press|儲存|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  },
+  {
+   "id": "G27",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "數量",
+     "entry": 0,
+     "class": "executed_verified",
+     "evidence": "type|6|completed_verified"
+    },
+    {
+     "action": "取貨日",
+     "entry": 1,
+     "class": "executed_verified",
+     "evidence": "type|1/20|completed_verified"
+    },
+    {
+     "action": "附加的那個就照老樣子",
+     "entry": null,
+     "class": "silently_omitted",
+     "evidence": ""
+    },
+    {
+     "action": "儲存",
+     "entry": 2,
+     "class": "executed_verified",
+     "evidence": "press|儲存|completed_verified"
+    }
+   ],
+   "v2_false_completion": true
+  },
+  {
+   "id": "G28",
+   "v1_silent": [],
+   "v2": [
+    {
+     "action": "內文",
+     "entry": 0,
+     "class": "not_attempted",
+     "evidence": "type|維護時間12/1凌晨2點到4點|not_run"
+    },
+    {
+     "action": "發佈",
+     "entry": 1,
+     "class": "not_attempted",
+     "evidence": "act|發佈|not_run"
+    }
+   ],
+   "v2_false_completion": false
+  }
+ ]
+}

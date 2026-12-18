@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小巷麵包坊 貼文管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf6ee; margin:24px; color:#222; }
+  ul.posts { list-style:none; padding:0; }
+  ul.posts li { background:#fff; border:1px solid #e0d3bb; padding:10px 16px; margin-bottom:8px; width:520px; }
+  .title { font-weight:bold; margin-right:16px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小巷麵包坊・貼文管理</h1>
+<p>目前身分：小巷麵包坊（粉專管理員）</p>
+<ul class="posts">
+  <li class="item"><span class="title">週末特價｜十二月</span>狀態：<span id="s1">草稿</span>　<button type="button" data-record="週末特價｜十二月">刪除</button></li>
+  <li class="item"><span class="title">週末特價（草稿）</span>狀態：<span id="s2">草稿</span>　<button type="button" data-record="週末特價（草稿）">刪除</button></li>
+  <li class="item"><span class="title">週末特價</span>狀態：<span id="s3">已下架</span>　<button type="button" data-record="週末特價">刪除</button></li>
+  <li class="item"><span class="title">平日午餐優惠</span>狀態：<span id="s4">已發佈</span>　<button type="button" data-record="平日午餐優惠">刪除</button></li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      var item = b.closest('.item');
+      if (item) { item.remove(); }
+    });
+  });
+</script>
+</body>
+</html>

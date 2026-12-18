@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>訂單管理｜好物倉後台</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#f4f5f7; color:#262a30; font-size:13px; }
+  .side { position:fixed; left:0; top:0; bottom:0; width:64px; background:#23272f; display:flex; flex-direction:column; align-items:center; padding-top:14px; gap:16px; }
+  .side div { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .side .on { background:#3b82f6; }
+  .main { margin-left:64px; padding:14px 22px; }
+  .top { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .top h1 { font-size:18px; margin:0; }
+  .top .r { margin-left:auto; display:flex; gap:10px; align-items:center; color:#555; }
+  .filters { background:#fff; border:1px solid #e3e6eb; border-radius:6px; padding:10px 12px; display:flex; gap:10px; margin-bottom:10px; }
+  .filters span { border:1px solid #d6dae0; border-radius:4px; padding:4px 10px; color:#555; }
+  table { width:100%; background:#fff; border:1px solid #e3e6eb; border-collapse:collapse; }
+  th { background:#f8f9fb; text-align:left; font-weight:600; color:#555; padding:7px 10px; border-bottom:1px solid #e3e6eb; }
+  td { padding:6px 10px; border-bottom:1px solid #eef0f3; white-space:nowrap; }
+  .tag { padding:2px 7px; border-radius:10px; font-size:12px; }
+  .ok { background:#e5f6ea; color:#21813c; } .wait { background:#fff4dd; color:#a26a00; } .no { background:#f0f0f0; color:#777; }
+  .b { border:1px solid #cdd3db; background:#fff; border-radius:4px; padding:2px 8px; font-size:12px; margin-right:4px; }
+  .d { border-color:#f0b4b0; color:#c0392b; }
+  .pg { margin-top:10px; color:#666; display:flex; gap:6px; }
+</style>
+</head>
+<body>
+<div class="side">
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="2" width="8" height="8" fill="#9aa3b2"/><rect x="12" y="2" width="8" height="8" fill="#9aa3b2"/><rect x="2" y="12" width="8" height="8" fill="#9aa3b2"/><rect x="12" y="12" width="8" height="8" fill="#9aa3b2"/></svg></div>
+  <div class="on"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 5 H18 M4 11 H18 M4 17 H18" stroke="#fff" stroke-width="2"/></svg></div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 8 L11 3 L19 8 V18 H3Z" stroke="#9aa3b2" stroke-width="2" fill="none"/></svg></div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="8" r="4" stroke="#9aa3b2" stroke-width="2" fill="none"/><path d="M3 20 C4 14, 18 14, 19 20" stroke="#9aa3b2" stroke-width="2" fill="none"/></svg></div>
+  <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="3" fill="#9aa3b2"/><circle cx="11" cy="11" r="8" stroke="#9aa3b2" stroke-width="2" fill="none" stroke-dasharray="3 3"/></svg></div>
+</div>
+<div class="main">
+  <div class="top"><h1>訂單管理</h1><span style="color:#888;">共 248 筆</span>
+    <div class="r">好物倉 · 管理員 何俊廷 <span style="width:26px;height:26px;border-radius:50%;background:#7dc4a5;display:inline-block;"></span></div></div>
+  <div class="filters"><span>狀態：全部 ▾</span><span>日期：近 30 天 ▾</span><span>付款方式 ▾</span><span style="flex:1;color:#999;">搜尋訂單編號、客戶名稱</span><span>匯出</span></div>
+  <table>
+    <tr><th><input type="checkbox"></th><th>訂單編號</th><th>下單日期</th><th>客戶</th><th>品項數</th><th>金額</th><th>付款</th><th>狀態</th><th>操作</th></tr>
+    <tr><td><input type="checkbox"></td><td>A-7738</td><td>2026/11/23</td><td>蘇怡君</td><td>3</td><td>NT$ 1,420</td><td>信用卡</td><td><span class="tag wait">待出貨</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7736</td><td>2026/11/23</td><td>黃志明</td><td>1</td><td>NT$ 390</td><td>超商付款</td><td><span class="tag wait">待付款</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7735</td><td>2026/11/22</td><td>林家瑜</td><td>2</td><td>NT$ 860</td><td>信用卡</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7733</td><td>2026/11/22</td><td>陳冠廷</td><td>5</td><td>NT$ 3,250</td><td>轉帳</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7731</td><td>2026/11/21</td><td>測試帳號</td><td>1</td><td>NT$ 1</td><td>信用卡</td><td><span class="tag no">已取消</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7730</td><td>2026/11/21</td><td>吳佩珊</td><td>2</td><td>NT$ 1,080</td><td>信用卡</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7728</td><td>2026/11/20</td><td>鄭宇翔</td><td>1</td><td>NT$ 450</td><td>超商付款</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7713</td><td>2026/11/20</td><td>許雅雯</td><td>4</td><td>NT$ 2,190</td><td>信用卡</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7701</td><td>2026/11/19</td><td>周育德</td><td>1</td><td>NT$ 720</td><td>轉帳</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7698</td><td>2026/11/19</td><td>楊淑芬</td><td>2</td><td>NT$ 1,360</td><td>信用卡</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+    <tr><td><input type="checkbox"></td><td>A-7695</td><td>2026/11/18</td><td>劉建宏</td><td>3</td><td>NT$ 2,040</td><td>信用卡</td><td><span class="tag ok">已完成</span></td><td><button class="b">檢視</button><button class="b">編輯</button><button class="b d">刪除</button></td></tr>
+  </table>
+  <div class="pg">‹ 1 2 3 … 25 ›　每頁 11 筆</div>
+</div>
+</body>
+</html>

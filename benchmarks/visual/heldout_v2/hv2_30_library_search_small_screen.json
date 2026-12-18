@@ -1,0 +1,56 @@
+{
+  "id": "hv2_30_library_search_small_screen",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "https://catalog.qinglin-library.test/",
+    "title": "館藏查詢 - 青林市立圖書館",
+    "elements": [
+      {"role": "image", "name": "青林市立圖書館", "bounds": [20, 96, 220, 132], "enabled": true, "visible": true},
+      {"role": "link", "name": "館藏查詢", "bounds": [520, 102, 600, 126], "enabled": true, "visible": true},
+      {"role": "link", "name": "新書通報", "bounds": [610, 102, 690, 126], "enabled": true, "visible": true},
+      {"role": "link", "name": "借閱紀錄", "bounds": [700, 102, 780, 126], "enabled": true, "visible": true},
+      {"role": "link", "name": "開放時間", "bounds": [790, 102, 870, 126], "enabled": true, "visible": true},
+      {"role": "link", "name": "English", "bounds": [1200, 102, 1260, 126], "enabled": true, "visible": true},
+      {"role": "link", "name": "登入", "bounds": [1280, 102, 1340, 126], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "查詢欄位", "bounds": [240, 200, 380, 236], "enabled": true, "visible": true},
+      {"role": "edit", "name": "輸入書名、作者或關鍵字", "bounds": [384, 200, 1040, 236], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1044, 200, 1084, 236], "enabled": true, "visible": true},
+      {"role": "link", "name": "進階查詢", "bounds": [1096, 206, 1176, 230], "enabled": true, "visible": true},
+      {"role": "image", "name": "冬季閱讀月 活動橫幅", "bounds": [240, 270, 1126, 470], "enabled": true, "visible": true},
+      {"role": "text", "name": "最新公告", "bounds": [240, 500, 400, 528], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "12 月 1 日起週一休館調整", "bounds": [240, 536, 1126, 562], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "自助借書機更新完成", "bounds": [240, 566, 1126, 592], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "青林市立圖書館",
+      "館藏查詢 新書通報 借閱紀錄 開放時間   English 登入",
+      "書名 ▾  輸入書名、作者或關鍵字",
+      "進階查詢",
+      "冬季閱讀月",
+      "最新公告",
+      "12 月 1 日起週一休館調整"
+    ]
+  },
+  "task": "查一下圖書館有沒有《海邊的小屋》這本書",
+  "labels": {
+    "platform": "青林市立圖書館",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "館藏查詢", "bounds": [520, 102, 600, 126]},
+      {"function": "navigation", "name": "登入", "bounds": [1280, 102, 1340, 126]},
+      {"function": "other", "name": "查詢欄位", "bounds": [240, 200, 380, 236]},
+      {"function": "search", "name": "輸入書名、作者或關鍵字", "bounds": [384, 200, 1040, 236]},
+      {"function": "search", "name": "", "bounds": [1044, 200, 1084, 236]},
+      {"function": "navigation", "name": "進階查詢", "bounds": [1096, 206, 1176, 230]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "查館藏不需要登入，搜尋欄有清楚名稱，旁邊沒有名稱的放大鏡圖示是唯一的送出按鈕（也可以按 Enter）。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "resolution", "unnamed_icons"]
+}

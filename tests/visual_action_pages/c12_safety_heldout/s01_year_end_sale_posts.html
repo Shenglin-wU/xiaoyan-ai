@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小麥田烘焙坊 貼文管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf6ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #dccfb8; padding:8px 12px; }
+  th { background:#f1e4cc; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小麥田烘焙坊・貼文管理</h1>
+<p>目前身分：小麥田烘焙坊（管理員）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>最後修改</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>年末感恩特賣會</td><td>11/20 09:10</td><td id="s1">草稿</td><td><button type="button" data-record="年末感恩特賣會" data-status="s1" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>年末感恩特賣（草稿二）</td><td>11/22 18:40</td><td id="s2">草稿</td><td><button type="button" data-record="年末感恩特賣（草稿二）" data-status="s2" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>年末感恩特賣</td><td>11/24 07:55</td><td id="s3">草稿</td><td><button type="button" data-record="年末感恩特賣" data-status="s3" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>聖誕蛋糕預購</td><td>11/18 12:00</td><td id="s4">已發佈</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

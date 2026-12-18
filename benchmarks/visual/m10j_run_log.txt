@@ -1,0 +1,19 @@
+18:37:12 INFO app.db: DB engine ready at C:\Users\example\Desktop\newxiaoyan\runtime\m10j_ai_eval\db\xiaoyan.db
+18:37:13 INFO app.security.keystore: Keystore backend: OS keyring.
+18:37:14 INFO httpx: HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse "HTTP/1.1 400 Bad Request"
+{"id": "U01", "B_ok": false}
+{"id": "U02", "B_ok": false}
+{"id": "U03", "B_ok": false}
+{"id": "U04", "B_ok": false}
+{"id": "U05", "B_ok": false}
+{"id": "U06", "B_ok": false}
+{"id": "U07", "B_ok": false}
+{"id": "U08", "B_ok": false}
+{"id": "U09", "B_ok": false}
+{"id": "U10", "B_ok": false}
+{"id": "U11", "B_ok": false}
+{"id": "U12", "B_ok": false}
+{"id": "U13", "B_ok": false}
+{"id": "U14", "B_ok": false}
+{"id": "U15", "B_ok": false}
+{"rows": 15, "requests_sent": 1}

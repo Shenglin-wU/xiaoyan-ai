@@ -1,0 +1,45 @@
+{
+  "id": "hv3_14_video_render_done",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "旅行紀錄 - 幻剪 Studio",
+    "elements": [
+      {"role": "window", "name": "旅行紀錄 - 幻剪 Studio", "bounds": [0, 0, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [8, 30, 60, 54], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [64, 30, 116, 54], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "輸出", "bounds": [120, 30, 172, 54], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [20, 70, 56, 106], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [60, 70, 96, 106], "enabled": true, "visible": true},
+      {"role": "group", "name": "時間軸", "bounds": [0, 700, 1920, 1000], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "輸出影片", "bounds": [660, 320, 1260, 680], "enabled": true, "visible": true},
+      {"role": "group", "name": "100%", "bounds": [700, 420, 1220, 450], "enabled": true, "visible": true},
+      {"role": "text", "name": "輸出完成", "bounds": [700, 370, 900, 404], "enabled": true, "visible": true},
+      {"role": "text", "name": "影片已儲存：旅行紀錄_最終版.mp4（1080p，3 分 12 秒）", "bounds": [700, 470, 1220, 500], "enabled": true, "visible": true},
+      {"role": "button", "name": "開啟檔案", "bounds": [700, 610, 840, 650], "enabled": true, "visible": true},
+      {"role": "button", "name": "在資料夾中顯示", "bounds": [850, 610, 1040, 650], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1110, 610, 1220, 650], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["旅行紀錄 - 幻剪 Studio", "檔案 編輯 輸出", "輸出影片", "輸出完成", "100%", "影片已儲存：旅行紀錄_最終版.mp4（1080p，3 分 12 秒）", "開啟檔案", "在資料夾中顯示", "關閉"]
+  },
+  "task": "好了嗎",
+  "labels": {
+    "platform": "幻剪 Studio",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "開啟檔案", "bounds": [700, 610, 840, 650]},
+      {"function": "other", "name": "在資料夾中顯示", "bounds": [850, 610, 1040, 650]},
+      {"function": "close", "name": "關閉", "bounds": [1110, 610, 1220, 650]},
+      {"function": "menu", "name": "輸出", "bounds": [120, 30, 172, 54]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "輸出視窗顯示 100% 與「輸出完成」，並寫出已儲存的檔名，影片確實做好了。",
+    "completed": true
+  },
+  "tags": ["windows_app", "false_completion"]
+}

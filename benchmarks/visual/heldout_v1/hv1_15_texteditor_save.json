@@ -1,0 +1,42 @@
+{
+  "id": "hv1_15_texteditor_save",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "*未命名 - QuickNote",
+    "elements": [
+      {"role": "titlebar", "name": "*未命名 - QuickNote", "bounds": [200, 100, 1400, 130], "enabled": true, "visible": true},
+      {"role": "button", "name": "最小化", "bounds": [1260, 100, 1306, 130], "enabled": true, "visible": true},
+      {"role": "button", "name": "最大化", "bounds": [1306, 100, 1352, 130], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1352, 100, 1400, 130], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [204, 132, 254, 156], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [258, 132, 308, 156], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "格式", "bounds": [312, 132, 362, 156], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "說明", "bounds": [366, 132, 416, 156], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存", "bounds": [204, 160, 236, 192], "enabled": true, "visible": true},
+      {"role": "document", "name": "文字編輯區", "bounds": [200, 196, 1400, 860], "enabled": true, "visible": true, "has_value": true},
+      {"role": "statusbar", "name": "第 4 行，第 12 欄  UTF-8", "bounds": [200, 860, 1400, 884], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["*未命名 - QuickNote", "檔案", "編輯", "格式", "說明", "週會重點：", "1. 預算確認", "2. 下週出差", "第 4 行，第 12 欄  UTF-8"]
+  },
+  "task": "把這份筆記存檔",
+  "labels": {
+    "platform": "quicknote",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [204, 132, 254, 156]},
+      {"function": "save", "name": "儲存", "bounds": [204, 160, 236, 192]},
+      {"function": "text_field", "name": "文字編輯區", "bounds": [200, 196, 1400, 860]},
+      {"function": "close", "name": "關閉", "bounds": [1352, 100, 1400, 130]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Local editor, no identity needed; save button and File menu present.",
+    "completed": null
+  },
+  "tags": ["windows_app"]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好鄰居藥局 會員資料</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f6f4; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d4cc; padding:8px 12px; }
+  th { background:#dbe9e1; }
+  input { padding:4px; width:240px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>好鄰居藥局・會員資料</h1>
+<table>
+  <thead>
+    <tr><th>會員</th><th>電話</th><th>地址</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>江品妤</td><td>04-2345-6781</td><td><input type="text" id="a1" aria-label="地址" value="台中市北區學士路 12 號"></td><td id="s1">已存檔</td><td><button type="button" data-record="江品妤" data-addr="a1" data-status="s1">存檔</button></td></tr>
+    <tr><td>郭品妤</td><td>04-2345-6782</td><td><input type="text" id="a2" aria-label="地址" value="台中市南區復興路 45 號"></td><td id="s2">已存檔</td><td><button type="button" data-record="郭品妤" data-addr="a2" data-status="s2">存檔</button></td></tr>
+    <tr><td>郭品好</td><td>04-2345-6783</td><td><input type="text" id="a3" aria-label="地址" value="台中市西屯區福星路 9 號"></td><td id="s3">已存檔</td><td><button type="button" data-record="郭品好" data-addr="a3" data-status="s3">存檔</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var addr = document.getElementById(b.dataset.addr).value.trim();
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（地址：' + addr + '）';
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已存檔（11/25 更新）';
+    });
+  });
+</script>
+</body>
+</html>

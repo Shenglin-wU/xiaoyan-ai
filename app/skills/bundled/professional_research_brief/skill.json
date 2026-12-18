@@ -1,0 +1,13 @@
+{
+  "id": "professional_research_brief",
+  "name": "專業研究與建議",
+  "description": "把使用者的問題整理成直接答案、比較、建議與可執行下一步，不把搜尋結果清單當成答案。",
+  "version": "1.0.1",
+  "permissions": ["web_research", "read_public_web"],
+  "allowed_tools": ["web_search", "web_fetch", "data_analyze"],
+  "triggers": ["幫我研究", "幫我分析", "有哪些方法", "有哪些選擇", "還有哪些", "推薦", "比較", "行銷建議", "推廣建議", "整理資料", "最新消息"],
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "source_license": "MIT; workflow adapted and rewritten for Xiaoyan",
+  "managed_by": "xiaoyan",
+  "enabled": true
+}

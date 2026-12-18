@@ -1,0 +1,20 @@
+{"msg": "今天台北天氣如何", "expected": "flash", "note": "查天氣(真機驗證)"}
+{"msg": "幫我播周杰倫的稻香", "expected": "flash", "note": "播YouTube/媒體(skill bypass→若到腦也flash)"}
+{"msg": "幫我寫一篇母親節的貼文文案", "expected": "pro", "note": "撰寫文案(真機驗證)"}
+{"msg": "幫我分析台積電、聯發科、鴻海三家的財報", "expected": "pro", "note": "分析三家公司(真機驗證)"}
+{"msg": "給我今天的房地產新聞", "expected": "flash", "note": "列新聞"}
+{"msg": "台積電現在股價多少", "expected": "flash", "note": "查股價"}
+{"msg": "幫我看一下這個網頁在講什麼", "expected": "flash", "note": "讀網頁"}
+{"msg": "幫我規劃東京三天兩夜的行程", "expected": "pro", "note": "規劃"}
+{"msg": "寫一個 Python 腳本把資料夾裡的圖片改檔名", "expected": "pro", "note": "寫程式"}
+{"msg": "列出我桌面有哪些檔案", "expected": "flash", "note": "列檔案"}
+{"msg": "報告一下今天台股收盤", "expected": "flash", "note": "報告(單獨)移除→收盤查詢=flash"}
+{"msg": "幫我比較這兩支手機哪支電池比較大", "expected": "flash", "note": "比較移除→簡單比較=flash"}
+{"msg": "這篇文章在說什麼幫我摘要", "expected": "flash", "note": "文章移除→閱讀摘要=flash"}
+{"msg": "幫我評估值不值得換工作", "expected": "pro", "note": "評估移除→判斷/建議=pro(classify要升)"}
+{"msg": "幫我設計一張生日邀請卡的版面", "expected": "pro", "note": "設計"}
+{"msg": "查桃園楊梅的實價登錄成交價", "expected": "flash", "note": "實價移除(房地產特化)→資料查詢=flash"}
+{"msg": "幫我想三個朗朗上口的品牌名稱", "expected": "pro", "note": "創意發想"}
+{"msg": "開瀏覽器去 google 首頁", "expected": "flash", "note": "開移除→簡單瀏覽器=flash"}
+{"msg": "你覺得現在這個時機適合進場買股票嗎", "expected": "pro", "note": "看/評估移除→意見判斷=pro(classify要升)"}
+{"msg": "幫我算這個月總共花了多少錢", "expected": "flash", "note": "算移除→計算=flash"}

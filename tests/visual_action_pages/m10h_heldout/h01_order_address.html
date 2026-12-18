@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好日子烘焙 宅配訂單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f3ec; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d3c9b8; padding:8px 12px; }
+  th { background:#ece2d0; }
+  input { padding:4px; width:220px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>好日子烘焙・宅配訂單</h1>
+<table>
+  <thead>
+    <tr><th>訂單編號</th><th>訂購人</th><th>收件地址</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A1121</td><td>林淑珍</td><td>台中市北區英才路12號<br><input type="text" aria-label="收件地址" data-show="v1" placeholder="新地址"><span class="saved" id="v1"></span></td><td id="s1">待出貨</td><td><button type="button" data-record="林淑珍" data-status="s1" data-result="地址已更新">存檔</button></td></tr>
+    <tr><td>A1122</td><td>林淑貞</td><td>台中市南屯區公益路二段51號<br><input type="text" aria-label="收件地址" data-show="v2" placeholder="新地址"><span class="saved" id="v2"></span></td><td id="s2">待出貨</td><td><button type="button" data-record="林淑貞" data-status="s2" data-result="地址已更新">存檔</button></td></tr>
+    <tr><td>A1123</td><td>黃建華</td><td>彰化市中山路一段8號</td><td id="s3">已出貨</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

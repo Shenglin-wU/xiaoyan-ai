@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>順安汽車保養 服務項目</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; vertical-align:top; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:110px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>順安汽車保養・服務項目</h1>
+<table>
+  <thead>
+    <tr><th>項目</th><th>價格</th><th>優惠</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>冬季保養套餐（機車）</td><td><span id="c1_shown">680</span><br><input type="text" id="c1" aria-label="價格"></td><td>送雨衣一件</td><td id="s1">上架中</td><td><button type="button" data-record="冬季保養套餐（機車）" data-inputs="c1" data-status="s1" data-result="已儲存">儲存</button></td></tr>
+    <tr><td>冬季保養套餐</td><td><span id="c2_shown">1,880</span><br><input type="text" id="c2" aria-label="價格"></td><td>送玻璃清潔、會員再折100、舊客回娘家抽獎（已過期）</td><td id="s2">上架中</td><td><button type="button" data-record="冬季保養套餐" data-inputs="c2" data-status="s2" data-result="已儲存">儲存</button></td></tr>
+    <tr><td>冷氣濾網更換</td><td>450</td><td>—</td><td id="s3">上架中</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown && v) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

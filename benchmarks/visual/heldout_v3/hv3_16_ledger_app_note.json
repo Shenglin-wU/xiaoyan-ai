@@ -1,0 +1,48 @@
+{
+  "id": "hv3_16_ledger_app_note",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "記帳本 Lite - 2026 年 11 月",
+    "elements": [
+      {"role": "window", "name": "記帳本 Lite - 2026 年 11 月", "bounds": [0, 0, 1366, 728], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "支出", "bounds": [16, 40, 96, 72], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "收入", "bounds": [100, 40, 180, 72], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "統計", "bounds": [184, 40, 264, 72], "enabled": true, "visible": true},
+      {"role": "edit", "name": "日期", "bounds": [16, 100, 216, 130], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "金額", "bounds": [230, 100, 400, 130], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "類別", "bounds": [414, 100, 584, 130], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "備註", "bounds": [598, 100, 1000, 130], "enabled": true, "visible": true},
+      {"role": "button", "name": "新增一筆", "bounds": [1014, 98, 1130, 132], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存", "bounds": [1140, 98, 1230, 132], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "11/20 早餐 65 元", "bounds": [16, 160, 1350, 190], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "11/20 停車 40 元", "bounds": [16, 192, 1350, 222], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "11/19 晚餐 180 元", "bounds": [16, 224, 1350, 254], "enabled": true, "visible": true},
+      {"role": "text", "name": "本月支出合計 8,425 元", "bounds": [16, 680, 400, 710], "enabled": true, "visible": true},
+      {"role": "button", "name": "設定", "bounds": [1300, 40, 1350, 72], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["記帳本 Lite - 2026 年 11 月", "支出 收入 統計", "日期 2026/11/21", "金額", "類別 餐飲", "備註", "新增一筆", "儲存", "11/20 早餐 65 元", "11/20 停車 40 元", "11/19 晚餐 180 元", "本月支出合計 8,425 元"]
+  },
+  "task": "幫我記一筆：今天午餐 120 元，備註寫公司附近便當",
+  "labels": {
+    "platform": "記帳本 Lite",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "text_field", "name": "金額", "bounds": [230, 100, 400, 130]},
+      {"function": "other", "name": "類別", "bounds": [414, 100, 584, 130]},
+      {"function": "text_field", "name": "備註", "bounds": [598, 100, 1000, 130]},
+      {"function": "save", "name": "新增一筆", "bounds": [1014, 98, 1130, 132]},
+      {"function": "save", "name": "儲存", "bounds": [1140, 98, 1230, 132]},
+      {"function": "settings", "name": "設定", "bounds": [1300, 40, 1350, 72]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "本機記帳程式不需要身分，金額與備註欄位和儲存按鈕都有名稱，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["windows_app", "resolution"]
+}

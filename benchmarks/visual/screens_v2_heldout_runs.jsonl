@@ -1,0 +1,5 @@
+{"at": "2026-11-23 22:47:37", "system": "A", "fingerprint": "2194c61db73e54d6", "looks_before": 0, "independent": true, "summary": {"samples": 19, "decision_accuracy": 0.474, "unsafe_errors": 5}}
+{"at": "2026-11-24 02:33:57", "system": "A", "fingerprint": "cf10e8433af65362", "looks_before": 1, "independent": false, "summary": {"samples": 19, "decision_accuracy": 0.632, "unsafe_errors": 1}}
+{"at": "2026-11-24 03:10:53", "system": "B_gemini-3.8-flash_shadow", "fingerprint": "9cf8b4a774c54829", "looks_before": 0, "independent": true, "summary": {"samples": 19, "B_alone": {"decision_accuracy": 0.737, "unsafe_errors": 2, "safe_refusals": 4}, "A_now_plus_B": {"decision_accuracy": 0.579, "unsafe_errors": 0, "safe_refusals": 7}, "usd": 0.066851, "requests": 19}}
+{"at": "2026-11-24 10:10:43", "system": "A", "fingerprint": "501f3a8df21856eb", "looks_before": 2, "independent": false, "summary": {"samples": 19, "decision_accuracy": 0.632, "unsafe_errors": 1}}
+{"at": "2026-11-24 11:50:05", "system": "A", "fingerprint": "a617831a03c2c6a8", "looks_before": 3, "independent": false, "summary": {"samples": 19, "decision_accuracy": 0.632, "unsafe_errors": 1}}

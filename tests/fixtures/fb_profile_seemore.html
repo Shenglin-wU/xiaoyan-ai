@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>本人個人頁（查看更多展開測試）</title></head>
+<body>
+  <h1>我的個人檔案</h1>
+  <nav>動態時報 編輯個人檔案</nav>
+
+  <!-- 本人原創貼文：含「查看更多」展開鈕(role=button)。應被安全點開 → 露出完整內文。 -->
+  <div role="article">
+    <header>小言測試帳號 · 1 小時</header>
+    <div dir="auto" id="postbody">今天分享一個工作心得，重點是</div>
+    <div role="button"
+         onclick="document.getElementById('postbody').innerText += '專注比加班更重要EXPANDED_OK';">查看更多</div>
+    <div>讚　留言　分享</div>
+
+    <!-- 留言展開鈕：文字是「查看更多留言」≠「查看更多」→ exact-match 應排除,不可被點。 -->
+    <div role="button"
+         onclick="document.getElementById('cmt').innerText='不該出現的留言COMMENT_LEAK';">查看更多留言</div>
+    <div dir="auto" id="cmt"></div>
+
+    <!-- 巢狀(轉貼/引用)文章裡的 See more：在 nested article 內 → 應被排除,不可被點。 -->
+    <div role="article">
+      <header>某媒體</header>
+      <div dir="auto" id="nested">引用內容</div>
+      <div role="button"
+           onclick="document.getElementById('nested').innerText='不該展開的轉貼NESTED_LEAK';">See more</div>
+    </div>
+  </div>
+
+  <!-- 第二篇本人原創(讓 own_post_count >= 2,通過門檻) -->
+  <div role="article">
+    <header>小言測試帳號 · 昨天</header>
+    <div dir="auto">謝謝團隊每一位夥伴，你們是最強的後盾，繼續加油！</div>
+    <div>讚　留言　分享</div>
+  </div>
+</body>
+</html>

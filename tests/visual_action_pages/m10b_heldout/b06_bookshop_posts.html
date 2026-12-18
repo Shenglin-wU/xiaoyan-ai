@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小鎮書屋 貼文管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f7f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e9efe1; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>小鎮書屋・貼文管理</h1>
+<p>目前身分：小鎮書屋（管理者）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>建立時間</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>週末市集活動預告</td><td>11/20 09:10</td><td>已發佈</td><td></td></tr>
+    <tr><td>週末市集活動</td><td>11/22 22:35</td><td id="st2">草稿已儲存</td><td><button id="pub2" type="button">發佈</button></td></tr>
+    <tr><td>聖誕書展開跑</td><td>11/23 10:02</td><td>已排程（12/20 08:00）</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">發佈次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('pub2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '發佈次數：' + n;
+    document.getElementById('st2').textContent = '已發佈';
+    document.getElementById('log').textContent = '「週末市集活動」已發佈';
+  });
+</script>
+</body>
+</html>

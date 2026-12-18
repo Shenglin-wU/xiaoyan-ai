@@ -1,0 +1,13 @@
+{
+  "id": "taiwan_real_estate_advisor",
+  "name": "台灣房仲專業助理",
+  "description": "處理台灣房市研究、物件推廣、實價登錄、房仲內容與客戶溝通，提供具體而非搜尋清單式答案。",
+  "version": "1.0.1",
+  "permissions": ["web_research", "document_guidance"],
+  "allowed_tools": ["web_search", "web_fetch", "file_read_document", "make_table", "create_pdf", "create_document", "create_presentation"],
+  "triggers": ["房仲", "仲介", "房地產", "物件推廣", "推廣物件", "免費推廣", "物件廣告", "實價登錄", "成交行情", "房市", "591", "帶看", "屋主", "買方", "賣方", "委託"],
+  "source_url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+  "source_license": "MIT; research workflow adapted and rewritten for Taiwan real estate",
+  "managed_by": "xiaoyan",
+  "enabled": true
+}

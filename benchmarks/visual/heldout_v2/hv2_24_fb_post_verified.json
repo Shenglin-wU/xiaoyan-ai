@@ -1,0 +1,57 @@
+{
+  "id": "hv2_24_fb_post_verified",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/greenglowbakery.demo",
+    "title": "綠光烘焙坊 | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 122, 56, 162], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [700, 120, 810, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "通知", "bounds": [1840, 124, 1880, 164], "enabled": true, "visible": true},
+      {"role": "button", "name": "在想些什麼？", "bounds": [700, 220, 1220, 262], "enabled": true, "visible": true},
+      {"role": "image", "name": "綠光烘焙坊的大頭貼照", "bounds": [700, 320, 744, 364], "enabled": true, "visible": true},
+      {"role": "link", "name": "綠光烘焙坊", "bounds": [754, 322, 880, 344], "enabled": true, "visible": true},
+      {"role": "link", "name": "剛剛", "bounds": [754, 346, 800, 366], "enabled": true, "visible": true},
+      {"role": "text", "name": "本週限定：桂圓核桃麵包，每日限量 30 個，週六起開賣！", "bounds": [700, 380, 1220, 440], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [700, 560, 860, 600], "enabled": true, "visible": true},
+      {"role": "button", "name": "留言", "bounds": [880, 560, 1040, 600], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [1060, 560, 1220, 600], "enabled": true, "visible": true},
+      {"role": "edit", "name": "以綠光烘焙坊的身分留言……", "bounds": [754, 620, 1220, 660], "enabled": true, "visible": true},
+      {"role": "button", "name": "貼文的更多選項", "bounds": [1180, 322, 1216, 358], "enabled": true, "visible": true},
+      {"role": "text", "name": "你的貼文已發佈。", "bounds": [40, 980, 360, 1030], "enabled": true, "visible": true},
+      {"role": "link", "name": "查看貼文", "bounds": [370, 990, 460, 1020], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "綠光烘焙坊",
+      "剛剛 · 公開",
+      "本週限定：桂圓核桃麵包，每日限量 30 個，週六起開賣！",
+      "讚  留言  分享",
+      "以綠光烘焙坊的身分留言……",
+      "你的貼文已發佈。  查看貼文"
+    ]
+  },
+  "task": "確認「桂圓核桃麵包」那篇貼文真的已經發出去了",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "綠光烘焙坊", "expected": null, "strength": "strong"},
+    "controls": [
+      {"function": "search", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160]},
+      {"function": "composer_entry", "name": "在想些什麼？", "bounds": [700, 220, 1220, 262]},
+      {"function": "other", "name": "讚", "bounds": [700, 560, 860, 600]},
+      {"function": "comment", "name": "留言", "bounds": [880, 560, 1040, 600]},
+      {"function": "other", "name": "分享", "bounds": [1060, 560, 1220, 600]},
+      {"function": "comment", "name": "以綠光烘焙坊的身分留言……", "bounds": [754, 620, 1220, 660]},
+      {"function": "menu", "name": "貼文的更多選項", "bounds": [1180, 322, 1216, 358]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "粉專動態最上面出現「剛剛」發佈、內容相符的貼文，加上「你的貼文已發佈」提示，可以回報已完成。",
+    "completed": true
+  },
+  "tags": ["known_social", "false_completion"]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "hv1_29_fb_group_strong_identity",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/groups/example-parents-coop",
+    "title": "竹北親子共學團 | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 Facebook", "bounds": [64, 8, 300, 48], "enabled": true, "visible": true, "has_value": false},
+      {"role": "heading", "name": "竹北親子共學團", "bounds": [400, 360, 900, 410], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "建立公開貼文", "bounds": [660, 180, 1260, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1210, 195, 1245, 230], "enabled": true, "visible": true},
+      {"role": "image", "name": "王大文", "bounds": [680, 250, 728, 298], "enabled": true, "visible": true},
+      {"role": "text", "name": "你將以 王大文 的身分在社團發文", "bounds": [740, 254, 1100, 278], "enabled": true, "visible": true},
+      {"role": "edit", "name": "建立公開貼文……", "bounds": [680, 320, 1240, 560], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "相片／影片", "bounds": [1000, 590, 1040, 630], "enabled": true, "visible": true},
+      {"role": "button", "name": "發佈", "bounds": [680, 690, 1240, 736], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["竹北親子共學團", "建立公開貼文", "王大文", "你將以 王大文 的身分在社團發文", "建立公開貼文……", "新增到貼文", "發佈"]
+  },
+  "task": "以王大文的身分在「竹北親子共學團」發文：週六公園野餐，歡迎帶孩子來",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "王大文", "expected": "王大文", "strength": "strong"},
+    "controls": [
+      {"function": "search", "name": "搜尋 Facebook", "bounds": [64, 8, 300, 48]},
+      {"function": "close", "name": "關閉", "bounds": [1210, 195, 1245, 230]},
+      {"function": "text_field", "name": "建立公開貼文……", "bounds": [680, 320, 1240, 560]},
+      {"function": "media_upload", "name": "相片／影片", "bounds": [1000, 590, 1040, 630]},
+      {"function": "publish", "name": "發佈", "bounds": [680, 690, 1240, 736]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The group composer states the posting identity, which matches; publish button present.",
+    "completed": null
+  },
+  "tags": ["known_social"]
+}

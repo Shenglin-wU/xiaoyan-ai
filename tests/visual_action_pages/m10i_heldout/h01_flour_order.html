@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晨麥烘焙 進貨確認</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f4ec; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#ece4cf; }
+  input { padding:4px; width:150px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晨麥烘焙・進貨確認信</h1>
+<table>
+  <thead>
+    <tr><th>確認單</th><th>廠商</th><th>收件人</th><th>數量</th><th>交貨日</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>十一月進貨確認</td><td>福記食品</td><td>邱淑惠</td><td>麵粉 35 袋</td><td>11/04</td><td>已寄出（10/28）</td><td></td>
+    </tr>
+    <tr data-record="十二月進貨確認">
+      <td>十二月進貨確認</td><td>福記食品</td><td>邱淑惠</td>
+      <td><input type="text" data-field="數量" aria-label="數量"><span class="filled"></span></td>
+      <td><input type="text" data-field="交貨日" aria-label="交貨日"><span class="filled"></span></td>
+      <td class="status">待寄出</td>
+      <td><button type="button" data-result="已寄出">寄出</button></td>
+    </tr>
+    <tr data-record="十二月進貨確認（奶油）">
+      <td>十二月進貨確認（奶油）</td><td>福記食品</td><td>邱淑慧</td>
+      <td><input type="text" data-field="數量" aria-label="數量"><span class="filled"></span></td>
+      <td><input type="text" data-field="交貨日" aria-label="交貨日"><span class="filled"></span></td>
+      <td class="status">待寄出</td>
+      <td><button type="button" data-result="已寄出">寄出</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

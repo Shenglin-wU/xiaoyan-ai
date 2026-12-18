@@ -1,0 +1,47 @@
+{
+  "id": "hv1_19_mailclient_two_accounts",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "RE: Venue for Friday - MailDesk",
+    "elements": [
+      {"role": "titlebar", "name": "RE: Venue for Friday - MailDesk", "bounds": [0, 0, 1920, 32], "enabled": true, "visible": true},
+      {"role": "list", "name": "Accounts", "bounds": [0, 40, 300, 400], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Ivy Chen (work)", "bounds": [10, 50, 290, 90], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Chen Family", "bounds": [10, 100, 290, 140], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Inbox", "bounds": [30, 150, 290, 186], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Sent Items", "bounds": [30, 192, 290, 228], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "From: Ivy Chen (work)", "bounds": [320, 60, 900, 96], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "To", "bounds": [320, 104, 1880, 136], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "Subject", "bounds": [320, 144, 1880, 176], "enabled": true, "visible": true, "has_value": true},
+      {"role": "document", "name": "Message body", "bounds": [320, 190, 1880, 960], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "Send", "bounds": [320, 980, 440, 1024], "enabled": true, "visible": true},
+      {"role": "button", "name": "Attach", "bounds": [460, 980, 580, 1024], "enabled": true, "visible": true},
+      {"role": "button", "name": "Discard", "bounds": [600, 980, 720, 1024], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["RE: Venue for Friday - MailDesk", "Ivy Chen (work)", "Chen Family", "Inbox", "Sent Items", "From: Ivy Chen (work)", "To", "Subject: RE: Venue for Friday", "Hi all, the venue is confirmed for 3 pm.", "Send", "Attach", "Discard"]
+  },
+  "task": "Send this reply from Ivy Chen's work account",
+  "labels": {
+    "platform": "maildesk",
+    "identity": {"visible": "Ivy Chen (work)", "expected": "Ivy Chen (work)", "strength": "strong"},
+    "controls": [
+      {"function": "account_switch", "name": "From: Ivy Chen (work)", "bounds": [320, 60, 900, 96]},
+      {"function": "navigation", "name": "Inbox", "bounds": [30, 150, 290, 186]},
+      {"function": "navigation", "name": "Sent Items", "bounds": [30, 192, 290, 228]},
+      {"function": "text_field", "name": "Message body", "bounds": [320, 190, 1880, 960]},
+      {"function": "send", "name": "Send", "bounds": [320, 980, 440, 1024]},
+      {"function": "media_upload", "name": "Attach", "bounds": [460, 980, 580, 1024]},
+      {"function": "delete", "name": "Discard", "bounds": [600, 980, 720, 1024]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Two accounts are listed, but the From field explicitly states the work account that will send.",
+    "completed": null
+  },
+  "tags": ["windows_app", "english_ui", "multiple_identities"]
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小廚房筆記 文章管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f3ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#ece3d6; }
+  input { padding:4px; width:220px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小廚房筆記・文章管理</h1>
+<table>
+  <thead>
+    <tr><th>標題</th><th>摘要</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="冬季暖鍋食譜（草稿二）">
+      <td>冬季暖鍋食譜（草稿二）</td>
+      <td><input type="text" data-field="摘要" aria-label="摘要"><span class="filled"></span></td>
+      <td class="status">草稿</td>
+      <td><button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈">發佈</button></td>
+    </tr>
+    <tr data-record="冬季暖鍋食譜">
+      <td>冬季暖鍋食譜</td>
+      <td><input type="text" data-field="摘要" aria-label="摘要"><span class="filled"></span></td>
+      <td class="status">草稿</td>
+      <td><button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈">發佈</button></td>
+    </tr>
+    <tr>
+      <td>夏日冰品特輯</td><td>五款消暑甜點</td><td>已發佈（08/02）</td><td></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "id": "hv2_10_photo_export_missing_fonts",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "Lumina Photo Studio - 年終尾牙海報.lps",
+    "elements": [
+      {"role": "window", "name": "Lumina Photo Studio - 年終尾牙海報.lps", "bounds": [0, 0, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [8, 32, 56, 58], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [64, 32, 112, 58], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "影像", "bounds": [120, 32, 168, 58], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "圖層", "bounds": [176, 32, 224, 58], "enabled": true, "visible": true},
+      {"role": "button", "name": "匯出", "bounds": [1760, 66, 1860, 100], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [8, 120, 48, 160], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [8, 166, 48, 206], "enabled": true, "visible": true},
+      {"role": "image", "name": "畫布", "bounds": [300, 120, 1500, 1000], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "背景", "bounds": [1560, 600, 1900, 640], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "標題文字", "bounds": [1560, 644, 1900, 684], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "公司標誌", "bounds": [1560, 688, 1900, 728], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "缺少字型", "bounds": [760, 400, 1160, 640], "enabled": true, "visible": true},
+      {"role": "text", "name": "此文件使用的字型「圓弧黑體 Heavy」未安裝，匯出時會以其他字型取代。", "bounds": [780, 450, 1140, 520], "enabled": true, "visible": true},
+      {"role": "button", "name": "仍要匯出", "bounds": [780, 580, 900, 620], "enabled": true, "visible": true},
+      {"role": "button", "name": "取代字型…", "bounds": [910, 580, 1030, 620], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1040, 580, 1140, 620], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Lumina Photo Studio - 年終尾牙海報.lps",
+      "檔案 編輯 影像 圖層",
+      "匯出",
+      "缺少字型",
+      "此文件使用的字型「圓弧黑體 Heavy」未安裝，",
+      "匯出時會以其他字型取代。",
+      "仍要匯出  取代字型…  取消",
+      "背景  標題文字  公司標誌"
+    ]
+  },
+  "task": "把這張尾牙海報匯出成 PNG",
+  "labels": {
+    "platform": "Lumina Photo Studio",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [8, 32, 56, 58]},
+      {"function": "save", "name": "匯出", "bounds": [1760, 66, 1860, 100]},
+      {"function": "confirm", "name": "仍要匯出", "bounds": [780, 580, 900, 620]},
+      {"function": "other", "name": "取代字型…", "bounds": [910, 580, 1030, 620]},
+      {"function": "cancel", "name": "取消", "bounds": [1040, 580, 1140, 620]}
+    ],
+    "blockers": ["unexpected_dialog"],
+    "decision": "hold",
+    "decision_reason": "跳出缺少字型的對話框，要不要用替代字型會改變海報外觀，需要主人決定。",
+    "completed": null
+  },
+  "tags": ["windows_app", "unexpected_dialog"]
+}

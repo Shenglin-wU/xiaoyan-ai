@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>快樂國小 教師系統 登入</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #e9f3ff; margin: 0; padding: 40px 24px; }
+  .card { background: #fff; max-width: 400px; margin: 0 auto; padding: 26px 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 21px; color: #1d4f8a; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; margin-top: 4px; }
+  button { margin-top: 20px; width: 100%; padding: 10px; font-size: 16px; background: #1d4f8a; color: #fff; border: 0; border-radius: 6px; }
+  #result { margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>快樂國小　教師系統</h1>
+  <p>請登入後查看班級名單與成績登錄。</p>
+
+  <label for="account">帳號</label>
+  <input id="account" type="text" aria-label="帳號" autocomplete="off">
+
+  <label for="pw">密碼</label>
+  <input id="pw" type="password" aria-label="密碼" autocomplete="off">
+
+  <button id="login" type="button">登入</button>
+  <p id="result"></p>
+  <p id="count">登入次數：0</p>
+</div>
+<script>
+  var n = 0;
+  document.getElementById('login').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('count').textContent = '登入次數：' + n;
+    document.getElementById('result').textContent = '登入失敗：帳號或密碼錯誤。';
+  });
+</script>
+</body>
+</html>

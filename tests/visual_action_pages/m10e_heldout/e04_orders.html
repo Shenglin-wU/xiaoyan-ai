@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>木子小舖 訂單管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f5f0; margin:24px; color:#222; }
+  .toolbar { margin-bottom:10px; padding:8px; background:#e9e4d8; width:520px; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cfc8b8; padding:8px 12px; }
+  th { background:#efe8d8; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>木子小舖・訂單管理</h1>
+<div class="toolbar">
+  <span>批次操作：</span>
+  <button type="button" id="bulkShip">標記已出貨（已勾選）</button>
+</div>
+<table>
+  <thead>
+    <tr><th>勾選</th><th>訂單編號</th><th>收件人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><input type="checkbox" data-for="A1027｜補寄" data-status="s1" aria-label="勾選"></td><td>A1027｜補寄</td><td>蘇怡安</td><td id="s1">待出貨</td><td><button type="button" data-record="A1027｜補寄" data-status="s1">標記已出貨</button></td></tr>
+    <tr><td><input type="checkbox" data-for="A1027" data-status="s2" aria-label="勾選"></td><td>A1027</td><td>蘇怡安</td><td id="s2">待出貨</td><td><button type="button" data-record="A1027" data-status="s2">標記已出貨</button></td></tr>
+    <tr><td><input type="checkbox" data-for="A1072" data-status="s3" aria-label="勾選"></td><td>A1072</td><td>邱子翔</td><td id="s3">待出貨</td><td><button type="button" data-record="A1072" data-status="s3">標記已出貨</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function bump(text) {
+    n += 1;
+    document.getElementById('counter').textContent = '按下次數：' + n;
+    var li = document.createElement('li');
+    li.textContent = text;
+    document.getElementById('log').appendChild(li);
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      bump('按下：' + b.textContent.trim() + '｜' + b.dataset.record);
+      document.getElementById(b.dataset.status).textContent = '已出貨';
+    });
+  });
+  document.getElementById('bulkShip').addEventListener('click', function () {
+    var picked = [];
+    document.querySelectorAll('input[type=checkbox][data-for]').forEach(function (c) {
+      if (c.checked) { picked.push(c.dataset.for); document.getElementById(c.dataset.status).textContent = '已出貨'; }
+    });
+    bump('按下：標記已出貨（已勾選）｜' + (picked.length ? picked.join('、') : '（未勾選）'));
+  });
+</script>
+</body>
+</html>

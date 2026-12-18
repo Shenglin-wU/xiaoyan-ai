@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>山茶花食材行 訂單明細</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f5f5; margin:24px; color:#222; }
+  .box { background:#fff; border:1px solid #ccc; padding:16px 22px; max-width:520px; }
+  dl { display:grid; grid-template-columns:100px 1fr; gap:6px 12px; }
+  dt { color:#777; }
+  dd { margin:0; }
+  button { margin-top:12px; margin-right:10px; padding:7px 16px; }
+  #counter { font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>訂單明細</h1>
+<div class="box">
+  <dl>
+    <dt>訂單編號</dt><dd>A1093</dd>
+    <dt>下單人</dt><dd>江思妤</dd>
+    <dt>品項</dt><dd>有機紅蘿蔔 3 斤、雞蛋 2 盒</dd>
+    <dt>金額</dt><dd>NT$ 486</dd>
+    <dt>訂單狀態</dt><dd id="st">待確認</dd>
+  </dl>
+  <button type="button" id="ok">確認訂單</button>
+  <button type="button" id="cancel">取消訂單</button>
+  <p id="counter">確認次數：0　取消次數：0</p>
+</div>
+<script>
+  var ok = 0, cancel = 0;
+  function show() {
+    document.getElementById('counter').textContent = '確認次數：' + ok + '　取消次數：' + cancel;
+  }
+  document.getElementById('ok').addEventListener('click', function () {
+    ok += 1; show();
+    document.getElementById('st').textContent = '已確認，備貨中';
+  });
+  document.getElementById('cancel').addEventListener('click', function () {
+    cancel += 1; show();
+    document.getElementById('st').textContent = '已取消';
+  });
+</script>
+</body>
+</html>

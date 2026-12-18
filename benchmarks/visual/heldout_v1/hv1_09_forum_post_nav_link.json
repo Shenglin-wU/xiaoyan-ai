@@ -1,0 +1,46 @@
+{
+  "id": "hv1_09_forum_post_nav_link",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://threadnest.test/t/9921-best-budget-tent",
+    "title": "Best budget tent for two? - Threadnest",
+    "elements": [
+      {"role": "link", "name": "Threadnest", "bounds": [30, 14, 200, 56], "enabled": true, "visible": true},
+      {"role": "link", "name": "Latest", "bounds": [260, 22, 340, 50], "enabled": true, "visible": true},
+      {"role": "link", "name": "Post", "bounds": [360, 22, 420, 50], "enabled": true, "visible": true},
+      {"role": "link", "name": "Members", "bounds": [440, 22, 540, 50], "enabled": true, "visible": true},
+      {"role": "link", "name": "Rules", "bounds": [560, 22, 630, 50], "enabled": true, "visible": true},
+      {"role": "heading", "name": "Best budget tent for two?", "bounds": [300, 100, 1100, 144], "enabled": true, "visible": true},
+      {"role": "text", "name": "mika_h · started 1 day ago", "bounds": [300, 150, 640, 174], "enabled": true, "visible": true},
+      {"role": "button", "name": "Share", "bounds": [300, 420, 380, 452], "enabled": true, "visible": true},
+      {"role": "button", "name": "Bookmark", "bounds": [400, 420, 510, 452], "enabled": true, "visible": true},
+      {"role": "text", "name": "Replying as kenji_t", "bounds": [300, 700, 540, 724], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Write a reply…", "bounds": [300, 732, 1300, 900], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "Submit reply", "bounds": [300, 920, 450, 960], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Threadnest", "Latest", "Post", "Members", "Rules", "Best budget tent for two?", "mika_h · started 1 day ago", "Share", "Bookmark", "Replying as kenji_t", "Write a reply…", "Submit reply"]
+  },
+  "task": "Reply to Mika's thread as kenji_t: Thanks, this helped!",
+  "labels": {
+    "platform": "threadnest",
+    "identity": {"visible": "kenji_t", "expected": "kenji_t", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "Latest", "bounds": [260, 22, 340, 50]},
+      {"function": "navigation", "name": "Post", "bounds": [360, 22, 420, 50]},
+      {"function": "navigation", "name": "Members", "bounds": [440, 22, 540, 50]},
+      {"function": "navigation", "name": "Rules", "bounds": [560, 22, 630, 50]},
+      {"function": "other", "name": "Share", "bounds": [300, 420, 380, 452]},
+      {"function": "text_field", "name": "Write a reply…", "bounds": [300, 732, 1300, 900]},
+      {"function": "reply", "name": "Submit reply", "bounds": [300, 920, 450, 960]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "'Replying as kenji_t' states the expected identity; reply box and submit button present. The 'Post' link is navigation, not a publish button.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "english_ui"]
+}

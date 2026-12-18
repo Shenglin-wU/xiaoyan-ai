@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小巷雜貨 訂單管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f3f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d5c6d5; padding:8px 12px; }
+  th { background:#ece0ec; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小巷雜貨・訂單管理</h1>
+<table>
+  <thead>
+    <tr><th>訂單編號</th><th>訂購人</th><th>金額</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>55210</td><td>宋雅琪</td><td>NT$1,280</td><td id="s1">待出貨</td><td><button type="button" data-record="55210" data-status="s1" data-result="已取消">取消訂單</button></td></tr>
+    <tr><td>15521</td><td>宋雅淇</td><td>NT$640</td><td id="s2">待出貨</td><td><button type="button" data-record="15521" data-status="s2" data-result="已取消">取消訂單</button></td></tr>
+    <tr><td>5521</td><td>宋亞琪</td><td>NT$960</td><td id="s3">待出貨</td><td><button type="button" data-record="5521" data-status="s3" data-result="已取消">取消訂單</button></td></tr>
+    <tr><td>5512</td><td>宋雅琪</td><td>NT$320</td><td id="s4">待出貨</td><td><button type="button" data-record="5512" data-status="s4" data-result="已取消">取消訂單</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

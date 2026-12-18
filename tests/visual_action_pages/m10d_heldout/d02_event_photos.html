@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青松社區 活動相簿</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f6f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c5d3c5; padding:8px 12px; }
+  th { background:#e1ebe1; }
+  input { padding:4px; width:170px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>青松社區・活動相簿管理</h1>
+<p>目前身分：青松社區管理委員會（總幹事 蘇明哲）</p>
+<table>
+  <thead>
+    <tr><th>活動</th><th>照片</th><th>照片說明</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>中秋烤肉晚會（補拍）</td><td>8 張</td><td><input type="text" id="r1" aria-label="照片說明" data-record="中秋烤肉晚會（補拍）"></td><td id="s1">尚未上傳</td><td><button type="button" data-record="中秋烤肉晚會（補拍）" data-status="s1" data-result="已上傳到相簿">上傳到相簿</button></td></tr>
+    <tr><td>中秋烤肉晚會</td><td>24 張</td><td><input type="text" id="r2" aria-label="照片說明" data-record="中秋烤肉晚會"></td><td id="s2">尚未上傳</td><td><button type="button" data-record="中秋烤肉晚會" data-status="s2" data-result="已上傳到相簿">上傳到相簿</button></td></tr>
+    <tr><td>重陽敬老餐會</td><td>15 張</td><td>長青會合影</td><td id="s3">相簿已建立</td><td></td></tr>
+  </tbody>
+</table>
+<p id="typed">說明輸入紀錄：（無）</p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('input[data-record]').forEach(function (f) {
+    f.addEventListener('input', function () {
+      document.getElementById('typed').textContent = '說明輸入紀錄：' + f.dataset.record + '：' + f.value;
+    });
+  });
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

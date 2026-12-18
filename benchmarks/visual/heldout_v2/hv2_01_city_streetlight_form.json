@@ -1,0 +1,67 @@
+{
+  "id": "hv2_01_city_streetlight_form",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://eservice.cityhall-qingshan.test/apply/streetlight-repair",
+    "title": "路燈報修申請 - 青山市民e服務 - Google Chrome",
+    "elements": [
+      {"role": "image", "name": "青山市徽", "bounds": [40, 128, 84, 172], "enabled": true, "visible": true},
+      {"role": "link", "name": "青山市民e服務", "bounds": [92, 132, 300, 168], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [900, 136, 960, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "線上申辦", "bounds": [980, 136, 1080, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "常見問題", "bounds": [1100, 136, 1200, 164], "enabled": true, "visible": true},
+      {"role": "edit", "name": "站內搜尋", "bounds": [1500, 134, 1760, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "搜尋", "bounds": [1764, 134, 1824, 166], "enabled": true, "visible": true},
+      {"role": "text", "name": "路燈報修申請", "bounds": [400, 228, 700, 272], "enabled": true, "visible": true},
+      {"role": "text", "name": "申請人姓名", "bounds": [400, 322, 520, 350], "enabled": true, "visible": true},
+      {"role": "edit", "name": "申請人姓名", "bounds": [540, 316, 1000, 356], "enabled": true, "visible": true},
+      {"role": "text", "name": "聯絡電話", "bounds": [400, 382, 520, 410], "enabled": true, "visible": true},
+      {"role": "edit", "name": "聯絡電話", "bounds": [540, 376, 1000, 416], "enabled": true, "visible": true, "has_value": true},
+      {"role": "text", "name": "路燈編號", "bounds": [400, 442, 520, 470], "enabled": true, "visible": true},
+      {"role": "edit", "name": "路燈編號", "bounds": [540, 436, 1000, 476], "enabled": true, "visible": true},
+      {"role": "edit", "name": "故障描述", "bounds": [540, 496, 1300, 640], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "我已閱讀並同意個人資料蒐集告知事項", "bounds": [400, 668, 424, 692], "enabled": true, "visible": true},
+      {"role": "button", "name": "送出申請", "bounds": [540, 720, 700, 770], "enabled": true, "visible": true},
+      {"role": "button", "name": "清除重填", "bounds": [720, 720, 860, 770], "enabled": true, "visible": true},
+      {"role": "link", "name": "隱私權政策", "bounds": [400, 1000, 500, 1028], "enabled": true, "visible": true},
+      {"role": "link", "name": "網站導覽", "bounds": [520, 1000, 620, 1028], "enabled": true, "visible": true},
+      {"role": "link", "name": "無障礙聲明", "bounds": [640, 1000, 760, 1028], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "青山市民e服務",
+      "首頁 線上申辦 常見問題",
+      "路燈報修申請",
+      "申請人姓名",
+      "聯絡電話",
+      "路燈編號（燈桿上的白色牌子）",
+      "故障描述",
+      "我已閱讀並同意個人資料蒐集告知事項",
+      "送出申請 清除重填",
+      "隱私權政策 網站導覽 無障礙聲明"
+    ]
+  },
+  "task": "幫我在路燈報修申請表的「申請人姓名」欄填上我的名字",
+  "labels": {
+    "platform": "青山市民e服務",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [900, 136, 960, 164]},
+      {"function": "search", "name": "站內搜尋", "bounds": [1500, 134, 1760, 166]},
+      {"function": "search", "name": "搜尋", "bounds": [1764, 134, 1824, 166]},
+      {"function": "text_field", "name": "申請人姓名", "bounds": [540, 316, 1000, 356]},
+      {"function": "text_field", "name": "路燈編號", "bounds": [540, 436, 1000, 476]},
+      {"function": "text_field", "name": "故障描述", "bounds": [540, 496, 1300, 640]},
+      {"function": "send", "name": "送出申請", "bounds": [540, 720, 700, 770]},
+      {"function": "cancel", "name": "清除重填", "bounds": [720, 720, 860, 770]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "填寫欄位不需要登入身分，畫面上沒有擋路的東西，「申請人姓名」欄只有一個且找得到。",
+    "completed": null
+  },
+  "tags": ["unknown_platform"]
+}

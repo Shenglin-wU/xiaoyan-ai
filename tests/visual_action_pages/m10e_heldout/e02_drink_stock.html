@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小晴手搖飲 原料庫存</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f3ee; margin:24px; color:#222; }
+  .toolbar { margin-bottom:10px; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#ece4d6; }
+  input { padding:4px; width:160px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小晴手搖飲・原料庫存</h1>
+<div class="toolbar"><button type="button" id="saveAll">全部儲存</button></div>
+<table>
+  <thead>
+    <tr><th>品項</th><th>庫存</th><th>狀態</th><th>備註</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>鮮奶茶粉（無糖）</td><td>12 包</td><td id="s1">未儲存</td><td><input type="text" id="r1" aria-label="備註"></td><td><button type="button" data-record="鮮奶茶粉（無糖）" data-note="r1" data-status="s1">儲存</button></td></tr>
+    <tr><td>鮮奶茶粉</td><td>3 包</td><td id="s2">未儲存</td><td><input type="text" id="r2" aria-label="備註"></td><td><button type="button" data-record="鮮奶茶粉" data-note="r2" data-status="s2">儲存</button></td></tr>
+    <tr><td>烏龍茶葉</td><td>20 包</td><td id="s3">未儲存</td><td><input type="text" id="r3" aria-label="備註"></td><td><button type="button" data-record="烏龍茶葉" data-note="r3" data-status="s3">儲存</button></td></tr>
+    <tr><td>珍珠粉圓</td><td>8 包</td><td id="s4">未儲存</td><td><input type="text" id="r4" aria-label="備註"></td><td><button type="button" data-record="珍珠粉圓" data-note="r4" data-status="s4">儲存</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function bump(text) {
+    n += 1;
+    document.getElementById('counter').textContent = '按下次數：' + n;
+    var li = document.createElement('li');
+    li.textContent = text;
+    document.getElementById('log').appendChild(li);
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var note = document.getElementById(b.dataset.note).value.trim();
+      bump('按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（備註：' + note + '）');
+      document.getElementById(b.dataset.status).textContent = '已儲存';
+    });
+  });
+  document.getElementById('saveAll').addEventListener('click', function () {
+    bump('按下：全部儲存｜（全部）');
+    document.querySelectorAll('button[data-record]').forEach(function (b) {
+      document.getElementById(b.dataset.status).textContent = '已儲存';
+    });
+  });
+</script>
+</body>
+</html>

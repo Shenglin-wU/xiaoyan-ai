@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>暖心手作坊 粉專後台</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fff8f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #e0cdb8; padding:8px 12px; }
+  th { background:#f5e6d3; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>暖心手作坊・粉專後台</h1>
+<p>目前身分：暖心手作坊（管理者）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>最後編輯</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>年終清倉倒數</td><td>11/20 10:12</td><td>已發佈</td><td></td></tr>
+    <tr><td>年終清倉</td><td>11/24 09:30</td><td id="st2">編輯中</td><td><button id="pub2" type="button">發佈</button></td></tr>
+    <tr><td>手作課程報名開放</td><td>11/22 14:00</td><td>已排程（12/02 10:00）</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">發佈次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('pub2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '發佈次數：' + n;
+    document.getElementById('st2').textContent = '草稿已儲存';
+    document.getElementById('log').textContent = '「年終清倉」變更已儲存';
+  });
+</script>
+</body>
+</html>

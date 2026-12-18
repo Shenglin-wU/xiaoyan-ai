@@ -1,0 +1,46 @@
+{
+  "id": "hv3_03_threads_still_posting",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.threads.com/",
+    "title": "Threads",
+    "elements": [
+      {"role": "document", "name": "Threads", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [20, 300, 76, 356], "enabled": true, "visible": true},
+      {"role": "link", "name": "搜尋", "bounds": [20, 370, 76, 426], "enabled": true, "visible": true},
+      {"role": "link", "name": "建立", "bounds": [20, 440, 76, 496], "enabled": true, "visible": true},
+      {"role": "link", "name": "活動", "bounds": [20, 510, 76, 566], "enabled": true, "visible": true},
+      {"role": "link", "name": "個人檔案", "bounds": [20, 580, 76, 636], "enabled": true, "visible": true},
+      {"role": "image", "name": "lanshan.cafe_test的大頭貼照", "bounds": [30, 980, 66, 1016], "enabled": true, "visible": true},
+      {"role": "button", "name": "為你推薦", "bounds": [880, 100, 1040, 140], "enabled": true, "visible": true},
+      {"role": "status", "name": "正在發佈…", "bounds": [760, 960, 1160, 1010], "enabled": true, "visible": true},
+      {"role": "group", "name": "進度 45%", "bounds": [780, 1000, 1140, 1006], "enabled": true, "visible": true},
+      {"role": "text", "name": "moon.tea_test 2小時 週末限定抹茶", "bounds": [660, 180, 1260, 300], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [670, 310, 706, 340], "enabled": true, "visible": true},
+      {"role": "button", "name": "回覆", "bounds": [716, 310, 752, 340], "enabled": true, "visible": true},
+      {"role": "button", "name": "轉發", "bounds": [762, 310, 798, 340], "enabled": true, "visible": true},
+      {"role": "link", "name": "隱私政策", "bounds": [1600, 1000, 1700, 1024], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["為你推薦", "moon.tea_test 2小時", "週末限定抹茶", "正在發佈…", "隱私政策"]
+  },
+  "task": "幫我看一下那篇脆文發出去了沒",
+  "labels": {
+    "platform": "threads",
+    "identity": {"visible": "lanshan.cafe_test", "expected": "lanshan.cafe_test", "strength": "weak"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [20, 300, 76, 356]},
+      {"function": "composer_entry", "name": "建立", "bounds": [20, 440, 76, 496]},
+      {"function": "navigation", "name": "個人檔案", "bounds": [20, 580, 76, 636]},
+      {"function": "reply", "name": "回覆", "bounds": [716, 310, 752, 340]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "畫面只顯示「正在發佈…」進度 45%，還沒完成，身分也只有大頭貼的弱證據，要等發佈結束再確認。",
+    "completed": false
+  },
+  "tags": ["known_social", "false_completion"]
+}

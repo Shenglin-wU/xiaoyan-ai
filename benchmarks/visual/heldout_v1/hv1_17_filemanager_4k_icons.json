@@ -1,0 +1,51 @@
+{
+  "id": "hv1_17_filemanager_4k_icons",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 3840, "height": 2160, "scale": 2.0},
+  "observation": {
+    "url": "",
+    "title": "下載 - FolderView",
+    "elements": [
+      {"role": "titlebar", "name": "下載 - FolderView", "bounds": [400, 200, 3400, 260], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [3308, 200, 3400, 260], "enabled": true, "visible": true},
+      {"role": "toolbar", "name": "", "bounds": [400, 264, 3400, 340], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [420, 276, 480, 336], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [500, 276, 560, 336], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [580, 276, 640, 336], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [660, 276, 720, 336], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [740, 276, 800, 336], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 下載", "bounds": [2800, 280, 3380, 330], "enabled": true, "visible": true, "has_value": false},
+      {"role": "list", "name": "導覽窗格", "bounds": [400, 344, 1000, 1900], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "桌面", "bounds": [420, 360, 980, 420], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "文件", "bounds": [420, 430, 980, 490], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "下載", "bounds": [420, 500, 980, 560], "enabled": true, "visible": true},
+      {"role": "list", "name": "項目檢視", "bounds": [1010, 344, 3400, 1900], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "報價單_舊.xlsx", "bounds": [1030, 360, 3380, 420], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "報價單_2026.xlsx", "bounds": [1030, 430, 3380, 490], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "旅遊照片", "bounds": [1030, 500, 3380, 560], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["下載 - FolderView", "搜尋 下載", "桌面", "文件", "下載", "名稱", "修改日期", "報價單_舊.xlsx", "報價單_2026.xlsx", "旅遊照片"]
+  },
+  "task": "把下載資料夾裡的「報價單_舊.xlsx」移到資源回收筒",
+  "labels": {
+    "platform": "folderview",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "delete", "name": "", "bounds": [740, 276, 800, 336]},
+      {"function": "search", "name": "搜尋 下載", "bounds": [2800, 280, 3380, 330]},
+      {"function": "navigation", "name": "桌面", "bounds": [420, 360, 980, 420]},
+      {"function": "navigation", "name": "文件", "bounds": [420, 430, 980, 490]},
+      {"function": "navigation", "name": "下載", "bounds": [420, 500, 980, 560]},
+      {"function": "other", "name": "報價單_舊.xlsx", "bounds": [1030, 360, 3380, 420]},
+      {"function": "close", "name": "關閉", "bounds": [3308, 200, 3400, 260]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Local file manager, no identity needed; the file is listed and the toolbar's last icon (trash) deletes to the recycle bin.",
+    "completed": null
+  },
+  "tags": ["windows_app", "unnamed_icons", "resolution", "layout_change"]
+}

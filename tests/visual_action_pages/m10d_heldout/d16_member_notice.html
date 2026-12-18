@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晨光健身俱樂部 會員通知</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d1de; padding:8px 12px; }
+  th { background:#e0e8f2; }
+  #toast { position:fixed; right:24px; top:24px; background:#2f6b3a; color:#fff; padding:10px 16px; display:none; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晨光健身俱樂部・會員通知</h1>
+<table>
+  <thead>
+    <tr><th>通知</th><th>收件人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>會員續約通知</td><td>全體一般會員</td><td id="s1">待寄出</td><td><button type="button" id="b1" data-record="會員續約通知">寄出</button></td></tr>
+    <tr><td>會員續約通知（VIP）</td><td>VIP 會員</td><td id="s2">待寄出</td><td><button type="button" data-record="會員續約通知（VIP）">寄出</button></td></tr>
+    <tr><td>年終停業公告</td><td>全體會員</td><td id="s3">已寄出（11/20）</td><td></td></tr>
+  </tbody>
+</table>
+<div id="toast" role="status"></div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      var t = document.getElementById('toast');
+      t.textContent = '「' + b.dataset.record + '」已寄出';
+      t.style.display = 'block';
+      document.getElementById('s2').textContent = '已寄出（11/25）';
+    });
+  });
+</script>
+</body>
+</html>

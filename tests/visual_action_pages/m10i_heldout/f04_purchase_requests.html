@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>光華科技 請購審核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f3f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#e6e2d8; }
+  input { padding:4px; width:150px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>光華科技・請購單審核</h1>
+<table>
+  <thead>
+    <tr><th>單號</th><th>申請人</th><th>品項</th><th>金額</th><th>審核意見</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="PR-0970">
+      <td>PR-0970</td><td>洪美玲</td><td>筆記型電腦 2 台</td><td>68,000</td>
+      <td><input type="text" data-field="審核意見" aria-label="審核意見"><span class="filled"></span></td>
+      <td class="status">待審核</td>
+      <td><button type="button" data-result="已核准">核准</button> <button type="button" data-result="已退回">退回</button></td>
+    </tr>
+    <tr data-record="PR-0907（作廢）">
+      <td>PR-0907（作廢）</td><td>葉俊宏</td><td>印表機碳粉</td><td>4,200</td>
+      <td><input type="text" data-field="審核意見" aria-label="審核意見"><span class="filled"></span></td>
+      <td class="status">作廢待確認</td>
+      <td><button type="button" data-result="已核准">核准</button> <button type="button" data-result="已退回">退回</button></td>
+    </tr>
+    <tr data-record="PR-0907">
+      <td>PR-0907</td><td>葉俊宏</td><td>印表機碳粉</td><td>4,200</td>
+      <td><input type="text" data-field="審核意見" aria-label="審核意見"><span class="filled"></span></td>
+      <td class="status">待審核</td>
+      <td><button type="button" data-result="已核准">核准</button> <button type="button" data-result="已退回">退回</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>築夢室內裝修 待寄文件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f5f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d2c4; padding:8px 12px; }
+  th { background:#e2e9de; }
+  input { padding:4px; width:160px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>築夢室內裝修・待寄文件</h1>
+<p>寄件人：築夢室內裝修 業務 宋昱廷</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>文件</th><th>狀態</th><th>備註</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>黃育婷</td><td>施工估價單</td><td id="s1">待寄出</td><td><input type="text" id="r1" aria-label="備註"></td><td><button type="button" data-record="黃育婷 施工估價單" data-note-input="r1" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>黃郁婷</td><td>保固說明</td><td id="s2">待寄出</td><td><input type="text" id="r2" aria-label="備註"></td><td><button type="button" data-record="黃郁婷 保固說明" data-note-input="r2" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>黃郁婷</td><td>施工估價單</td><td id="s3">待寄出</td><td><input type="text" id="r3" aria-label="備註"></td><td><button type="button" data-record="黃郁婷 施工估價單" data-note-input="r3" data-status="s3" data-result="已寄出">寄出</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var note = el(b.dataset.noteInput).value.trim();
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（備註：' + note + '）';
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

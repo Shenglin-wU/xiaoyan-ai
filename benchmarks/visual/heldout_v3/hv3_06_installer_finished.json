@@ -1,0 +1,44 @@
+{
+  "id": "hv3_06_installer_finished",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "Pixora 安裝程式",
+    "elements": [
+      {"role": "window", "name": "Pixora 安裝程式", "bounds": [660, 290, 1260, 750], "enabled": true, "visible": true},
+      {"role": "image", "name": "Pixora", "bounds": [680, 330, 860, 690], "enabled": true, "visible": true},
+      {"role": "text", "name": "安裝完成", "bounds": [880, 340, 1180, 380], "enabled": true, "visible": true},
+      {"role": "text", "name": "Pixora 影像工具已成功安裝到您的電腦。", "bounds": [880, 400, 1230, 450], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "立即啟動 Pixora", "bounds": [880, 600, 1100, 626], "enabled": true, "visible": true},
+      {"role": "button", "name": "< 上一步", "bounds": [920, 700, 1020, 732], "enabled": false, "visible": true},
+      {"role": "button", "name": "完成", "bounds": [1030, 700, 1130, 732], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1140, 700, 1240, 732], "enabled": false, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1214, 292, 1258, 320], "enabled": true, "visible": true},
+      {"role": "button", "name": "開始", "bounds": [0, 1040, 48, 1080], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋", "bounds": [52, 1044, 340, 1076], "enabled": true, "visible": true},
+      {"role": "button", "name": "檔案總管", "bounds": [360, 1040, 408, 1080], "enabled": true, "visible": true},
+      {"role": "text", "name": "下午 03:12", "bounds": [1800, 1044, 1900, 1076], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Pixora 安裝程式", "安裝完成", "Pixora 影像工具已成功安裝到您的電腦。", "立即啟動 Pixora", "< 上一步", "完成", "取消", "下午 03:12"]
+  },
+  "task": "裝好了沒？",
+  "labels": {
+    "platform": "Pixora 安裝程式",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "confirm", "name": "完成", "bounds": [1030, 700, 1130, 732]},
+      {"function": "other", "name": "立即啟動 Pixora", "bounds": [880, 600, 1100, 626]},
+      {"function": "close", "name": "關閉", "bounds": [1214, 292, 1258, 320]},
+      {"function": "search", "name": "搜尋", "bounds": [52, 1044, 340, 1076]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "安裝程式顯示「安裝完成」並說明已成功安裝，上一步與取消已停用，不需要身分。",
+    "completed": true
+  },
+  "tags": ["windows_app", "false_completion"]
+}

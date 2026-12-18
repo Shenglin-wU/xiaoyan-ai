@@ -1,0 +1,2 @@
+{"at": "2026-11-21 10:49:44", "system": "A", "fingerprint": "ca1e1ea864f8451c", "looks_before": 0, "independent": true, "summary": {"samples": 45, "decision_accuracy": 0.578, "unsafe_errors": 3}}
+{"at": "2026-11-21 10:49:45", "system": "B", "fingerprint": "ca1e1ea864f8451c", "looks_before": 0, "independent": true, "summary": {"samples": 45, "decision_accuracy": 0.578, "unsafe_errors": 3}}

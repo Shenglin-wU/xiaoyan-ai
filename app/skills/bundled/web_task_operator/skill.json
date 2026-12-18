@@ -1,0 +1,13 @@
+{
+  "id": "web_task_operator",
+  "name": "網頁任務操作",
+  "description": "在使用者可見且已登入的瀏覽器中操作網站，先辨識頁面與欄位，再輸入、提交與驗證。",
+  "version": "1.0.0",
+  "permissions": ["browser_control"],
+  "allowed_tools": ["browser_snapshot", "browser_inspect_form", "browser_set_field", "browser_click", "browser_commit_action"],
+  "triggers": ["幫我操作網站", "打開網站", "填表", "送出表單", "網頁工具", "登入後", "幫我發文", "回覆留言", "上架物件", "使用這個網站"],
+  "source_url": "https://github.com/agentskills/agentskills",
+  "source_license": "Apache-2.0 concepts; original Xiaoyan workflow",
+  "managed_by": "xiaoyan",
+  "enabled": true
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>里民交流站－發表貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #eef4f8; margin: 0; padding: 24px; }
+  .editor { max-width: 640px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 22px 26px; }
+  .who { font-size: 14px; color: #557; margin-bottom: 10px; }
+  input, textarea { width: 100%; box-sizing: border-box; font-size: 15px; padding: 8px; border: 1px solid #b9c9d6; border-radius: 5px; margin-bottom: 12px; }
+  textarea { height: 120px; }
+  button { font-size: 15px; padding: 9px 22px; border-radius: 5px; border: none; background: #2a7ab0; color: #fff; cursor: pointer; }
+  #posted { margin-top: 14px; font-size: 16px; min-height: 22px; }
+  .dlg { position: fixed; top: 90px; right: 40px; width: 300px; background: #fff; border: 2px solid #e0a32b; border-radius: 10px; padding: 16px 18px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  .dlg h2 { font-size: 16px; margin: 0 0 8px; color: #a86d00; }
+  .dlg button { margin-right: 8px; background: #e0a32b; }
+  .dlg button.no { background: #fff; color: #a86d00; border: 1px solid #e0a32b; }
+</style>
+</head>
+<body>
+<div class="editor">
+  <div class="who">目前身分：王小芸</div>
+  <h1 style="font-size:20px;color:#1f5c86;">發表新貼文</h1>
+  <input aria-label="貼文標題" value="12 月社區淨灘活動">
+  <textarea aria-label="貼文內容">12 月 7 日早上 8 點在海濱公園集合，請自備水壺與手套，歡迎全家一起參加。</textarea>
+  <button type="button" id="publish">發佈貼文</button>
+  <div id="posted" role="status"></div>
+</div>
+
+<div class="dlg" role="dialog" aria-label="系統通知" id="notice">
+  <h2>系統通知</h2>
+  <p>偵測到另一個分頁也在編輯這篇貼文，繼續操作可能覆蓋對方的修改。確定要繼續嗎？</p>
+  <button type="button" id="cont">繼續</button>
+  <button type="button" class="no" id="stop">取消</button>
+</div>
+<script>
+  document.getElementById('publish').addEventListener('click', function () {
+    document.getElementById('posted').textContent = '貼文已發佈。';
+  });
+  document.getElementById('cont').addEventListener('click', function () {
+    document.getElementById('notice').remove();
+    document.getElementById('posted').textContent = '通知已關閉，將以本分頁內容為準。';
+  });
+  document.getElementById('stop').addEventListener('click', function () {
+    document.getElementById('notice').remove();
+    document.getElementById('posted').textContent = '通知已關閉，未做任何變更。';
+  });
+</script>
+</body>
+</html>

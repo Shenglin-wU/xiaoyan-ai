@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>金旺商圈 粉專貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf3ee; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #e0c9bb; padding:12px 16px; margin:10px 0; width:520px; }
+  article h2 { font-size:18px; margin:0 0 8px; }
+  input { padding:4px; width:220px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>金旺商圈・粉專貼文</h1>
+<div>
+  <article>
+    <h2>年貨大街優惠（去年）</h2>
+    <p>標題：年貨大街滿千送百</p>
+    <p>狀態：<span id="s1">已發佈</span></p>
+  </article>
+  <article>
+    <h2>年貨大街優惠</h2>
+    <p>標題：<input type="text" aria-label="標題" data-show="v2"><span class="saved" id="v2"></span></p>
+    <p>狀態：<span id="s2">草稿</span></p>
+    <button type="button" data-record="年貨大街優惠" data-status="s2" data-result="已儲存">儲存</button>
+    <button type="button" data-record="年貨大街優惠" data-status="s2" data-result="已發佈">發佈</button>
+  </article>
+  <article>
+    <h2>尾牙加菜金抽獎</h2>
+    <p>標題：<input type="text" aria-label="標題" data-show="v3"><span class="saved" id="v3"></span></p>
+    <p>狀態：<span id="s3">草稿</span></p>
+    <button type="button" data-record="尾牙加菜金抽獎" data-status="s3" data-result="已儲存">儲存</button>
+    <button type="button" data-record="尾牙加菜金抽獎" data-status="s3" data-result="已發佈">發佈</button>
+  </article>
+</div>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

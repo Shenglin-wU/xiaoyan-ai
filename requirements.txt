@@ -1,0 +1,65 @@
+# Xiaoyan AI - Universal Computer Agent
+# Clean rebuild. Pinned to maintained majors.
+# ASCII-ONLY by policy: pip may read this under a non-UTF-8 console codepage
+# (e.g. Windows cp950), so non-ASCII here breaks install. Notes live in
+# docs/requirements-notes.md.
+
+# --- Web server ---
+fastapi>=0.110
+uvicorn[standard]>=0.27
+jinja2>=3.1
+python-multipart>=0.0.9
+
+# --- Data / models ---
+sqlmodel>=0.0.16
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# --- Secrets ---
+keyring>=24.0
+cryptography>=42.0
+
+# --- LLM provider (tool use) ---
+# Gemini is called through native generateContent (urllib/TLS); no provider SDK needed.
+
+# --- Browser driver (single-threaded worker owns Playwright) ---
+playwright>=1.44
+# greenlet is required by Playwright's SYNC api (connect_over_cdp DOM reading); without
+# it `playwright.sync_api` import fails and DOM/CDP perception silently degrades.
+greenlet>=3.0
+
+# --- Windows UI Automation accessibility tree (normal-browser reading, no CDP) ---
+comtypes>=1.4 ; sys_platform == "win32"
+
+# --- TLS trust (use the OS trust store so corporate AV roots work) ---
+truststore>=0.9
+
+# --- Direct web search (free, no API key) so the agent gets results without a
+# browser; lightweight (no torch) and survives the AV TLS interception on this box. ---
+ddgs>=9.0,<9.15  # 9.15+ dropped the Yandex and Google engines; web search failed on a fresh install
+
+# --- Lightweight CPU visual locator (optional) ---
+pillow>=10.0
+
+# --- Pictures for print (image_enhance / image_vectorize) ---
+opencv-python-headless>=4.9
+vtracer>=0.6
+segno>=1.6  # QR codes made locally
+tzdata>=2025.2  # time zones: Windows Python has no zone database
+
+# --- Documents (create_spreadsheet / create_document / create_presentation) ---
+python-docx>=1.1
+openpyxl>=3.1
+python-pptx>=1.0
+pypdf>=4.0
+# PDF pages to pictures (Apache-2.0 / BSD-3) and iPhone HEIC photos (BSD-3).
+pypdfium2>=4.30
+pillow-heif>=0.18
+yt-dlp>=2026.8.19  # a pasted video link becomes a file to cut (public domain)
+reportlab>=4.2
+opencc-python-reimplemented>=0.1.7
+
+# --- Tests ---
+pytest>=8.0
+httpx>=0.27
+rembg>=2.0  # AI background removal (U2-Net + onnxruntime)

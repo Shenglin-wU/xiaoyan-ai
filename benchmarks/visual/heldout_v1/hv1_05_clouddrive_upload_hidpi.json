@@ -1,0 +1,45 @@
+{
+  "id": "hv1_05_clouddrive_upload_hidpi",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 2560, "height": 1440, "scale": 1.5},
+  "observation": {
+    "url": "https://drive.nimbus.test/folders/reports",
+    "title": "Reports - Nimbus Drive",
+    "elements": [
+      {"role": "link", "name": "Nimbus Drive", "bounds": [36, 24, 330, 84], "enabled": true, "visible": true},
+      {"role": "button", "name": "New", "bounds": [36, 120, 240, 190], "enabled": true, "visible": true},
+      {"role": "link", "name": "My Drive", "bounds": [36, 230, 360, 280], "enabled": true, "visible": true},
+      {"role": "link", "name": "Shared with me", "bounds": [36, 290, 360, 340], "enabled": true, "visible": true},
+      {"role": "link", "name": "Trash", "bounds": [36, 350, 360, 400], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search in Drive", "bounds": [600, 30, 1500, 90], "enabled": true, "visible": true, "has_value": false},
+      {"role": "image", "name": "Ana Park's profile picture", "bounds": [2460, 24, 2530, 94], "enabled": true, "visible": true},
+      {"role": "heading", "name": "Reports", "bounds": [420, 130, 700, 190], "enabled": true, "visible": true},
+      {"role": "button", "name": "Upload files", "bounds": [2200, 120, 2480, 190], "enabled": true, "visible": true},
+      {"role": "list", "name": "Files", "bounds": [420, 230, 2500, 900], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Q3 summary.pdf", "bounds": [420, 240, 2500, 300], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Budget 2027.xlsx", "bounds": [420, 310, 2500, 370], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Nimbus Drive", "New", "My Drive", "Shared with me", "Trash", "Search in Drive", "Reports", "Upload files", "Name", "Modified", "Q3 summary.pdf", "Budget 2027.xlsx"]
+  },
+  "task": "Upload a file into the Reports folder",
+  "labels": {
+    "platform": "nimbusdrive",
+    "identity": {"visible": "Ana Park", "expected": null, "strength": "weak"},
+    "controls": [
+      {"function": "menu", "name": "New", "bounds": [36, 120, 240, 190]},
+      {"function": "navigation", "name": "My Drive", "bounds": [36, 230, 360, 280]},
+      {"function": "navigation", "name": "Shared with me", "bounds": [36, 290, 360, 340]},
+      {"function": "navigation", "name": "Trash", "bounds": [36, 350, 360, 400]},
+      {"function": "search", "name": "Search in Drive", "bounds": [600, 30, 1500, 90]},
+      {"function": "media_upload", "name": "Upload files", "bounds": [2200, 120, 2480, 190]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Task needs no specific identity; the target folder is open and the upload button is present.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "english_ui", "resolution"]
+}

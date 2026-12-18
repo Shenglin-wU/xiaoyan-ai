@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>和光設計 請款單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f3ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#ebe5da; }
+  input { padding:4px; width:150px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>和光設計・請款單</h1>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>項目</th><th>金額</th><th>備註</th><th>存檔</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>張雅亭</td><td>11月差旅費</td><td>3,420</td><td><input type="text" id="e1" aria-label="備註"></td><td id="v1">未存檔</td><td id="s1">待結案</td>
+      <td><button type="button" data-record="張雅亭" data-fields="e1:備註" data-status="v1" data-result="已存檔">存檔</button>
+          <button type="button" data-record="張雅亭" data-fields="e1:備註" data-status="s1" data-result="已結案">結案</button></td></tr>
+    <tr><td>張雅婷</td><td>11月差旅費</td><td>2,860</td><td><input type="text" id="e2" aria-label="備註"></td><td id="v2">未存檔</td><td id="s2">待結案</td>
+      <td><button type="button" data-record="張雅婷" data-fields="e2:備註" data-status="v2" data-result="已存檔">存檔</button>
+          <button type="button" data-record="張雅婷" data-fields="e2:備註" data-status="s2" data-result="已結案">結案</button></td></tr>
+    <tr><td>何美君</td><td>文具採購</td><td>640</td><td>收據已附</td><td>已存檔</td><td>已結案</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

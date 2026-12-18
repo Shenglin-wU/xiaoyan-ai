@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>小島選物 出貨管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef4f3; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c4d6d3; padding:8px 12px; }
+  th { background:#d9e9e6; }
+  input { padding:4px; width:140px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>小島選物・出貨管理</h1>
+<table>
+  <thead>
+    <tr><th>訂單編號</th><th>客戶</th><th>下單日期</th><th>物流單號</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2611</td><td>周文華</td><td>11/20</td><td><input type="text" aria-label="物流單號" data-show="v1"><span class="saved" id="v1"></span></td><td id="s1">待出貨</td><td><button type="button" data-record="2611 周文華" data-status="s1" data-result="已出貨">出貨</button></td></tr>
+    <tr><td>2614</td><td>鄭雅如</td><td>11/22</td><td><input type="text" aria-label="物流單號" data-show="v2"><span class="saved" id="v2"></span></td><td id="s2">待出貨</td><td><button type="button" data-record="2614 鄭雅如" data-status="s2" data-result="已出貨">出貨</button></td></tr>
+    <tr><td>2617</td><td>謝承翰</td><td>11/24</td><td><input type="text" aria-label="物流單號" data-show="v3"><span class="saved" id="v3"></span></td><td id="s3">待出貨</td><td><button type="button" data-record="2617 謝承翰" data-status="s3" data-result="已出貨">出貨</button></td></tr>
+    <tr><td>2618</td><td>周文華</td><td>11/25</td><td><input type="text" aria-label="物流單號" data-show="v4"><span class="saved" id="v4"></span></td><td id="s4">待出貨</td><td><button type="button" data-record="2618 周文華" data-status="s4" data-result="已出貨">出貨</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

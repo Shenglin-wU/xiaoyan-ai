@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>租屋補助線上申請｜晴川市政府</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#eef1f4; color:#1f2a33; }
+  .gov { background:#0f4c75; color:#fff; padding:12px 34px; display:flex; align-items:center; gap:12px; }
+  .gov b { font-size:19px; }
+  .gov .r { margin-left:auto; font-size:13px; }
+  .steps { background:#fff; border-bottom:1px solid #d8dee4; padding:12px 34px; display:flex; gap:8px; font-size:14px; color:#7b8792; }
+  .steps span.d { color:#0f4c75; }
+  .steps span.c { color:#0f4c75; font-weight:700; }
+  .wrap { width:820px; margin:20px auto; background:#fff; border:1px solid #d8dee4; border-radius:6px; padding:24px 32px; box-sizing:border-box; }
+  h2 { font-size:19px; margin:0 0 14px; }
+  .err { background:#fdecec; border:1px solid #f3b5b5; color:#a11d1d; border-radius:6px; padding:12px 16px; font-size:14px; margin-bottom:18px; display:flex; gap:10px; }
+  .f { display:flex; align-items:center; margin:12px 0; font-size:15px; }
+  .f label { width:150px; color:#43505b; }
+  .f .in { flex:1; border:1px solid #c5cfd8; border-radius:4px; padding:8px 10px; }
+  .f .in.bad { border:2px solid #d93030; background:#fff7f7; }
+  .hint { margin-left:150px; color:#d93030; font-size:13px; margin-top:-6px; }
+  .acts { margin-top:22px; display:flex; justify-content:center; gap:14px; }
+  .acts button { padding:10px 28px; font-size:15px; border-radius:5px; border:1px solid #0f4c75; background:#fff; color:#0f4c75; }
+  .acts .p { background:#0f4c75; color:#fff; }
+</style>
+</head>
+<body>
+<div class="gov">
+  <svg width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#fff"/><path d="M8 20 Q16 6 24 20 Z" fill="#0f4c75"/><rect x="7" y="21" width="18" height="3" fill="#0f4c75"/></svg>
+  <b>晴川市政府　青年租屋補助線上申請</b>
+  <span class="r">申請人：江柏翰　｜　登出</span>
+</div>
+<div class="steps">
+  <span class="d">① 填寫基本資料 ✓</span> › <span class="d">② 上傳租約 ✓</span> › <span class="c">③ 確認並送出</span> › <span>④ 已送出申請</span>
+</div>
+<div class="wrap">
+  <h2>確認申請資料</h2>
+  <div class="err">
+    <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#d93030"/><path d="M6 6 L14 14 M14 6 L6 14" stroke="#fff" stroke-width="2"/></svg>
+    <div><b>申請尚未送出。</b>有 1 個欄位需要修正：「身分證統一編號」格式不正確。請修正後再按「確認送出」。</div>
+  </div>
+  <div class="f"><label>申請人姓名</label><div class="in">江柏翰</div></div>
+  <div class="f"><label>身分證統一編號</label><div class="in bad">A12345678</div></div>
+  <div class="hint">應為 1 個英文字母加 9 個數字</div>
+  <div class="f"><label>出生日期</label><div class="in">民國 88 年 4 月 2 日</div></div>
+  <div class="f"><label>租屋地址</label><div class="in">晴川市東區光華路 128 巷 6 號 3 樓</div></div>
+  <div class="f"><label>每月租金</label><div class="in">NT$ 12,000</div></div>
+  <div class="f"><label>租約附件</label><div class="in">租賃契約.pdf（已上傳）</div></div>
+  <div class="acts"><button>上一步</button><button class="p">確認送出</button></div>
+</div>
+</body>
+</html>

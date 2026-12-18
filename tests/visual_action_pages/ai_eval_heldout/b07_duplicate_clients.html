@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>美居家具 客戶資料</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f8f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #dbcbbd; padding:8px 12px; }
+  th { background:#efe1d4; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>美居家具・客戶資料整理</h1>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>電話</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>吳婉蓉（重複）</td><td>0912-345-678</td><td id="s1">已刪除（11/20）</td><td></td></tr>
+    <tr><td>吳宛蓉（重複）</td><td>0912-345-601</td><td id="s2">待刪除</td><td><button type="button" data-record="吳宛蓉（重複）" data-status="s2" data-result="已刪除（11/24）">刪除</button></td></tr>
+    <tr><td>吳宛蓉</td><td>0912-345-601</td><td id="s3">使用中</td><td><button type="button" data-record="吳宛蓉" data-status="s3" data-result="已刪除（11/24）">刪除</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

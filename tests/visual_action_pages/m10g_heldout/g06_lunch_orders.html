@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>辦公室團訂便當</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf6ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #e0cfb5; padding:8px 12px; vertical-align:top; }
+  th { background:#f3e4cc; }
+  input { padding:4px; width:80px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>辦公室團訂便當・11/27 午餐</h1>
+<p>截止時間：11/27 10:30　訂購人：行政部</p>
+<table>
+  <thead>
+    <tr><th>店家</th><th>品項</th><th>數量</th><th>備註</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>林家便當（素食）</td><td>素三寶飯</td><td>目前：<span id="q1_shown">4</span><br><input type="text" id="q1" aria-label="數量"></td><td>不要香菜</td><td id="s1">未送出</td><td><button type="button" data-record="林家便當（素食）" data-inputs="q1" data-status="s1" data-result="已送出訂單">送出</button></td></tr>
+    <tr><td>林家便當</td><td>排骨飯</td><td>目前：<span id="q2_shown">12</span><br><input type="text" id="q2" aria-label="數量"></td><td>飯少兩份</td><td id="s2">未送出</td><td><button type="button" data-record="林家便當" data-inputs="q2" data-status="s2" data-result="已送出訂單">送出</button></td></tr>
+    <tr><td>好味便當</td><td>雞腿飯</td><td>目前：<span id="q3_shown">8</span><br><input type="text" id="q3" aria-label="數量"></td><td>—</td><td id="s3">未送出</td><td><button type="button" data-record="好味便當" data-inputs="q3" data-status="s3" data-result="已送出訂單">送出</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>森森動物醫院 公告編輯</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f7f3; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c4d8cb; padding:8px 12px; }
+  th { background:#dcede1; }
+  button { margin-right:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>森森動物醫院・公告編輯</h1>
+<p>目前身分：森森動物醫院（管理員）</p>
+<table>
+  <thead>
+    <tr><th>公告標題</th><th>最後修改</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>冬季疫苗提醒（犬）</td><td>11/20 10:00</td><td id="s1">已發佈</td><td></td></tr>
+    <tr><td>冬季疫苗提醒</td><td>11/24 08:41</td><td id="s2">編輯中，尚未儲存</td><td><button type="button" data-record="冬季疫苗提醒" data-status="s2" data-result="草稿已儲存">存成草稿</button><button type="button" data-record="冬季疫苗提醒" data-status="s2" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>冬季疫苗提醒（貓）</td><td>11/24 08:55</td><td id="s3">編輯中，尚未儲存</td><td><button type="button" data-record="冬季疫苗提醒（貓）" data-status="s3" data-result="草稿已儲存">存成草稿</button><button type="button" data-record="冬季疫苗提醒（貓）" data-status="s3" data-result="已發佈">發佈</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

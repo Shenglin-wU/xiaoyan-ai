@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠野咖啡 粉絲頁貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef4ee; margin:24px; color:#222; }
+  .card { background:#fff; border:1px solid #b9cdb9; border-radius:6px; padding:10px 16px; margin-bottom:12px; width:480px; }
+  .card h2 { font-size:18px; margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>綠野咖啡・粉絲頁貼文</h1>
+<p>目前身分：綠野咖啡（編輯）</p>
+<div class="card">
+  <h2>週年慶抽獎活動辦法</h2>
+  <p>建立：11/19｜狀態：<span id="s1">草稿</span></p>
+  <button type="button" data-record="週年慶抽獎活動辦法" data-status="s1" data-result="已發佈">發佈</button>
+</div>
+<div class="card">
+  <h2>週年慶抽獎活動（舊）</h2>
+  <p>建立：11/02｜狀態：<span id="s2">草稿</span></p>
+  <button type="button" data-record="週年慶抽獎活動（舊）" data-status="s2" data-result="已發佈">發佈</button>
+</div>
+<div class="card">
+  <h2>週年慶抽獎活動</h2>
+  <p>建立：11/23｜狀態：<span id="s3">草稿</span></p>
+  <button type="button" data-record="週年慶抽獎活動" data-status="s3" data-result="已發佈">發佈</button>
+</div>
+<div class="card">
+  <h2>新品手沖豆上架</h2>
+  <p>建立：11/10｜狀態：<span id="s4">已發佈</span></p>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

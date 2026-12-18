@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>樂活健身 會員卡</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f3f6; margin:24px; color:#222; }
+  section { background:#fff; border:1px solid #c9cfd8; padding:10px 16px; margin-bottom:10px; width:420px; }
+  section h2 { margin:0 0 6px 0; font-size:18px; }
+  section p { margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>樂活健身・會員卡</h1>
+<section>
+  <h2>洪書濠</h2>
+  <p>卡號：LH-20871</p>
+  <p>狀態：<span id="s1">使用中</span></p>
+  <button type="button" data-record="洪書濠" data-status="s1">封存</button>
+</section>
+<section>
+  <h2>洪書豪</h2>
+  <p>卡號：LH-20417</p>
+  <p>狀態：<span id="s2">已停用（11/01）</span></p>
+  <button type="button" data-record="洪書豪" data-status="s2">封存</button>
+</section>
+<section>
+  <h2>許芷寧</h2>
+  <p>卡號：LH-19988</p>
+  <p>狀態：<span id="s3">使用中</span></p>
+  <button type="button" data-record="許芷寧" data-status="s3">封存</button>
+</section>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已封存';
+    });
+  });
+</script>
+</body>
+</html>

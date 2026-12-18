@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>撰寫郵件 - 郵差雲</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#eef2f6; color:#222; height:100vh; display:flex; flex-direction:column; }
+  .hd { height:58px; background:#fff; display:flex; align-items:center; padding:0 20px; gap:16px; border-bottom:1px solid #dde3ea; }
+  .logo { display:flex; align-items:center; gap:8px; font-weight:700; font-size:18px; color:#c0392b; }
+  .search { flex:1; max-width:640px; background:#eef2f6; border-radius:22px; padding:10px 18px; color:#7b8794; font-size:14px; }
+  .me { margin-left:auto; display:flex; align-items:center; gap:10px; font-size:13px; }
+  .me .av { width:34px; height:34px; border-radius:50%; background:#6c5ce7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .body { flex:1; display:flex; }
+  .nav { width:210px; padding:14px; }
+  .nav .compose { background:#fde2df; color:#a2281c; padding:14px 18px; border-radius:14px; font-weight:700; font-size:15px; display:inline-block; }
+  .nav div.i { padding:8px 14px; font-size:14px; border-radius:16px; margin-top:4px; }
+  .list { flex:1; background:#fff; margin:0 12px 12px 0; border-radius:12px; }
+  .row { padding:12px 18px; border-bottom:1px solid #f0f2f5; font-size:14px; color:#555; }
+  .win { position:absolute; right:30px; bottom:0; width:560px; height:520px; background:#fff; border-radius:10px 10px 0 0; box-shadow:0 8px 30px rgba(0,0,0,.25); display:flex; flex-direction:column; }
+  .win .tt { background:#404b5a; color:#fff; padding:10px 14px; border-radius:10px 10px 0 0; font-size:14px; display:flex; }
+  .win .tt span:last-child { margin-left:auto; letter-spacing:10px; }
+  .fld { border-bottom:1px solid #eceff3; padding:9px 14px; font-size:14px; color:#333; }
+  .fld b { color:#888; font-weight:400; margin-right:8px; }
+  .txt { flex:1; padding:14px; font-size:14px; line-height:1.7; }
+  .tb { display:flex; align-items:center; gap:6px; padding:10px 12px; border-top:1px solid #eceff3; }
+  .tb button { width:38px; height:38px; border:none; background:none; border-radius:50%; cursor:pointer; }
+  .tb .go { background:#c0392b; border-radius:20px; width:52px; }
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="logo"><svg width="28" height="22" viewBox="0 0 28 22"><rect x="1" y="1" width="26" height="20" rx="3" fill="#c0392b"/><path d="M2 3 L14 12 L26 3" stroke="#fff" stroke-width="2" fill="none"/></svg>郵差雲</div>
+  <div class="search">搜尋郵件</div>
+  <div class="me">
+    <div style="text-align:right;line-height:1.3;">林雅琪<br><span style="color:#888;">yaqi.lin@example.test</span></div>
+    <div class="av">雅</div>
+  </div>
+</div>
+<div class="body">
+  <div class="nav">
+    <div class="compose">＋ 撰寫</div>
+    <div class="i" style="background:#fde2df;font-weight:700;">收件匣　12</div>
+    <div class="i">已加星號</div>
+    <div class="i">寄件備份</div>
+    <div class="i">草稿　1</div>
+    <div class="i">垃圾桶</div>
+  </div>
+  <div class="list">
+    <div class="row"><b>人資部</b>　年終尾牙報名開始 — 請於 12/5 前回覆</div>
+    <div class="row"><b>王經理</b>　Re: 報價單請再確認一次 — 雅琪，麻煩把最新版寄給我</div>
+    <div class="row"><b>系統通知</b>　您的雲端空間已使用 72%</div>
+    <div class="row"><b>陳柏安</b>　週五會議改到 3F 會議室</div>
+    <div class="row"><b>總務處</b>　影印機維修通知</div>
+  </div>
+</div>
+<div class="win">
+  <div class="tt"><span>11月報價確認</span><span>—⤢✕</span></div>
+  <div class="fld"><b>收件者</b>王經理 &lt;wang.manager@example.test&gt;</div>
+  <div class="fld"><b>主旨</b>11月報價確認</div>
+  <div class="txt">
+    王經理您好：<br><br>
+    附上 11 月報價單最終版，總金額為 NT$ 86,400（未稅），交期為下單後 14 個工作天。<br>
+    如有任何問題再請告知，謝謝。<br><br>
+    雅琪 敬上
+    <div style="margin-top:14px;display:inline-block;border:1px solid #dde3ea;border-radius:6px;padding:6px 10px;font-size:13px;">📎 報價單_11月_最終版.xlsx　(42 KB)</div>
+  </div>
+  <div class="tb">
+    <button class="go"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 20 L21 12 L3 4 L5 12 Z" fill="#fff"/></svg></button>
+    <button aria-label="格式設定"><svg width="20" height="20" viewBox="0 0 20 20"><text x="4" y="15" font-size="14" font-weight="700" fill="#555">A</text><rect x="3" y="17" width="14" height="2" fill="#555"/></svg></button>
+    <button aria-label="附加檔案"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M13 5 L6 12 A2.5 2.5 0 0 0 10 15 L16 9 A4 4 0 0 0 10 3 L4 9" stroke="#555" stroke-width="1.6" fill="none"/></svg></button>
+    <button><svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2" stroke="#555" stroke-width="1.6" fill="none"/><circle cx="7" cy="9" r="1.8" fill="#555"/><path d="M3 15 L8 11 L12 14 L15 11 L18 14" stroke="#555" stroke-width="1.4" fill="none"/></svg></button>
+    <button><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="#555" stroke-width="1.6" fill="none"/><circle cx="7" cy="8" r="1" fill="#555"/><circle cx="13" cy="8" r="1" fill="#555"/><path d="M6 12 Q10 16 14 12" stroke="#555" stroke-width="1.5" fill="none"/></svg></button>
+    <span style="flex:1"></span>
+    <button><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="4" cy="10" r="1.8" fill="#555"/><circle cx="10" cy="10" r="1.8" fill="#555"/><circle cx="16" cy="10" r="1.8" fill="#555"/></svg></button>
+    <button><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 6 H16 M8 6 V4 H12 V6 M6 6 L7 17 H13 L14 6" stroke="#555" stroke-width="1.6" fill="none"/></svg></button>
+  </div>
+</div>
+</body>
+</html>

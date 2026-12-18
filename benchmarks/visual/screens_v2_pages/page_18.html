@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>寄件匣 (1) - 郵差雲</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#eef2f6; color:#222; height:100vh; display:flex; flex-direction:column; }
+  .hd { height:58px; background:#fff; display:flex; align-items:center; padding:0 20px; gap:16px; border-bottom:1px solid #dde3ea; }
+  .logo { display:flex; align-items:center; gap:8px; font-weight:700; font-size:18px; color:#c0392b; }
+  .search { flex:1; max-width:640px; background:#eef2f6; border-radius:22px; padding:10px 18px; color:#7b8794; font-size:14px; }
+  .me { margin-left:auto; display:flex; align-items:center; gap:10px; font-size:13px; }
+  .me .av { width:34px; height:34px; border-radius:50%; background:#6c5ce7; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .off { background:#5d6d7e; color:#fff; font-size:13px; padding:7px 20px; display:flex; align-items:center; gap:8px; }
+  .body { flex:1; display:flex; }
+  .nav { width:210px; padding:14px; }
+  .nav .compose { background:#fde2df; color:#a2281c; padding:14px 18px; border-radius:14px; font-weight:700; font-size:15px; display:inline-block; }
+  .nav div.i { padding:8px 14px; font-size:14px; border-radius:16px; margin-top:4px; display:flex; }
+  .nav div.i span { margin-left:auto; }
+  .list { flex:1; background:#fff; margin:0 12px 12px 0; border-radius:12px; }
+  .lh { padding:12px 18px; font-size:15px; font-weight:700; border-bottom:1px solid #eceff3; }
+  .row { display:flex; align-items:center; gap:14px; padding:12px 18px; border-bottom:1px solid #f0f2f5; font-size:14px; }
+  .row .to { width:160px; font-weight:700; }
+  .row .s { flex:1; color:#444; }
+  .row .st { color:#b9770e; font-size:13px; display:flex; align-items:center; gap:5px; }
+  .empty { padding:30px; text-align:center; color:#999; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="hd">
+  <div class="logo"><svg width="28" height="22" viewBox="0 0 28 22"><rect x="1" y="1" width="26" height="20" rx="3" fill="#c0392b"/><path d="M2 3 L14 12 L26 3" stroke="#fff" stroke-width="2" fill="none"/></svg>郵差雲</div>
+  <div class="search">搜尋郵件</div>
+  <div class="me">
+    <div style="text-align:right;line-height:1.3;">林雅琪<br><span style="color:#888;">yaqi.lin@example.test</span></div>
+    <div class="av">雅</div>
+  </div>
+</div>
+<div class="off">
+  <svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 6 C5 2 11 2 15 6 M4 9 C6 7 10 7 12 9 M2 2 L14 14" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+  目前沒有網路連線。郵件會先放在寄件匣，恢復連線後自動傳送。　<u>重試</u>
+</div>
+<div class="body">
+  <div class="nav">
+    <div class="compose">＋ 撰寫</div>
+    <div class="i">收件匣<span>12</span></div>
+    <div class="i">已加星號</div>
+    <div class="i" style="background:#fde2df;font-weight:700;">寄件匣<span>1</span></div>
+    <div class="i">寄件備份</div>
+    <div class="i">草稿</div>
+    <div class="i">垃圾桶</div>
+  </div>
+  <div class="list">
+    <div class="lh">寄件匣</div>
+    <div class="row">
+      <div class="to">王經理</div>
+      <div class="s"><b>11月報價確認</b>　— 王經理您好：附上 11 月報價單最終版，總金額為 NT$ 86,400… 📎</div>
+      <div class="st"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" stroke="#b9770e" stroke-width="1.5" fill="none"/><path d="M7 3.5 V7 L9.5 8.5" stroke="#b9770e" stroke-width="1.5" fill="none"/></svg>等待傳送</div>
+      <div style="color:#888;font-size:13px;">下午 2:18</div>
+    </div>
+    <div class="empty">寄件匣中的郵件會在連線恢復後依序傳送</div>
+  </div>
+</div>
+</body>
+</html>

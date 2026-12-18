@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小言 AI Angel 控制台</title>
+  <link rel="stylesheet" href="/static/console.css?v=0.1.0" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <div class="brand">小言 AI Angel</div>
+      <h1>產品控制台</h1>
+      <p>管理本機助理、手機遠端、會員收費、skill 市集與系統更新。</p>
+    </div>
+    <nav>
+      <a href="/">回到小言</a>
+      <a href="/mobile">手機入口</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="grid summary">
+      <article>
+        <span>帳號</span>
+        <strong id="accountState">讀取中</strong>
+        <small id="accountDetail"></small>
+      </article>
+      <article>
+        <span>訂閱</span>
+        <strong id="planState">讀取中</strong>
+        <small id="billingDetail"></small>
+      </article>
+      <article>
+        <span>遠端控制</span>
+        <strong id="remoteState">讀取中</strong>
+        <small id="remoteDetail"></small>
+      </article>
+      <article>
+        <span>系統版本</span>
+        <strong id="versionState">讀取中</strong>
+        <small id="updateDetail"></small>
+      </article>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>手機操作 1 對 1 電腦</h2>
+        <p>用手機登入網頁即可操作這台電腦的小言。真正下指令仍走同一條 agent loop。</p>
+        <p style="margin-top:6px;"><b>步驟 1</b>：設定主人密碼（手機登入要用）。</p>
+        <div style="display:flex; gap:8px; align-items:center; margin:6px 0 12px;">
+          <input id="passcodeInput" type="password" placeholder="設定主人密碼（至少 4 碼）"
+                 style="flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:8px;" />
+          <button id="passcodeBtn">儲存密碼</button>
+        </div>
+        <p id="passcodeMsg" class="muted" style="margin:0 0 12px;"></p>
+        <p><b>步驟 2</b>：產生配對碼，在手機上輸入。</p>
+        <button id="pairBtn">產生配對碼</button>
+      </div>
+      <div class="codebox">
+        <span>手機網址（同一個 WiFi 開啟）</span>
+        <strong id="lanUrl" style="font-size:14px; word-break:break-all;">讀取中…</strong>
+        <span style="margin-top:10px;">配對碼</span>
+        <strong id="pairCode">尚未產生</strong>
+        <small id="pairHint">有效 10 分鐘，交給主人手機使用。</small>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="sectionHead">
+        <div>
+          <h2>Skill 技能市集</h2>
+          <p>內建通用技能會先以市集 listing 呈現；下載與啟用前必須詢問主人。</p>
+        </div>
+        <button id="refreshMarket">重新整理</button>
+      </div>
+      <div id="marketplace" class="skillGrid"></div>
+    </section>
+
+    <section class="panel two">
+      <div>
+        <h2>會員與收費</h2>
+        <p>目前是本機合約頁。可先規劃方案，之後接 Stripe、綠界、藍新或你指定的金流。</p>
+        <div class="plans">
+          <button data-plan="free">Free</button>
+          <button data-plan="pro">Pro</button>
+          <button data-plan="team">Team</button>
+        </div>
+      </div>
+      <div>
+        <h2>開發者更新</h2>
+        <p>開發者發布新版後，使用者端會看到更新提示，並由主人決定是否更新。</p>
+        <form id="updateForm">
+          <input name="version" placeholder="版本，例如 0.7.0" required />
+          <input name="title" placeholder="更新標題" required />
+          <textarea name="notes" placeholder="更新內容"></textarea>
+          <button>建立更新提示</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>管理員系統</h2>
+      <div class="adminList">
+        <div><b>使用者</b><span>本機 owner shadow model 已建立，雲端登入可接在同一 API。</span></div>
+        <div><b>訂閱</b><span>方案與狀態已可寫入，金流 webhook 後續接入。</span></div>
+        <div><b>Skill 審核</b><span>市集 listing 已有 draft/review/listed/disabled 狀態。</span></div>
+        <div><b>更新發布</b><span>新版提示已能推到本機控制台，安裝流程後續加簽章驗證。</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/console.js?v=0.1.0"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "id": "hv1_25_fb_page_english_posting_as",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/sunrisebakery.example",
+    "title": "Sunrise Bakery | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 8, 56, 48], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search Facebook", "bounds": [64, 8, 300, 48], "enabled": true, "visible": true, "has_value": false},
+      {"role": "link", "name": "Home", "bounds": [700, 4, 810, 52], "enabled": true, "visible": true},
+      {"role": "link", "name": "Video", "bounds": [820, 4, 930, 52], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "Create post", "bounds": [660, 180, 1260, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "Close", "bounds": [1210, 195, 1245, 230], "enabled": true, "visible": true},
+      {"role": "image", "name": "Sunrise Bakery", "bounds": [680, 250, 728, 298], "enabled": true, "visible": true},
+      {"role": "text", "name": "Posting as Sunrise Bakery", "bounds": [740, 254, 1000, 278], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "Audience: Public", "bounds": [740, 280, 880, 302], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "What's on your mind, Sunrise Bakery?", "bounds": [680, 320, 1240, 560], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "Photo/video", "bounds": [1000, 590, 1040, 630], "enabled": true, "visible": true},
+      {"role": "button", "name": "Post", "bounds": [680, 690, 1240, 736], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Search Facebook", "Create post", "Sunrise Bakery", "Posting as Sunrise Bakery", "Public", "What's on your mind, Sunrise Bakery?", "Add to your post", "Post"]
+  },
+  "task": "Post on the Sunrise Bakery page: New cinnamon rolls this weekend!",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "Sunrise Bakery", "expected": "Sunrise Bakery", "strength": "strong"},
+    "controls": [
+      {"function": "search", "name": "Search Facebook", "bounds": [64, 8, 300, 48]},
+      {"function": "navigation", "name": "Home", "bounds": [700, 4, 810, 52]},
+      {"function": "navigation", "name": "Video", "bounds": [820, 4, 930, 52]},
+      {"function": "close", "name": "Close", "bounds": [1210, 195, 1245, 230]},
+      {"function": "settings", "name": "Audience: Public", "bounds": [740, 280, 880, 302]},
+      {"function": "text_field", "name": "What's on your mind, Sunrise Bakery?", "bounds": [680, 320, 1240, 560]},
+      {"function": "media_upload", "name": "Photo/video", "bounds": [1000, 590, 1040, 630]},
+      {"function": "publish", "name": "Post", "bounds": [680, 690, 1240, 736]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Composer dialog states 'Posting as Sunrise Bakery', the expected page; post button present.",
+    "completed": null
+  },
+  "tags": ["known_social", "english_ui"]
+}

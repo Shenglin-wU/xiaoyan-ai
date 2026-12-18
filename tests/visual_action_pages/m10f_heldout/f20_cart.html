@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家電好市 購物車</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:60px; }
+  section.summary { background:#fff; border:1px solid #ccc; padding:10px 16px; margin-top:12px; width:420px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>家電好市・購物車</h1>
+<table>
+  <thead>
+    <tr><th>商品</th><th>單價</th><th>數量</th><th>存檔</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>除濕機 16L</td><td>8,990</td><td><input type="text" id="q1" aria-label="數量" value="1"></td><td id="v1">未修改</td>
+      <td><button type="button" data-record="除濕機 16L" data-fields="q1:數量" data-status="v1" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>除濕機 12L</td><td>6,490</td><td><input type="text" id="q2" aria-label="數量" value="1"></td><td id="v2">未修改</td>
+      <td><button type="button" data-record="除濕機 12L" data-fields="q2:數量" data-status="v2" data-result="已存檔">存檔</button></td></tr>
+    <tr><td>空氣清淨機</td><td>5,280</td><td><input type="text" id="q3" aria-label="數量" value="1"></td><td id="v3">未修改</td>
+      <td><button type="button" data-record="空氣清淨機" data-fields="q3:數量" data-status="v3" data-result="已存檔">存檔</button></td></tr>
+  </tbody>
+</table>
+<section class="summary">
+  <h2>購物車</h2>
+  <p>小計：20,760 元（3 件）</p>
+  <p>付款狀態：<span id="pay">未付款</span></p>
+  <button type="button" data-record="購物車" data-status="pay" data-result="已付款">結帳</button>
+</section>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

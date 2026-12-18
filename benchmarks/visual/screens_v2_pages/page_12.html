@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>付款確認 · 快旅 Kuaitrip</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#101820; color:#e8edf2; display:flex; flex-direction:row-reverse; height:100vh; }
+  .rail { width:92px; background:#0a1016; display:flex; flex-direction:column; align-items:center; padding-top:18px; gap:22px; font-size:11px; color:#8b98a5; }
+  .rail div { text-align:center; }
+  .rail .on { color:#f2b134; }
+  .main { flex:1; padding:22px 34px; overflow:hidden; }
+  .head { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
+  .head .lg { font-size:22px; font-weight:800; color:#f2b134; letter-spacing:1px; }
+  .head .who { margin-left:auto; display:flex; align-items:center; gap:10px; background:#1b2632; border-radius:22px; padding:5px 14px 5px 5px; font-size:14px; }
+  .head .who i { width:30px; height:30px; border-radius:50%; background:#e17a9b; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:700; }
+  .grid { display:grid; grid-template-columns: 1.2fr 1fr; gap:18px; }
+  .card { background:#18222d; border:1px solid #26323f; border-radius:12px; padding:18px 22px; }
+  .card h3 { margin:0 0 12px; font-size:15px; color:#9fb0c0; font-weight:600; }
+  .trip { display:flex; align-items:center; gap:16px; font-size:26px; font-weight:700; }
+  .trip small { display:block; font-size:12px; color:#8b98a5; font-weight:400; }
+  .line { flex:1; height:2px; background:#3a4756; position:relative; }
+  .kv { display:flex; justify-content:space-between; font-size:14px; margin:8px 0; color:#c9d3dc; }
+  .coupon { display:flex; gap:8px; }
+  .coupon .in { flex:1; background:#0f1720; border:1px solid #33404e; border-radius:6px; padding:9px 10px; color:#6f7d8b; font-size:14px; }
+  .btn { border:none; border-radius:6px; padding:9px 18px; font-size:14px; background:#33404e; color:#e8edf2; }
+  .pay { display:flex; align-items:center; gap:14px; margin-top:6px; }
+  .pay .amt { font-size:30px; font-weight:800; color:#f2b134; }
+  .big { margin-left:auto; padding:14px 42px; font-size:18px; background:#f2b134; color:#101820; font-weight:700; border-radius:10px; border:none; }
+  .meth { display:flex; gap:10px; }
+  .meth div { flex:1; border:1px solid #33404e; border-radius:8px; padding:10px; font-size:13px; text-align:center; color:#9fb0c0; }
+  .meth .sel { border-color:#f2b134; color:#f2b134; }
+</style>
+</head>
+<body>
+<div class="rail">
+  <div class="on"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3" stroke="#f2b134" stroke-width="2" fill="none"/><circle cx="8" cy="21" r="1.5" fill="#f2b134"/><circle cx="16" cy="21" r="1.5" fill="#f2b134"/></svg><br>訂票</div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 6 H20 V18 H4Z M4 10 H20" stroke="#8b98a5" stroke-width="2" fill="none"/></svg><br>我的票夾</div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke="#8b98a5" stroke-width="2" fill="none"/><path d="M12 7 V12 L15 14" stroke="#8b98a5" stroke-width="2" fill="none"/></svg><br>紀錄</div>
+  <div><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" stroke="#8b98a5" stroke-width="2" fill="none"/><path d="M4 21 C5 15, 19 15, 20 21" stroke="#8b98a5" stroke-width="2" fill="none"/></svg><br>會員</div>
+</div>
+<div class="main">
+  <div class="head">
+    <span class="lg">快旅 KUAITRIP</span><span style="color:#8b98a5;">› 選擇車次 › 填寫乘客 › <b style="color:#e8edf2;">付款</b></span>
+    <div class="who"><i>美</i>陳美玲 的帳號 ▾</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>行程</h3>
+      <div class="trip"><div>08:12<small>北港站</small></div><div class="line"></div><div>10:47<small>南灣站</small></div></div>
+      <div class="kv" style="margin-top:16px;"><span>日期</span><span>2026/12/06（六）</span></div>
+      <div class="kv"><span>車次</span><span>快旅 0217 · 標準車廂</span></div>
+      <div class="kv"><span>座位</span><span>5 車 11A、11B</span></div>
+      <div class="kv"><span>乘客</span><span>陳美玲、陳俊豪</span></div>
+    </div>
+    <div class="card">
+      <h3>折扣碼</h3>
+      <div class="coupon"><div class="in">輸入折扣碼</div><button class="btn">確認</button></div>
+      <h3 style="margin-top:20px;">付款方式</h3>
+      <div class="meth"><div class="sel">信用卡 •••• 0000</div><div>行動支付</div><div>超商</div></div>
+    </div>
+    <div class="card" style="grid-column:1 / span 2;">
+      <h3>金額</h3>
+      <div class="kv"><span>全票 × 2</span><span>NT$ 4,200</span></div>
+      <div class="kv"><span>手續費</span><span>NT$ 80</span></div>
+      <div class="pay"><span>應付總額</span><span class="amt">NT$ 4,280</span><button class="big">確認</button></div>
+      <div style="font-size:12px;color:#8b98a5;margin-top:10px;">按下後將從所選付款方式扣款，訂單成立後如需退票將收取手續費。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

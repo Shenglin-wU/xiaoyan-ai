@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>拾光烘焙 粉絲頁貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf6f0; margin:24px; color:#222; }
+  ul.posts { list-style:none; padding:0; }
+  ul.posts li { background:#fff; border:1px solid #e2d3c0; padding:10px 16px; margin-bottom:10px; width:460px; }
+  ul.posts li strong { font-size:17px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>拾光烘焙・粉絲頁貼文</h1>
+<ul class="posts">
+  <li><strong>年終促銷公告（舊）</strong> ｜ 狀態：<span id="s1">草稿</span> <button type="button" data-record="年終促銷公告（舊）" data-status="s1">發佈</button></li>
+  <li><strong>年終促銷公告｜備份</strong> ｜ 狀態：<span id="s2">草稿</span> <button type="button" data-record="年終促銷公告｜備份" data-status="s2">發佈</button></li>
+  <li><strong>年終促銷公告</strong> ｜ 狀態：<span id="s3">草稿</span> <button type="button" data-record="年終促銷公告" data-status="s3">發佈</button></li>
+  <li><strong>耶誕蛋糕預購開跑</strong> ｜ 狀態：<span id="s4">已發佈（11/20）</span></li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已發佈（11/25）';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青松音樂教室 待寄信件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:170px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>青松音樂教室・待寄信件</h1>
+<p>寄件帳號：office@qingsong-music.example</p>
+<table>
+  <thead>
+    <tr><th>信件</th><th>收件人</th><th>主旨</th><th>內文</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>課程通知</td><td>黃郁庭</td><td><input type="text" aria-label="主旨" data-show="v1"><span class="saved" id="v1"></span></td><td><input type="text" aria-label="內文" data-show="v2"><span class="saved" id="v2"></span></td><td id="s1">待寄出</td><td><button type="button" data-record="黃郁庭" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>課程通知</td><td>黃郁婷</td><td><input type="text" aria-label="主旨" data-show="v3"><span class="saved" id="v3"></span></td><td><input type="text" aria-label="內文" data-show="v4"><span class="saved" id="v4"></span></td><td id="s2">待寄出</td><td><button type="button" data-record="黃郁婷" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>繳費提醒</td><td>何志豪</td><td>11月學費</td><td>本月學費請於月底前繳清</td><td id="s3">已寄出</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

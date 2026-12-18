@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏達物業 維修單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; vertical-align:top; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:120px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>宏達物業・維修單</h1>
+<table>
+  <thead>
+    <tr><th>單號</th><th>地點</th><th>問題</th><th>處理人員</th><th>附件</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A-1023</td><td>B棟地下室</td><td>排水孔堵塞</td><td><span id="w1_shown">未指派</span><br><input type="text" id="w1" aria-label="處理人員"></td><td>照片 2 張、舊報價單、重複上傳的照片 1 張</td><td id="s1">處理中</td><td><button type="button" data-record="A-1023" data-inputs="w1" data-status="s1" data-result="已結案">結案</button></td></tr>
+    <tr><td>A-1032</td><td>C棟12樓走廊</td><td>感應燈不亮</td><td><span id="w2_shown">未指派</span><br><input type="text" id="w2" aria-label="處理人員"></td><td>照片 3 張、草稿說明、重複上傳的照片 2 張</td><td id="s2">處理中</td><td><button type="button" data-record="A-1032" data-inputs="w2" data-status="s2" data-result="已結案">結案</button></td></tr>
+    <tr><td>A-1302</td><td>中庭</td><td>噴水池馬達異音</td><td>吳志明</td><td>照片 1 張</td><td id="s3">已結案</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

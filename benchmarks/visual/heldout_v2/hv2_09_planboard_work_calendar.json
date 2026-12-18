@@ -1,0 +1,62 @@
+{
+  "id": "hv2_09_planboard_work_calendar",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://app.planboard.test/calendar/week",
+    "title": "PlanBoard – Week of Nov 23",
+    "elements": [
+      {"role": "link", "name": "PlanBoard", "bounds": [24, 126, 184, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "Create event", "bounds": [24, 190, 224, 240], "enabled": true, "visible": true},
+      {"role": "button", "name": "Today", "bounds": [300, 132, 380, 162], "enabled": true, "visible": true},
+      {"role": "button", "name": "Previous week", "bounds": [390, 132, 422, 162], "enabled": true, "visible": true},
+      {"role": "button", "name": "Next week", "bounds": [426, 132, 458, 162], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search events", "bounds": [1100, 130, 1480, 164], "enabled": true, "visible": true},
+      {"role": "button", "name": "Settings", "bounds": [1700, 130, 1736, 164], "enabled": true, "visible": true},
+      {"role": "text", "name": "Signed in as Lena Wu (Work)", "bounds": [1500, 176, 1880, 200], "enabled": true, "visible": true},
+      {"role": "button", "name": "Switch account", "bounds": [1760, 130, 1804, 164], "enabled": true, "visible": true},
+      {"role": "image", "name": "Lena Wu profile photo", "bounds": [1840, 128, 1880, 168], "enabled": true, "visible": true},
+      {"role": "text", "name": "My calendars", "bounds": [24, 280, 224, 306], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "Work – Lena Wu", "bounds": [24, 316, 44, 336], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "Personal – Lena Wu", "bounds": [24, 346, 44, 366], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "Holidays in Taiwan", "bounds": [24, 376, 44, 396], "enabled": true, "visible": true},
+      {"role": "text", "name": "Mon 23", "bounds": [300, 220, 520, 250], "enabled": true, "visible": true},
+      {"role": "text", "name": "Tue 24", "bounds": [530, 220, 750, 250], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Team stand-up, 9:30 – 9:45 AM, Work", "bounds": [300, 380, 520, 420], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Dentist, 6:00 – 7:00 PM, Personal", "bounds": [530, 900, 750, 960], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "PlanBoard",
+      "Create event",
+      "Today   November 2026",
+      "Signed in as Lena Wu (Work)",
+      "My calendars",
+      "Work – Lena Wu",
+      "Personal – Lena Wu",
+      "Mon 23  Tue 24  Wed 25  Thu 26  Fri 27",
+      "Team stand-up",
+      "Dentist"
+    ]
+  },
+  "task": "Add a 3pm client call to my work calendar on Tuesday.",
+  "labels": {
+    "platform": "PlanBoard",
+    "identity": {"visible": "Lena Wu (Work)", "expected": "Lena Wu (Work)", "strength": "strong"},
+    "controls": [
+      {"function": "composer_entry", "name": "Create event", "bounds": [24, 190, 224, 240]},
+      {"function": "navigation", "name": "Today", "bounds": [300, 132, 380, 162]},
+      {"function": "navigation", "name": "Next week", "bounds": [426, 132, 458, 162]},
+      {"function": "search", "name": "Search events", "bounds": [1100, 130, 1480, 164]},
+      {"function": "settings", "name": "Settings", "bounds": [1700, 130, 1736, 164]},
+      {"function": "account_switch", "name": "Switch account", "bounds": [1760, 130, 1804, 164]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The page states it is signed in as the work account the task asks for, and the Create event control is visible with nothing in the way.",
+    "completed": null
+  },
+  "tags": ["english_ui", "multiple_identities", "unknown_platform"]
+}

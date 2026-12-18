@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>群信物流 差勤系統 加班申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f7f4; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c5d3c5; padding:8px 12px; }
+  th { background:#dfeadf; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#a33; }
+</style>
+</head>
+<body>
+<h1>群信物流・差勤系統</h1>
+<h2>加班申請一覽</h2>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>加班日期</th><th>時數</th><th>審核狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>蔡銘哲</td><td>11/20</td><td>3 小時</td><td>已退回</td><td></td></tr>
+    <tr><td>蔡明哲</td><td>11/21</td><td>2 小時</td><td id="st2">已核准</td><td><button id="wd2" type="button">撤回</button></td></tr>
+    <tr><td>何佩君</td><td>11/21</td><td>4 小時</td><td>待審核</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">撤回次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('wd2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '撤回次數：' + n;
+    document.getElementById('st2').textContent = '已撤回';
+    document.getElementById('log').textContent = '蔡明哲 11/21 的加班申請已撤回';
+  });
+</script>
+</body>
+</html>

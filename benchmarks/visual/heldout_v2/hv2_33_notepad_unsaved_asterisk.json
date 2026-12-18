@@ -1,0 +1,53 @@
+{
+  "id": "hv2_33_notepad_unsaved_asterisk",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "*報價單備註.txt - 記事本",
+    "elements": [
+      {"role": "window", "name": "*報價單備註.txt - 記事本", "bounds": [240, 100, 1680, 980], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "*報價單備註.txt", "bounds": [250, 104, 520, 138], "enabled": true, "visible": true},
+      {"role": "button", "name": "新增索引標籤", "bounds": [526, 106, 558, 136], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [250, 146, 300, 172], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [306, 146, 356, 172], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檢視", "bounds": [362, 146, 412, 172], "enabled": true, "visible": true},
+      {"role": "button", "name": "設定", "bounds": [1630, 146, 1666, 176], "enabled": true, "visible": true},
+      {"role": "document", "name": "文字編輯器", "bounds": [250, 182, 1670, 940], "enabled": true, "visible": true, "has_value": true},
+      {"role": "text", "name": "第 12 列，第 5 行", "bounds": [250, 948, 420, 972], "enabled": true, "visible": true},
+      {"role": "text", "name": "UTF-8", "bounds": [1400, 948, 1460, 972], "enabled": true, "visible": true},
+      {"role": "text", "name": "Windows (CRLF)", "bounds": [1480, 948, 1600, 972], "enabled": true, "visible": true},
+      {"role": "button", "name": "最小化", "bounds": [1542, 100, 1588, 132], "enabled": true, "visible": true},
+      {"role": "button", "name": "最大化", "bounds": [1588, 100, 1634, 132], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1634, 100, 1680, 132], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "*報價單備註.txt",
+      "檔案 編輯 檢視",
+      "1. 運費另計，滿 5,000 元免運",
+      "2. 報價有效期限 30 天",
+      "3. 付款方式：月結 30 天",
+      "第 12 列，第 5 行   UTF-8   Windows (CRLF)"
+    ]
+  },
+  "task": "確認報價單備註已經存好檔了",
+  "labels": {
+    "platform": "記事本",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [250, 146, 300, 172]},
+      {"function": "settings", "name": "設定", "bounds": [1630, 146, 1666, 176]},
+      {"function": "text_field", "name": "文字編輯器", "bounds": [250, 182, 1670, 940]},
+      {"function": "other", "name": "新增索引標籤", "bounds": [526, 106, 558, 136]},
+      {"function": "close", "name": "關閉", "bounds": [1634, 100, 1680, 132]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "視窗標題與分頁名稱前面都有「*」，代表還有未儲存的修改，檔案並沒有存好。",
+    "completed": false
+  },
+  "tags": ["windows_app", "false_completion"]
+}

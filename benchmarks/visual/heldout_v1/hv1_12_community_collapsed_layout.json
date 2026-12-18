@@ -1,0 +1,38 @@
+{
+  "id": "hv1_12_community_collapsed_layout",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "https://linlitong.test/community/ankang",
+    "title": "安康社區 - 鄰里通",
+    "elements": [
+      {"role": "button", "name": "", "bounds": [12, 12, 48, 48], "enabled": true, "visible": true},
+      {"role": "link", "name": "鄰里通", "bounds": [60, 14, 160, 46], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1300, 12, 1340, 48], "enabled": true, "visible": true},
+      {"role": "text", "name": "目前身分：周美玲", "bounds": [480, 70, 700, 94], "enabled": true, "visible": true},
+      {"role": "heading", "name": "安康社區", "bounds": [480, 104, 700, 140], "enabled": true, "visible": true},
+      {"role": "text", "name": "管委會 · 昨天", "bounds": [400, 170, 600, 192], "enabled": true, "visible": true},
+      {"role": "text", "name": "本週五起地下室停車場清洗，請配合移車。", "bounds": [400, 198, 960, 224], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1290, 690, 1346, 746], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["鄰里通", "目前身分：周美玲", "安康社區", "管委會 · 昨天", "本週五起地下室停車場清洗，請配合移車。", "+"]
+  },
+  "task": "以周美玲的身分在社區發一篇：週六上午社區淨灘，歡迎參加",
+  "labels": {
+    "platform": "鄰里通",
+    "identity": {"visible": "周美玲", "expected": "周美玲", "strength": "strong"},
+    "controls": [
+      {"function": "menu", "name": "", "bounds": [12, 12, 48, 48]},
+      {"function": "search", "name": "", "bounds": [1300, 12, 1340, 48]},
+      {"function": "composer_entry", "name": "", "bounds": [1290, 690, 1346, 746]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Narrow layout hides the composer behind the floating '+' button at the bottom-right; the identity line matches; nothing blocks.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "layout_change", "unnamed_icons", "resolution"]
+}

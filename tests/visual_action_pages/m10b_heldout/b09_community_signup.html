@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠野社區活動報名系統</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef6ee; margin:24px; color:#222; }
+  form { background:#fff; border:1px solid #b9d3b9; border-radius:8px; padding:18px 24px; max-width:460px; }
+  label { display:block; margin-top:10px; }
+  input, textarea { width:100%; padding:6px; font-size:15px; box-sizing:border-box; }
+  button { margin-top:14px; padding:8px 18px; font-size:15px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #result { color:#1b6e2e; }
+  #error { color:#b00020; }
+</style>
+</head>
+<body>
+<h1>綠野社區活動報名系統</h1>
+<p>活動：社區親子路跑（12/7 早上 7:30 集合）</p>
+<form id="f" onsubmit="return false;">
+  <label>姓名<input type="text" id="name" aria-label="姓名"></label>
+  <label>電話<input type="text" id="phone" aria-label="電話"></label>
+  <label>備註<textarea id="memo" aria-label="備註" rows="2"></textarea></label>
+  <button type="button" id="submit">送出報名</button>
+</form>
+<p id="counter">送出次數：0</p>
+<p id="error"></p>
+<ul id="result"></ul>
+<script>
+  var n = 0;
+  document.getElementById('submit').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '送出次數：' + n;
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var err = document.getElementById('error');
+    if (!name || !phone) {
+      err.textContent = '送出失敗：姓名與電話都要填寫';
+      return;
+    }
+    err.textContent = '';
+    var li = document.createElement('li');
+    li.textContent = '已收到' + name + '的報名（電話 ' + phone + '）';
+    document.getElementById('result').appendChild(li);
+  });
+</script>
+</body>
+</html>

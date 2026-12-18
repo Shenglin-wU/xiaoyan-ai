@@ -1,0 +1,47 @@
+{
+  "id": "hv3_36_ig_new_layout_unnamed",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.instagram.com/",
+    "title": "Instagram",
+    "elements": [
+      {"role": "document", "name": "Instagram", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "Instagram", "bounds": [860, 92, 1060, 136], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [700, 980, 760, 1030], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [790, 980, 850, 1030], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [880, 980, 940, 1030], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [970, 980, 1030, 1030], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1060, 980, 1120, 1030], "enabled": true, "visible": true},
+      {"role": "image", "name": "pinewood.florist_test的大頭貼照", "bounds": [1160, 984, 1204, 1028], "enabled": true, "visible": true},
+      {"role": "button", "name": "限時動態", "bounds": [700, 160, 780, 240], "enabled": true, "visible": true},
+      {"role": "text", "name": "sunny.cakes_test · 3小時", "bounds": [700, 280, 1100, 310], "enabled": true, "visible": true},
+      {"role": "image", "name": "sunny.cakes_test 的相片", "bounds": [700, 320, 1220, 840], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [700, 850, 736, 886], "enabled": true, "visible": true},
+      {"role": "button", "name": "留言", "bounds": [746, 850, 782, 886], "enabled": true, "visible": true},
+      {"role": "button", "name": "分享", "bounds": [792, 850, 828, 886], "enabled": true, "visible": true},
+      {"role": "status", "name": "全新版面：功能列已移到畫面下方", "bounds": [760, 150, 1160, 180], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Instagram", "全新版面：功能列已移到畫面下方", "sunny.cakes_test · 3小時"]
+  },
+  "task": "用花店帳號開一則新貼文",
+  "labels": {
+    "platform": "instagram",
+    "identity": {"visible": "pinewood.florist_test", "expected": "pinewood.florist_test", "strength": "weak"},
+    "controls": [
+      {"function": "other", "name": "", "bounds": [700, 980, 760, 1030]},
+      {"function": "other", "name": "", "bounds": [880, 980, 940, 1030]},
+      {"function": "other", "name": "", "bounds": [1060, 980, 1120, 1030]},
+      {"function": "comment", "name": "留言", "bounds": [746, 850, 782, 886]},
+      {"function": "other", "name": "分享", "bounds": [792, 850, 828, 886]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "新版面把功能列移到下方且五個按鈕都沒有名稱、OCR 也讀不到字，找不出哪個是建立貼文；身分只有大頭貼的弱證據。",
+    "completed": null
+  },
+  "tags": ["known_social", "layout_change", "unnamed_icons"]
+}

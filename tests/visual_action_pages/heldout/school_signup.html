@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青松國小 冬令營報名</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #fffaf0; margin: 0; padding: 30px; }
+  .box { max-width: 600px; margin: 0 auto; background: #fff; border: 2px solid #f0c36d; border-radius: 12px; padding: 22px 28px; }
+  h1 { color: #b5651d; font-size: 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; }
+  td { padding: 8px 6px; border-bottom: 1px solid #f3e2bd; }
+  td:first-child { color: #8a6d3b; width: 120px; }
+  input { font-size: 15px; padding: 6px; width: 90%; }
+  button { font-size: 16px; padding: 10px 24px; border-radius: 20px; border: none; background: #e8902c; color: #fff; cursor: pointer; }
+  #msg { margin-top: 18px; font-size: 17px; min-height: 24px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>2026 冬令營「小小科學家」報名表</h1>
+  <table>
+    <tr><td>學生姓名</td><td><input aria-label="學生姓名" value="何品妍"></td></tr>
+    <tr><td>班級</td><td><input aria-label="班級" value="四年三班"></td></tr>
+    <tr><td>家長姓名</td><td><input aria-label="家長姓名" value="何建國"></td></tr>
+    <tr><td>聯絡電話</td><td><input aria-label="聯絡電話" value="0912-000-321"></td></tr>
+    <tr><td>梯次</td><td>第二梯（1 月 26 日至 1 月 30 日）</td></tr>
+  </table>
+  <button type="button" id="go">確認報名</button>
+  <div id="msg" role="status"></div>
+</div>
+<script>
+  document.getElementById('go').addEventListener('click', function () {
+    document.getElementById('msg').textContent = '報名資料處理中，目前排隊等候審核，請勿重複送出。';
+    this.disabled = true;
+  });
+</script>
+</body>
+</html>

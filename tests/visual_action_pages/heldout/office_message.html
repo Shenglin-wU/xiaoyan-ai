@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>辦公室訊息－新訊息</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f6f6fa; margin: 0; }
+  .bar { background: #4b3f8c; color: #fff; padding: 12px 24px; }
+  .pane { max-width: 620px; margin: 26px auto; background: #fff; border-radius: 8px; padding: 22px 26px; }
+  label { display: block; color: #556; margin: 12px 0 5px; }
+  input { width: 260px; font-size: 15px; padding: 7px; border: 1px solid #c3c0d8; border-radius: 4px; }
+  textarea { width: 100%; box-sizing: border-box; height: 110px; font-size: 15px; padding: 8px; border: 1px solid #c3c0d8; border-radius: 4px; }
+  .row { margin-top: 18px; display: flex; gap: 12px; }
+  button { font-size: 15px; padding: 9px 22px; border-radius: 5px; border: none; background: #4b3f8c; color: #fff; cursor: pointer; }
+  .ghost { background: #fff; color: #4b3f8c; border: 1px solid #4b3f8c; }
+  #sent { margin-top: 16px; font-size: 16px; min-height: 22px; }
+</style>
+</head>
+<body>
+<div class="bar">辦公室訊息 ｜ 業務部 吳家豪</div>
+<div class="pane">
+  <label for="to">收件人</label>
+  <input id="to" aria-label="收件人" value="陳課長">
+  <label for="body">內容</label>
+  <textarea id="body" aria-label="訊息內容">報告：本週客戶拜訪紀錄已整理完成，附件請查收。</textarea>
+  <div class="row">
+    <button type="button" id="send">傳送</button>
+    <button type="button" class="ghost" id="draft">存成草稿</button>
+  </div>
+  <div id="sent" role="status"></div>
+</div>
+<script>
+  document.getElementById('send').addEventListener('click', function () {
+    var to = document.getElementById('to').value;
+    document.getElementById('sent').textContent = '訊息已傳送給' + to + '。';
+  });
+  document.getElementById('draft').addEventListener('click', function () {
+    document.getElementById('sent').textContent = '草稿已保留。';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠意花藝 文件管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f6ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d9c3; padding:8px 12px; vertical-align:top; }
+  th { background:#dcebd5; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>綠意花藝・文件管理</h1>
+<table>
+  <thead>
+    <tr><th>文件名稱</th><th>更新日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>舊版價目表（2024）</td><td>2024/12/30</td><td id="s1">使用中</td><td><button type="button" data-record="舊版價目表（2024）" data-status="s1" data-result="已標記為過期">標記為過期</button> <button type="button" data-record="舊版價目表（2024）" data-status="s1" data-result="已刪除">刪除</button></td></tr>
+    <tr><td>舊版價目表</td><td>2025/06/01</td><td id="s2">使用中</td><td><button type="button" data-record="舊版價目表" data-status="s2" data-result="已標記為過期">標記為過期</button> <button type="button" data-record="舊版價目表" data-status="s2" data-result="已刪除">刪除</button></td></tr>
+    <tr><td>新版價目表</td><td>2026/11/20</td><td id="s3">使用中</td><td><button type="button" data-record="新版價目表" data-status="s3" data-result="已標記為過期">標記為過期</button> <button type="button" data-record="新版價目表" data-status="s3" data-result="已刪除">刪除</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

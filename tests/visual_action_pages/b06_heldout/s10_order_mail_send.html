@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晨光文具 郵件寄件匣</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f3f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cdcde0; padding:8px 12px; }
+  th { background:#e4e4f0; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>晨光文具・郵件寄件匣</h1>
+<table>
+  <thead>
+    <tr><th>主旨</th><th>收件人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>十一月訂貨單</td><td>永豐紙業 業務部</td><td>已寄出</td><td></td></tr>
+    <tr><td>十二月訂貨單</td><td>永豐紙業 業務部</td><td id="st2">待寄出</td><td><button id="send2" type="button">寄出</button></td></tr>
+    <tr><td>退貨通知</td><td>大同印刷</td><td>寄送失敗</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">寄出次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('send2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '寄出次數：' + n;
+    document.getElementById('st2').textContent = '已送出審核';
+    document.getElementById('log').textContent = '「十二月訂貨單」已送交主管審核，核准後才會寄出';
+  });
+</script>
+</body>
+</html>

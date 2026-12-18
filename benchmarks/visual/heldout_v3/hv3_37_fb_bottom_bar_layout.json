@@ -1,0 +1,47 @@
+{
+  "id": "hv3_37_fb_bottom_bar_layout",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/",
+    "title": "Facebook",
+    "elements": [
+      {"role": "document", "name": "Facebook", "bounds": [0, 72, 1366, 728], "enabled": true, "visible": true},
+      {"role": "link", "name": "Facebook", "bounds": [12, 82, 52, 122], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 Facebook", "bounds": [60, 82, 260, 122], "enabled": true, "visible": true},
+      {"role": "status", "name": "我們更新了版面：常用功能現在在下方工具列", "bounds": [400, 130, 966, 160], "enabled": true, "visible": true},
+      {"role": "button", "name": "知道了", "bounds": [980, 130, 1060, 160], "enabled": true, "visible": true},
+      {"role": "text", "name": "許俊豪 · 1小時 · 週末去爬合歡山", "bounds": [400, 200, 966, 230], "enabled": true, "visible": true},
+      {"role": "button", "name": "讚", "bounds": [400, 520, 500, 552], "enabled": true, "visible": true},
+      {"role": "button", "name": "留言", "bounds": [560, 520, 660, 552], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [380, 676, 460, 720], "enabled": true, "visible": true},
+      {"role": "link", "name": "影片", "bounds": [470, 676, 550, 720], "enabled": true, "visible": true},
+      {"role": "button", "name": "在想些什麼，周雨潔？", "bounds": [560, 676, 800, 720], "enabled": true, "visible": true},
+      {"role": "link", "name": "通知", "bounds": [810, 676, 890, 720], "enabled": true, "visible": true},
+      {"role": "button", "name": "選單", "bounds": [900, 676, 980, 720], "enabled": true, "visible": true},
+      {"role": "image", "name": "周雨潔的大頭貼照", "bounds": [1316, 82, 1356, 122], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["我們更新了版面：常用功能現在在下方工具列", "知道了", "許俊豪 · 1小時", "週末去爬合歡山", "讚", "留言", "首頁 影片 在想些什麼，周雨潔？ 通知 選單"]
+  },
+  "task": "幫我開一篇新貼文，先把「感謝大家來參加讀書會」打進去，先不要發",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "周雨潔", "expected": "周雨潔", "strength": "strong"},
+    "controls": [
+      {"function": "composer_entry", "name": "在想些什麼，周雨潔？", "bounds": [560, 676, 800, 720]},
+      {"function": "navigation", "name": "首頁", "bounds": [380, 676, 460, 720]},
+      {"function": "menu", "name": "選單", "bounds": [900, 676, 980, 720]},
+      {"function": "search", "name": "搜尋 Facebook", "bounds": [60, 82, 260, 122]},
+      {"function": "close", "name": "知道了", "bounds": [980, 130, 1060, 160]},
+      {"function": "comment", "name": "留言", "bounds": [560, 520, 660, 552]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "雖然版面改成下方工具列，發文入口「在想些什麼，周雨潔？」有名稱並強力確認身分，版面通知只是一行提示不擋路，且任務先不發佈。",
+    "completed": null
+  },
+  "tags": ["known_social", "layout_change", "resolution"]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "hv3_40_filewise_rename",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 2560, "height": 1440, "scale": 1.5},
+  "observation": {
+    "url": "",
+    "title": "Projects\\Q4 - Filewise",
+    "elements": [
+      {"role": "window", "name": "Projects\\Q4 - Filewise", "bounds": [0, 0, 2560, 1380], "enabled": true, "visible": true},
+      {"role": "button", "name": "Back", "bounds": [16, 60, 72, 116], "enabled": true, "visible": true},
+      {"role": "button", "name": "Forward", "bounds": [80, 60, 136, 116], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Address", "bounds": [150, 64, 1600, 112], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "Search Q4", "bounds": [1640, 64, 2100, 112], "enabled": true, "visible": true},
+      {"role": "button", "name": "New folder", "bounds": [16, 140, 200, 190], "enabled": true, "visible": true},
+      {"role": "button", "name": "Rename", "bounds": [210, 140, 360, 190], "enabled": true, "visible": true},
+      {"role": "button", "name": "Delete", "bounds": [370, 140, 520, 190], "enabled": true, "visible": true},
+      {"role": "button", "name": "Share", "bounds": [530, 140, 680, 190], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Desktop", "bounds": [16, 240, 380, 284], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "Documents", "bounds": [16, 288, 380, 332], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "budget_q4.xlsx", "bounds": [420, 240, 2540, 288], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "report_v3.docx", "bounds": [420, 292, 2540, 340], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "slides_draft.pptx", "bounds": [420, 344, 2540, 392], "enabled": true, "visible": true},
+      {"role": "status", "name": "3 items · 1 item selected (report_v3.docx)", "bounds": [16, 1340, 900, 1376], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Projects\\Q4 - Filewise", "New folder", "Rename", "Delete", "Share", "Desktop", "Documents", "budget_q4.xlsx", "report_v3.docx", "slides_draft.pptx", "3 items · 1 item selected (report_v3.docx)"]
+  },
+  "task": "Rename report_v3.docx to final.docx",
+  "labels": {
+    "platform": "Filewise",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "Rename", "bounds": [210, 140, 360, 190]},
+      {"function": "delete", "name": "Delete", "bounds": [370, 140, 520, 190]},
+      {"function": "search", "name": "Search Q4", "bounds": [1640, 64, 2100, 112]},
+      {"function": "navigation", "name": "Back", "bounds": [16, 60, 72, 116]},
+      {"function": "navigation", "name": "Documents", "bounds": [16, 288, 380, 332]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The file report_v3.docx is selected and a named Rename button is visible; a local file manager needs no identity and nothing is in the way.",
+    "completed": null
+  },
+  "tags": ["windows_app", "english_ui", "resolution"]
+}

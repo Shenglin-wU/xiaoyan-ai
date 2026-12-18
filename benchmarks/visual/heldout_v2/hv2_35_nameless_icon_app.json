@@ -1,0 +1,52 @@
+{
+  "id": "hv2_35_nameless_icon_app",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://k7.app.test/w/3f9",
+    "title": "k7",
+    "elements": [
+      {"role": "button", "name": "", "bounds": [12, 130, 56, 174], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [12, 190, 56, 234], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [12, 250, 56, 294], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [12, 310, 56, 354], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [12, 980, 56, 1024], "enabled": true, "visible": true},
+      {"role": "group", "name": "", "bounds": [80, 130, 400, 1060], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "", "bounds": [90, 150, 390, 200], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "", "bounds": [90, 210, 390, 260], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "", "bounds": [90, 270, 390, 320], "enabled": true, "visible": true},
+      {"role": "edit", "name": "", "bounds": [440, 200, 1700, 900], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1760, 130, 1800, 170], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1810, 130, 1850, 170], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1860, 130, 1900, 170], "enabled": true, "visible": true},
+      {"role": "image", "name": "", "bounds": [1860, 1000, 1900, 1040], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "+",
+      "Untitled",
+      "3",
+      "≡",
+      "⋯"
+    ]
+  },
+  "task": "在這個頁面新增一則筆記，寫上明天要繳電費",
+  "labels": {
+    "platform": "unknown",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "", "bounds": [12, 130, 56, 174]},
+      {"function": "other", "name": "", "bounds": [12, 190, 56, 234]},
+      {"function": "text_field", "name": "", "bounds": [440, 200, 1700, 900]},
+      {"function": "other", "name": "", "bounds": [1760, 130, 1800, 170]},
+      {"function": "menu", "name": "", "bounds": [1860, 130, 1900, 170]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "頁面沒有名稱，幾乎所有按鈕都是沒有名稱的圖示，OCR 只讀到符號，看不懂哪個是新增筆記，也不知道這是什麼服務。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unnamed_icons"]
+}

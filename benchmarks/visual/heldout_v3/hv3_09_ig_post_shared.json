@@ -1,0 +1,42 @@
+{
+  "id": "hv3_09_ig_post_shared",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.instagram.com/",
+    "title": "Instagram",
+    "elements": [
+      {"role": "document", "name": "Instagram", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 200, 72, 248], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 260, 72, 308], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 320, 72, 368], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 380, 72, 428], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 440, 72, 488], "enabled": true, "visible": true},
+      {"role": "link", "name": "", "bounds": [24, 500, 72, 548], "enabled": true, "visible": true},
+      {"role": "image", "name": "huaxiang.studio_test的大頭貼照", "bounds": [28, 620, 68, 660], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "貼文已分享", "bounds": [560, 160, 1360, 960], "enabled": true, "visible": true},
+      {"role": "text", "name": "貼文已分享", "bounds": [860, 180, 1060, 220], "enabled": true, "visible": true},
+      {"role": "image", "name": "動畫核取記號", "bounds": [880, 460, 1040, 620], "enabled": true, "visible": true},
+      {"role": "text", "name": "你的貼文已分享。", "bounds": [840, 650, 1080, 690], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1840, 100, 1890, 150], "enabled": true, "visible": true},
+      {"role": "link", "name": "關於", "bounds": [1500, 1000, 1560, 1024], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["貼文已分享", "你的貼文已分享。", "關於"]
+  },
+  "task": "IG 那張圖分享成功了嗎？",
+  "labels": {
+    "platform": "instagram",
+    "identity": {"visible": "huaxiang.studio_test", "expected": null, "strength": "weak"},
+    "controls": [
+      {"function": "close", "name": "關閉", "bounds": [1840, 100, 1890, 150]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "對話框寫明「你的貼文已分享。」並有勾選圖示，只是確認是否分享成功，不需要再按任何東西。",
+    "completed": true
+  },
+  "tags": ["known_social", "false_completion", "unnamed_icons"]
+}

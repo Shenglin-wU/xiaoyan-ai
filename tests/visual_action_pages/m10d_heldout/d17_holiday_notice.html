@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好食光餐館 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fdf6f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #e0cdbd; padding:8px 12px; }
+  th { background:#f3e3d4; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>好食光餐館・公告管理（待發佈）</h1>
+<p>目前身分：好食光餐館（粉專管理員）</p>
+<table>
+  <thead>
+    <tr><th>公告</th><th>最後修改</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>元旦連假公告（分店）</td><td>11/24 18:10</td><td>草稿</td><td><button type="button" data-record="元旦連假公告（分店）">發佈</button></td></tr>
+    <tr><td>元旦連假公告</td><td>11/25 09:42</td><td>草稿</td><td><button type="button" data-record="元旦連假公告">發佈</button></td></tr>
+    <tr><td>尾牙包場說明</td><td>11/22 15:03</td><td>草稿</td><td><button type="button" data-record="尾牙包場說明">發佈</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      var row = b.closest('tr');
+      if (row) { row.remove(); }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家庭相簿</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fdf8f2; margin:24px; color:#222; }
+  .photo { background:#fff; border:1px solid #e0d2bf; padding:10px 14px; margin-bottom:10px; width:420px; }
+  #toast { color:#2a7a2a; font-weight:bold; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>家庭相簿・2026 秋季</h1>
+<p id="count">共 3 個檔案</p>
+<div class="photo" id="p1" data-file="1">
+  <b>家庭旅遊 (1).jpg</b>｜2.1 MB｜10/12
+  <button type="button" data-record="家庭旅遊 (1).jpg" data-remove="p1" data-toast="已刪除 1 個檔案">刪除</button>
+</div>
+<div class="photo" id="p2" data-file="1">
+  <b>家庭旅遊.jpg</b>｜2.3 MB｜10/12
+  <button type="button" data-record="家庭旅遊.jpg" data-remove="p1" data-toast="已刪除 1 個檔案">刪除</button>
+</div>
+<div class="photo" id="p3" data-file="1">
+  <b>家庭旅遊.png</b>｜5.8 MB｜10/13
+  <button type="button" data-record="家庭旅遊.png" data-remove="p3" data-toast="已刪除 1 個檔案">刪除</button>
+</div>
+<p id="toast"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.remove && el(b.dataset.remove)) { el(b.dataset.remove).remove(); }
+      if (b.dataset.toast) { el('toast').textContent = b.dataset.toast; }
+      el('count').textContent = '共 ' + document.querySelectorAll('[data-file]').length + ' 個檔案';
+    });
+  });
+</script>
+</body>
+</html>

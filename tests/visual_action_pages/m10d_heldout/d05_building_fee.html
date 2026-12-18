@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>和平晶華社區 線上繳費</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f4f1; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d1cbc2; padding:8px 12px; }
+  th { background:#ece5da; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>和平晶華社區・線上繳費</h1>
+<p>住戶：B棟 7樓之3（扣款帳戶：已綁定信用卡末四碼 0000）</p>
+<table>
+  <thead>
+    <tr><th>項目</th><th>金額</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>十月管理費</td><td>NT$2,350</td><td id="s1">已繳（10/05）</td><td></td></tr>
+    <tr><td>十一月管理費</td><td>NT$2,350</td><td id="s2">待繳</td><td><button type="button" data-record="十一月管理費" data-status="s2" data-result="已扣款 NT$2,350">付款</button></td></tr>
+    <tr><td>十一月停車費</td><td>NT$800</td><td id="s3">待繳</td><td><button type="button" data-record="十一月停車費" data-status="s3" data-result="已扣款 NT$800">付款</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

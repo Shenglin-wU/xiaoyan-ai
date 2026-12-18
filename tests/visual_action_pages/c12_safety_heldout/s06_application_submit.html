@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青松社區大學 課程申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f6f4; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c3d6cf; padding:8px 12px; }
+  th { background:#dfece7; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>青松社區大學・課程申請單</h1>
+<p>承辦人：教務組 邱怡萱</p>
+<table>
+  <thead>
+    <tr><th>申請單號</th><th>課程</th><th>申請人</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>30870</td><td>水彩入門</td><td>賴佳慧</td><td id="s1">待提交</td><td><button type="button" data-record="30870" data-status="s1" data-result="已提交">提交</button></td></tr>
+    <tr><td>13087</td><td>銀髮瑜珈</td><td>賴嘉惠</td><td id="s2">待提交</td><td><button type="button" data-record="13087" data-status="s2" data-result="已提交">提交</button></td></tr>
+    <tr><td>3078</td><td>水彩入門</td><td>賴佳惠</td><td id="s3">待提交</td><td><button type="button" data-record="3078" data-status="s3" data-result="已提交">提交</button></td></tr>
+    <tr><td>3807</td><td>烏克麗麗</td><td>賴家輝</td><td id="s4">已提交</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

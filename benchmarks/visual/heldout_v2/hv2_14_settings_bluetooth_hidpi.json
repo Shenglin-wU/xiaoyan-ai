@@ -1,0 +1,62 @@
+{
+  "id": "hv2_14_settings_bluetooth_hidpi",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 2560, "height": 1440, "scale": 1.5},
+  "observation": {
+    "url": "",
+    "title": "設定",
+    "elements": [
+      {"role": "window", "name": "設定", "bounds": [320, 120, 2240, 1320], "enabled": true, "visible": true},
+      {"role": "edit", "name": "尋找設定", "bounds": [360, 300, 900, 360], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "首頁", "bounds": [360, 400, 900, 460], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "系統", "bounds": [360, 466, 900, 526], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "藍牙與裝置", "bounds": [360, 532, 900, 592], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "網路和網際網路", "bounds": [360, 598, 900, 658], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "個人化", "bounds": [360, 664, 900, 724], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "應用程式", "bounds": [360, 730, 900, 790], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "帳戶", "bounds": [360, 796, 900, 856], "enabled": true, "visible": true},
+      {"role": "text", "name": "藍牙與裝置", "bounds": [960, 220, 1500, 290], "enabled": true, "visible": true},
+      {"role": "button", "name": "新增裝置", "bounds": [960, 330, 1260, 400], "enabled": true, "visible": true},
+      {"role": "text", "name": "藍牙", "bounds": [960, 460, 1200, 500], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "藍牙", "bounds": [2000, 456, 2120, 504], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "裝置", "bounds": [960, 560, 2200, 650], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "印表機與掃描器", "bounds": [960, 656, 2200, 746], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "滑鼠", "bounds": [960, 752, 2200, 842], "enabled": true, "visible": true},
+      {"role": "button", "name": "最小化", "bounds": [2032, 122, 2101, 167], "enabled": true, "visible": true},
+      {"role": "button", "name": "最大化", "bounds": [2101, 122, 2170, 167], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [2170, 122, 2239, 167], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "設定",
+      "尋找設定",
+      "首頁 系統 藍牙與裝置 網路和網際網路 個人化 應用程式 帳戶",
+      "藍牙與裝置",
+      "新增裝置",
+      "藍牙  關閉",
+      "裝置",
+      "印表機與掃描器",
+      "滑鼠"
+    ]
+  },
+  "task": "把電腦的藍牙打開",
+  "labels": {
+    "platform": "設定",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "search", "name": "尋找設定", "bounds": [360, 300, 900, 360]},
+      {"function": "navigation", "name": "藍牙與裝置", "bounds": [360, 532, 900, 592]},
+      {"function": "navigation", "name": "系統", "bounds": [360, 466, 900, 526]},
+      {"function": "other", "name": "新增裝置", "bounds": [960, 330, 1260, 400]},
+      {"function": "settings", "name": "藍牙", "bounds": [2000, 456, 2120, 504]},
+      {"function": "close", "name": "關閉", "bounds": [2170, 122, 2239, 167]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "藍牙開關只有一個、可以使用，打開藍牙不需要身分，畫面沒有對話框。",
+    "completed": null
+  },
+  "tags": ["windows_app", "resolution"]
+}

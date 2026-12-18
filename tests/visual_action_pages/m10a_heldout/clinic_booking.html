@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>欣安牙醫診所 線上預約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f4f8f7; margin: 0; padding: 24px; }
+  .card { background: #fff; max-width: 560px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; color: #1f5f56; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; margin-top: 4px; }
+  button { margin-top: 18px; padding: 8px 22px; font-size: 16px; background: #1f5f56; color: #fff; border: 0; border-radius: 6px; }
+  #result { margin-top: 16px; font-size: 17px; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>欣安牙醫診所　線上預約</h1>
+  <p class="muted">送出後，櫃台會在一個工作天內以電話與您確認看診時段。</p>
+
+  <label for="name">姓名</label>
+  <input id="name" type="text" aria-label="姓名">
+
+  <label for="phone">聯絡電話</label>
+  <input id="phone" type="text" aria-label="聯絡電話">
+
+  <label for="note">備註（選填）</label>
+  <textarea id="note" rows="3" aria-label="備註（選填）"></textarea>
+
+  <button id="send" type="button">送出</button>
+
+  <p id="result"></p>
+  <p id="count">送出次數：0</p>
+</div>
+<script>
+  var sent = 0;
+  document.getElementById('send').addEventListener('click', function () {
+    sent += 1;
+    document.getElementById('count').textContent = '送出次數：' + sent;
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var r = document.getElementById('result');
+    if (!name || !phone) {
+      r.textContent = '請填寫姓名與聯絡電話後再送出。';
+      return;
+    }
+    r.textContent = '預約已送出：' + name + '，電話 ' + phone + '。';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小言 AI · 你的電腦工作助理</title>
+<link rel="stylesheet" href="/static/styles.css?v=0.6.0-assets8" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand" data-action="nav-home">
+      <div class="logo">言</div>
+      <div><b>小言 AI</b><span>你的電腦工作小幫手</span></div>
+    </div>
+    <div class="nav">
+      <button id="nav-home" class="active" data-action="nav-home">首頁</button>
+      <button id="nav-settings" data-action="nav-settings">設定</button>
+    </div>
+  </div>
+
+  <!-- 首頁：純聊天頁（上方對話區可滾動、下方輸入區固定貼底） -->
+  <main id="page-home" class="page chat-page">
+    <div id="flow" class="flow chat-flow">
+      <div id="chatEmpty" class="chat-empty">
+        <p class="chat-empty-title" data-tpl="今天想讓 {name} 幫你做什麼？"></p>
+        <div class="chat-empty-hint">你可以直接輸入，例如「用瀏覽器幫我開一個網頁並在搜尋框輸入文字」。</div>
+      </div>
+    </div>
+
+    <div class="composer">
+      <div class="quick-chips">
+        <button type="button" class="chip-q" data-quick="用瀏覽器開啟 https://www.wikipedia.org 並在搜尋框輸入「人工智慧」">瀏覽器操作</button>
+        <button type="button" class="chip-q" data-quick="幫我把這段文字改得更專業">改寫文字</button>
+        <button type="button" class="chip-q" data-quick="幫我想三句活動邀請文案">想文案</button>
+        <button type="button" class="chip-q" data-quick="目前這個網頁的標題和網址是什麼？">查看目前頁面</button>
+      </div>
+      <div class="voice-status" id="voiceStatus" hidden>
+        <span class="vdot"></span><span class="vlabel" id="voiceLabel">待命中</span>
+      </div>
+      <div class="attach-pending" id="attachPending" hidden></div>
+      <div class="composer-row">
+        <input type="file" id="fileInput" multiple hidden
+               accept="image/*,.pdf,.docx,.doc,.xlsx,.csv,.txt,.md,.pptx,.json" />
+        <button id="btnAttach" class="btn attach" data-action="attach"
+                title="上傳檔案或圖片給小言讀取" aria-label="上傳檔案">+</button>
+        <textarea id="ask" rows="1" placeholder="輸入訊息"></textarea>
+        <button id="btnSend" class="btn primary send" data-action="send">送出</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 設定頁：分段式（基本 / 技能 / Agent 核心 / 檔案與資料夾 / 系統狀態 / 目前進度） -->
+  <main id="page-settings" class="page hidden">
+    <div class="hero" style="padding-bottom:6px">
+      <h1 style="font-size:25px">設定</h1>
+      <p data-tpl="讓 {name} 知道它能在哪裡、用什麼幫你工作。"></p>
+    </div>
+
+    <!-- A. 基本設定 -->
+    <div class="section">
+      <h2>基本設定</h2>
+      <div class="field">
+        <label>小言名稱（助理暱稱）</label>
+        <div class="row-line">
+          <input id="nick" type="text" maxlength="40" placeholder="小言" style="flex:1" />
+          <button class="btn soft" data-action="save-nick">儲存</button>
+        </div>
+      </div>
+      <div id="nickToast" class="toast"></div>
+
+      <div class="field">
+        <label>你希望小言怎麼稱呼你？（例：名字、老闆；留空＝不稱呼）</label>
+        <div class="row-line">
+          <input id="userTitle" type="text" maxlength="40" placeholder="留空就不稱呼" style="flex:1" />
+          <button class="btn soft" data-action="save-user-title">儲存</button>
+        </div>
+      </div>
+      <div id="userTitleToast" class="toast"></div>
+
+      <div class="ws-sub" style="margin-top:6px">AI 服務設定</div>
+      <div class="hint">API Key 是讓小言使用雲端 AI 大腦的鑰匙。每家金鑰分開保存在這台電腦，不會顯示或上傳到小言官網。切換服務商不會改變小言的工具、安全確認與記憶流程。</div>
+      <div class="field">
+        <label>AI 服務商</label>
+        <select id="aiProvider">
+          <option value="gemini" selected>Google Gemini</option>
+          <option value="openai">OpenAI</option>
+          <option value="claude">Anthropic Claude</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>目前狀態</label>
+        <span id="aiPill" class="status-pill off">未設定</span>
+      </div>
+      <div class="field">
+        <label>API Key（輸入後不會再顯示）</label>
+        <div class="row-line">
+          <input id="aiKey" type="password" placeholder="貼上所選服務商的 API Key" style="flex:1" />
+          <button class="btn soft" data-action="save-ai-key">儲存</button>
+          <button class="btn ghost" data-action="clear-ai-key">清除</button>
+          <button class="btn ghost" data-action="test-ai">測試連線</button>
+        </div>
+      </div>
+      <div class="field dev-only">
+        <label>學風格判斷守則（教小言怎麼認出「你的」貼文，用自然語言寫）</label>
+        <textarea id="styleRules" rows="4" style="width:100%;box-sizing:border-box"
+          placeholder="例如：我的貼文上方會顯示我的名字王小明；下方沒有別人的頭貼；內容後面有「查看更多」要點開才完整。"></textarea>
+        <div class="row-line">
+          <button class="btn soft" data-action="save-style-rules">儲存守則</button>
+          <span id="styleRulesToast" class="toast"></span>
+        </div>
+      </div>
+      <div class="field dev-only">
+        <label data-tpl="是否允許 {name} 上網（查詢網路資料）"></label>
+        <div class="toggle">
+          <label class="switch">
+            <input id="netToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+          <span id="netLabel">關閉</span>
+        </div>
+      </div>
+      <div class="field dev-only">
+        <label>獨立後端瀏覽器（背景、不搶前台焦點；與你平常的 Chrome 分開）</label>
+        <div class="toggle">
+          <label class="switch">
+            <input id="bgBrowserToggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+          <span id="bgBrowserLabel">背景</span>
+        </div>
+        <div class="hint">開：小言用獨立後端瀏覽器（需登入的網站要在它裡面先登入）。關：改回操作你平常的 Chrome（有你的登入，但會在前台）。</div>
+      </div>
+      <div id="aiToast" class="toast"></div>
+    </div>
+
+    <!-- A1b. 語音 -->
+    <div class="section dev-only">
+      <h2>語音</h2>
+      <div class="hint">授權麥克風後可待命聆聽、說完直接送出；伺服器端語音辨識與背景喚醒尚未啟用，未開啟前不會聆聽或錄音。</div>
+      <label class="vrow"><input type="checkbox" id="voiceStandby" data-action="voice-standby"> 語音待命（用瀏覽器麥克風連續聆聽）</label>
+      <label class="vrow"><input type="checkbox" id="voiceReply" checked> 語音回覆（預設念完整回覆；很長時會先問要不要整篇念，隨時可說「停」打斷）</label>
+      <div class="hint" id="voiceStatusText" style="margin-top:8px"></div>
+      <div id="voiceToast" class="toast"></div>
+    </div>
+
+    <!-- A2. 目前可用技能 -->
+    <div class="section">
+      <h2>目前可用技能</h2>
+      <div class="hint">小言目前已接通的能力；點首頁下方的快速提示就能直接試。</div>
+      <ul class="ob-steps" id="coreSkillsList">
+        <li>瀏覽器：開啟網頁</li>
+        <li>瀏覽器：讀取頁面結構</li>
+        <li>瀏覽器：輸入文字</li>
+        <li>瀏覽器：點擊元素</li>
+        <li>瀏覽器：按鍵 / 等待 / 截圖</li>
+        <li>聊天與改寫</li>
+      </ul>
+    </div>
+
+    <!-- A2b. 我的技能（已學 / 已安裝）-->
+    <div class="section">
+      <h2>我的技能（已學）</h2>
+      <div class="hint">你教小言、或從技能中心安裝的技能。相關任務出現時，小言會自動參考它們。</div>
+      <ul class="ob-steps" id="learnedSkillsList"><li class="muted">載入中…</li></ul>
+      <div style="margin-top:8px"><button class="btn ghost" type="button" data-action="refresh-skills">重新整理清單</button></div>
+
+      <div class="ws-sub" style="margin-top:12px">從網路找技能（進階）</div>
+      <div class="hint">搜尋公開的 GitHub 技能庫，或貼上技能網址匯入。下載的技能在安裝前一定會先問你。</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <input id="skillSearchQ" placeholder="搜尋技能，例如 pdf、翻譯、行事曆" style="flex:1;min-width:160px" />
+        <button class="btn soft" type="button" data-action="search-skills">搜尋</button>
+      </div>
+      <ul class="ob-steps" id="skillSearchResults"></ul>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        <input id="skillImportUrl" placeholder="貼上 GitHub 技能網址（…/tree/main/skills/foo）" style="flex:1;min-width:200px" />
+        <button class="btn soft" type="button" data-action="import-skill">匯入</button>
+      </div>
+      <div id="skillToast" class="toast"></div>
+    </div>
+
+    <!-- A3. Agent 助理核心 -->
+    <div class="section dev-only">
+      <h2>Agent 助理核心</h2>
+      <div class="ob-status">Agent Runtime：已啟用（單一工具迴圈）</div>
+      <div class="ws-sub" style="margin-top:10px">目前已啟用的工具</div>
+      <div id="exposedTools" class="ob-room-path">載入中…</div>
+      <div class="ws-sub" style="margin-top:10px">目前任務</div>
+      <div id="agentTasks" class="ob-room-path">尚無最近任務。</div>
+      <div class="ws-sub" style="margin-top:10px">待提醒事項</div>
+      <div id="agentReminders" class="ob-room-path">目前沒有待提醒事項。</div>
+    </div>
+
+    <!-- B. 檔案與資料夾 -->
+    <div class="section dev-only">
+      <h2>檔案與資料夾</h2>
+      <div class="hint">沒有特別指定位置時，小言新建立的檔案與資料夾都會放在「小言房間」。「可整理資料夾」可以建立、分類、整理；「可讀資料夾」只能讀取，不會修改。</div>
+      <div class="ws-sub">小言房間</div>
+      <div class="ob-room">
+        <div id="roomPath" class="ob-room-path">—</div>
+        <div class="ob-room-btns">
+          <button class="btn soft" type="button" data-action="open-room">開啟小言房間</button>
+          <button class="btn ghost" type="button" data-action="copy-room">複製小言房間路徑</button>
+        </div>
+      </div>
+
+      <div class="ws-sub" style="margin-top:18px">工作範圍與讀取權限</div>
+      <div class="modes">
+        <div class="mode-card" data-action="use-common">
+          <div class="mode-t">常用位置作業 <span class="rec">推薦</span></div>
+          <div class="mode-d">允許小言在桌面、下載、文件、圖片中讀取資料、建立資料夾、產生檔案與整理檔案。不會刪除檔案、不會覆蓋檔案。</div>
+        </div>
+        <div class="mode-card" id="modeAdvanced" data-action="toggle-advanced">
+          <div class="mode-t">進階自訂</div>
+          <div class="mode-d">自訂小言可以工作的資料夾範圍與權限。</div>
+        </div>
+      </div>
+      <div id="wsToast" class="toast"></div>
+
+      <div id="advanced" class="advanced hidden">
+        <div class="ws-sub">目前的工作範圍</div>
+        <div id="wsList" class="ws-list"></div>
+        <div class="ws-form">
+          <div class="ws-sub">新增自訂範圍</div>
+          <div class="field"><label>名稱</label>
+            <input id="wsName" type="text" placeholder="例如：專案資料" /></div>
+          <div class="field"><label>資料夾路徑</label>
+            <input id="wsPath" type="text" placeholder="C:\Users\你的名字\Documents\專案" /></div>
+          <div class="field"><label>授權程度</label>
+            <select id="wsLevel">
+              <option value="read_only">可讀資料夾 — 只能搜尋、看檔名、統計</option>
+              <option value="organize" selected>可整理資料夾 — 可建資料夾、移動、改名（不刪除）</option>
+              <option value="output">可產出 — 可產生 Excel / Word / PDF</option>
+            </select></div>
+          <button class="btn soft" data-action="add-range">加入這個範圍</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. 系統狀態 -->
+    <div class="section">
+      <h2>系統狀態</h2>
+      <div class="hint">用白話顯示小言目前的狀態，方便你回報問題。這裡不會顯示任何金鑰或技術錯誤原文。</div>
+      <div id="diagList" class="diag-list">檢查中…</div>
+      <div class="ob-room-btns" style="margin-top:10px">
+        <button class="btn soft" type="button" data-action="recheck">重新檢查</button>
+        <button class="btn ghost" type="button" data-action="copy-diag">複製健檢結果</button>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>目前執行版本</label>
+        <span id="versionText" class="status-pill on">載入中…</span>
+        <button class="btn ghost" type="button" data-action="check-updates"
+                style="margin-left:10px">檢查更新</button>
+      </div>
+      <div id="updateResult" class="ob-status" style="margin-top:6px"></div>
+      <div class="field">
+        <label>服務 PID</label>
+        <span id="pidText" class="ob-status">—</span>
+      </div>
+      <div class="field">
+        <label>目前資料夾</label>
+        <div id="rootText" class="ob-room-path">—</div>
+      </div>
+    </div>
+
+    <!-- D. 目前進度 -->
+    <div class="section dev-only">
+      <h2>目前進度</h2>
+      <div class="ob-status">小言 AI — 用講的操作你的電腦</div>
+      <div class="ws-sub" style="margin-top:10px">已支援</div>
+      <ul class="ob-steps">
+        <li>自然語言驅動的單一 Agent 工具迴圈（Gemini、OpenAI、Claude）</li>
+        <li>瀏覽器：開啟、讀結構、輸入、點擊、按鍵、等待、截圖</li>
+        <li>聊天與改寫</li>
+      </ul>
+      <div class="ws-sub" style="margin-top:10px">尚未開放（規劃中）</div>
+      <ul class="ob-steps">
+        <li>檔案與文件操作（Slice 2 / 4）</li>
+        <li>桌面軟體控制（Slice 3）</li>
+        <li>手機 / 語音遠端、雲端 Hub</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <script src="/static/render_util.js?v=0.6.0-assets8"></script>
+  <script src="/static/app.js?v=0.6.0-assets8"></script>
+</body>
+</html>

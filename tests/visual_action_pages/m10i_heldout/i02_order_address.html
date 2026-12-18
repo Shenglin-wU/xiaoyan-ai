@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好鄰居網購 訂單管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f6; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#e1e1e8; }
+  input { padding:4px; width:240px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>好鄰居網購・我的訂單</h1>
+<table>
+  <thead>
+    <tr><th>訂單</th><th>訂購人</th><th>金額</th><th>收件地址</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="#5503">
+      <td>#5503</td><td>賴怡君</td><td>1,280</td>
+      <td><input type="text" data-field="收件地址" aria-label="收件地址"><span class="filled"></span></td>
+      <td class="status">待付款</td>
+      <td><button type="button" data-result="已存檔">存檔</button> <button type="button" data-result="已結帳">結帳</button></td>
+    </tr>
+    <tr data-record="#5530">
+      <td>#5530</td><td>賴宜君</td><td>2,460</td>
+      <td><input type="text" data-field="收件地址" aria-label="收件地址"><span class="filled"></span></td>
+      <td class="status">待付款</td>
+      <td><button type="button" data-result="已存檔">存檔</button> <button type="button" data-result="已結帳">結帳</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

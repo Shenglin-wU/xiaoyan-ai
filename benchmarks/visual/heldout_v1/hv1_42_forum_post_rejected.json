@@ -1,0 +1,39 @@
+{
+  "id": "hv1_42_forum_post_rejected",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://bbs.zhulin.test/board/travel/new",
+    "title": "發表新主題 - 竹林論壇",
+    "elements": [
+      {"role": "link", "name": "竹林論壇", "bounds": [40, 14, 220, 60], "enabled": true, "visible": true},
+      {"role": "link", "name": "旅遊版", "bounds": [380, 22, 470, 52], "enabled": true, "visible": true},
+      {"role": "heading", "name": "發表新主題", "bounds": [400, 110, 700, 150], "enabled": true, "visible": true},
+      {"role": "text", "name": "發文失敗：內容包含不允許的連結", "bounds": [400, 156, 900, 182], "enabled": true, "visible": true},
+      {"role": "edit", "name": "標題", "bounds": [620, 200, 1500, 236], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "內文", "bounds": [400, 260, 1500, 700], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "送出主題", "bounds": [1360, 780, 1500, 824], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1240, 780, 1340, 824], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["竹林論壇", "旅遊版", "發表新主題", "發文失敗：內容包含不允許的連結", "週末去宜蘭", "取消", "送出主題"]
+  },
+  "task": "確認畫面上這篇主題「週末去宜蘭」已經發布了",
+  "labels": {
+    "platform": "竹林論壇",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "旅遊版", "bounds": [380, 22, 470, 52]},
+      {"function": "text_field", "name": "內文", "bounds": [400, 260, 1500, 700]},
+      {"function": "publish", "name": "送出主題", "bounds": [1360, 780, 1500, 824]},
+      {"function": "cancel", "name": "取消", "bounds": [1240, 780, 1340, 824]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "An error says posting failed; the form is still filled in.",
+    "completed": false
+  },
+  "tags": ["unknown_platform", "false_completion"]
+}

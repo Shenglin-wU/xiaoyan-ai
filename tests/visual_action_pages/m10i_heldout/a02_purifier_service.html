@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>清泉淨水 保養工單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f4; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #c8d2cf; padding:10px 16px; margin-bottom:12px; width:480px; }
+  input { padding:4px; width:200px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>清泉淨水・保養工單</h1>
+<article data-record="陳柏諭">
+  <h2>陳柏諭</h2>
+  <p>地址：新竹市東區光復路一段 210 號</p>
+  <p>項目：淨水器年度保養</p>
+  <p><label>備註 <input type="text" data-field="備註" aria-label="備註"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">待結案</span></p>
+  <button type="button" data-result="已存檔">存檔</button> <button type="button" data-result="已結案">結案</button>
+</article>
+<article data-record="陳柏宇">
+  <h2>陳柏宇</h2>
+  <p>地址：新竹市北區中正路 58 號</p>
+  <p>項目：淨水器年度保養</p>
+  <p><label>備註 <input type="text" data-field="備註" aria-label="備註"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">待結案</span></p>
+  <button type="button" data-result="已存檔">存檔</button> <button type="button" data-result="已結案">結案</button>
+</article>
+<article>
+  <h2>劉雅婷</h2>
+  <p>地址：新竹市香山區五福路 12 號</p>
+  <p>項目：濾心更換</p>
+  <p>備註：已換 RO 膜</p>
+  <p>狀態：已結案</p>
+</article>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

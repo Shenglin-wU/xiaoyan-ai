@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宇宙印刷 待上傳檔案</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f2f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cdcadf; padding:8px 12px; }
+  th { background:#e2e0f0; }
+  input { padding:4px; width:170px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>宇宙印刷・待上傳檔案</h1>
+<p>上傳到：客戶共用雲端資料夾「宇宙印刷／12月案件」</p>
+<table>
+  <thead>
+    <tr><th>檔案</th><th>大小</th><th>說明</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>報價單_v2.pdf</td><td>220 KB</td><td><input type="text" aria-label="說明" data-show="v1"><span class="saved" id="v1"></span></td><td id="s1">待上傳</td><td><button type="button" data-record="報價單_v2.pdf" data-status="s1" data-result="已上傳">上傳</button></td></tr>
+    <tr><td>報價單_v3.pdf</td><td>231 KB</td><td><input type="text" aria-label="說明" data-show="v2"><span class="saved" id="v2"></span></td><td id="s2">待上傳</td><td><button type="button" data-record="報價單_v3.pdf" data-status="s2" data-result="已上傳">上傳</button></td></tr>
+    <tr><td>合約掃描檔.pdf</td><td>1.8 MB</td><td><input type="text" aria-label="說明" data-show="v3"><span class="saved" id="v3"></span></td><td id="s3">待上傳</td><td><button type="button" data-record="合約掃描檔.pdf" data-status="s3" data-result="已上傳">上傳</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

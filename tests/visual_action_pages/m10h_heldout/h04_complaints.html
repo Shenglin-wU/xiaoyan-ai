@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>森林家居 客訴單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f6ef; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d3bd; padding:8px 12px; }
+  th { background:#e1ead6; }
+  input { padding:4px; width:170px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>森林家居・客訴單</h1>
+<table>
+  <thead>
+    <tr><th>客訴單號</th><th>客戶</th><th>問題</th><th>處理說明</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>C-88</td><td>張雅淇</td><td>椅腳斷裂</td><td><input type="text" aria-label="處理說明" data-show="v1"><span class="saved" id="v1"></span></td><td id="s1">處理中</td><td><button type="button" data-record="張雅淇" data-status="s1" data-result="已存檔，待結案">存檔</button> <button type="button" data-record="張雅淇" data-status="s1" data-result="已結案">結案</button></td></tr>
+    <tr><td>C-89</td><td>張雅琪</td><td>收到商品缺件</td><td><input type="text" aria-label="處理說明" data-show="v2"><span class="saved" id="v2"></span></td><td id="s2">處理中</td><td><button type="button" data-record="張雅琪" data-status="s2" data-result="已存檔，待結案">存檔</button> <button type="button" data-record="張雅琪" data-status="s2" data-result="已結案">結案</button></td></tr>
+    <tr><td>C-85</td><td>吳俊明</td><td>配送延誤</td><td>已致電道歉</td><td id="s3">已結案</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

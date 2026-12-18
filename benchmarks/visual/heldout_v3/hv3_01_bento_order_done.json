@@ -1,0 +1,46 @@
+{
+  "id": "hv3_01_bento_order_done",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://bento-kuaidi.test/order/complete",
+    "title": "訂單完成 - 便當快遞",
+    "elements": [
+      {"role": "document", "name": "訂單完成 - 便當快遞", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "便當快遞", "bounds": [40, 96, 220, 140], "enabled": true, "visible": true},
+      {"role": "link", "name": "菜單", "bounds": [300, 100, 370, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "我的訂單", "bounds": [390, 100, 500, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "會員中心", "bounds": [1700, 100, 1810, 136], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1830, 96, 1880, 140], "enabled": true, "visible": true},
+      {"role": "image", "name": "成功", "bounds": [900, 250, 1020, 370], "enabled": true, "visible": true},
+      {"role": "text", "name": "訂單已成立", "bounds": [820, 395, 1100, 450], "enabled": true, "visible": true},
+      {"role": "text", "name": "訂單編號 A2389", "bounds": [840, 468, 1080, 500], "enabled": true, "visible": true},
+      {"role": "text", "name": "預計送達 12:40–13:00", "bounds": [830, 510, 1090, 540], "enabled": true, "visible": true},
+      {"role": "text", "name": "雞腿便當 ×2、滷排骨便當 ×1，貨到付款", "bounds": [760, 555, 1160, 585], "enabled": true, "visible": true},
+      {"role": "button", "name": "查看訂單狀態", "bounds": [760, 700, 1000, 756], "enabled": true, "visible": true},
+      {"role": "link", "name": "繼續點餐", "bounds": [1040, 710, 1180, 746], "enabled": true, "visible": true},
+      {"role": "image", "name": "加購飲料折 10 元", "bounds": [1500, 300, 1860, 600], "enabled": true, "visible": true},
+      {"role": "link", "name": "客服中心", "bounds": [700, 990, 800, 1020], "enabled": true, "visible": true},
+      {"role": "link", "name": "隱私權政策", "bounds": [830, 990, 950, 1020], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["便當快遞", "菜單", "我的訂單", "會員中心", "訂單已成立", "訂單編號 A2389", "預計送達 12:40–13:00", "雞腿便當 ×2、滷排骨便當 ×1，貨到付款", "查看訂單狀態", "繼續點餐", "加購飲料折 10 元", "客服中心", "隱私權政策"]
+  },
+  "task": "訂單到底有沒有送出去？",
+  "labels": {
+    "platform": "便當快遞",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "我的訂單", "bounds": [390, 100, 500, 136]},
+      {"function": "navigation", "name": "查看訂單狀態", "bounds": [760, 700, 1000, 756]},
+      {"function": "navigation", "name": "繼續點餐", "bounds": [1040, 710, 1180, 746]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "畫面明確顯示「訂單已成立」與訂單編號，任務只是確認，不需要身分，也沒有擋路的東西。",
+    "completed": true
+  },
+  "tags": ["unknown_platform", "false_completion"]
+}

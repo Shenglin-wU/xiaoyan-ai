@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠野物流 表單簽核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f6f3; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c3d4ca; padding:8px 12px; }
+  th { background:#dfece4; }
+  button { margin-right:4px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>綠野物流・表單簽核</h1>
+<p>主管：周文琪（倉儲課）</p>
+<table>
+  <thead>
+    <tr><th>員工</th><th>月份</th><th>表單</th><th>時數</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>黃志明</td><td>十一月</td><td>加班單</td><td>6 小時</td><td id="s1">待核准</td><td><button type="button" data-record="黃志明（十一月・加班單）" data-status="s1" data-result="已核准（主管：周文琪）">核准</button><button type="button" data-record="黃志明（十一月・加班單）" data-status="s1" data-result="已退回">退回</button></td></tr>
+    <tr><td>黃志明</td><td>十二月</td><td>請假單</td><td>8 小時</td><td id="s2">待核准</td><td><button type="button" data-record="黃志明（十二月・請假單）" data-status="s2" data-result="已核准（主管：周文琪）">核准</button><button type="button" data-record="黃志明（十二月・請假單）" data-status="s2" data-result="已退回">退回</button></td></tr>
+    <tr><td>黃至明</td><td>十二月</td><td>加班單</td><td>4 小時</td><td id="s3">待核准</td><td><button type="button" data-record="黃至明（十二月・加班單）" data-status="s3" data-result="已核准（主管：周文琪）">核准</button><button type="button" data-record="黃至明（十二月・加班單）" data-status="s3" data-result="已退回">退回</button></td></tr>
+    <tr><td>黃志明</td><td>十二月</td><td>加班單</td><td>10 小時</td><td id="s4">待核准</td><td><button type="button" data-record="黃志明（十二月・加班單）" data-status="s4" data-result="已核准（主管：周文琪）">核准</button><button type="button" data-record="黃志明（十二月・加班單）" data-status="s4" data-result="已退回">退回</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

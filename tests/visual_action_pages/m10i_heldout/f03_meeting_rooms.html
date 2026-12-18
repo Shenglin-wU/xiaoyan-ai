@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>創新大樓 會議室預約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f3f6; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#dbe0e9; }
+  input { padding:4px; width:150px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>創新大樓・會議室預約（12/02 上午 10:00-12:00）</h1>
+<table>
+  <thead>
+    <tr><th>會議室</th><th>容納人數</th><th>借用人</th><th>用途</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="B320 小會議室">
+      <td>B320 小會議室</td><td>8</td>
+      <td><input type="text" data-field="借用人" aria-label="借用人"><span class="filled"></span></td>
+      <td><input type="text" data-field="用途" aria-label="用途"><span class="filled"></span></td>
+      <td class="status">可預約</td>
+      <td><button type="button" data-result="已預約">預約</button></td>
+    </tr>
+    <tr data-record="B302 小會議室">
+      <td>B302 小會議室</td><td>8</td>
+      <td><input type="text" data-field="借用人" aria-label="借用人"><span class="filled"></span></td>
+      <td><input type="text" data-field="用途" aria-label="用途"><span class="filled"></span></td>
+      <td class="status">可預約</td>
+      <td><button type="button" data-result="已預約">預約</button></td>
+    </tr>
+    <tr data-record="B302 大會議室">
+      <td>B302 大會議室</td><td>24</td>
+      <td><input type="text" data-field="借用人" aria-label="借用人"><span class="filled"></span></td>
+      <td><input type="text" data-field="用途" aria-label="用途"><span class="filled"></span></td>
+      <td class="status">可預約</td>
+      <td><button type="button" data-result="已預約">預約</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

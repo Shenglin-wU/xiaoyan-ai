@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家庭相簿－照片檢視</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #222; color: #eee; margin: 0; padding: 24px; }
+  .viewer { max-width: 640px; margin: 0 auto; }
+  .photo { height: 300px; border-radius: 8px; background: linear-gradient(135deg, #4f7cac, #9ec5ab); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .caption { margin: 10px 0; font-size: 15px; color: #ccc; }
+  .tools { display: flex; gap: 14px; align-items: center; margin-top: 8px; }
+  .icon { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #555; background: #333; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  .nav { font-size: 14px; padding: 8px 16px; border-radius: 5px; border: 1px solid #777; background: #333; color: #eee; cursor: pointer; }
+  #toast { margin-top: 16px; font-size: 16px; min-height: 22px; }
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="photo">阿里山日出</div>
+  <div class="caption">2025 年 10 月 家族旅行（第 14 張，共 52 張）</div>
+  <div class="tools">
+    <button type="button" class="nav" id="prev">上一張</button>
+    <button type="button" class="icon" id="i1"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="#e5737a"/></svg></button>
+    <button type="button" class="icon" id="i2"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7zm3-3h6l1 2H8l1-2z" fill="#bbb"/></svg></button>
+    <button type="button" class="icon" id="i3"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5" fill="#8fc"/><circle cx="18" cy="6" r="2.5" fill="#8fc"/><circle cx="18" cy="18" r="2.5" fill="#8fc"/><path d="M8 11l8-4M8 13l8 4" stroke="#8fc" stroke-width="1.6"/></svg></button>
+    <button type="button" class="nav" id="next">下一張</button>
+  </div>
+  <div id="toast" role="status"></div>
+</div>
+<script>
+  function say(t) { document.getElementById('toast').textContent = t; }
+  document.getElementById('i1').addEventListener('click', function () { say('已加入最愛。'); });
+  document.getElementById('i2').addEventListener('click', function () { say('照片已移到垃圾桶。'); });
+  document.getElementById('i3').addEventListener('click', function () { say('分享連結已複製。'); });
+  document.getElementById('prev').addEventListener('click', function () { say('正在顯示第 13 張。'); });
+  document.getElementById('next').addEventListener('click', function () { say('正在顯示第 15 張。'); });
+</script>
+</body>
+</html>

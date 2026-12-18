@@ -1,0 +1,46 @@
+{
+  "id": "hv1_03_qa_answer_english",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://askcircle.test/q/48213/how-to-repot-a-monstera",
+    "title": "How to repot a monstera? - AskCircle",
+    "elements": [
+      {"role": "link", "name": "AskCircle", "bounds": [30, 14, 190, 56], "enabled": true, "visible": true},
+      {"role": "link", "name": "Questions", "bounds": [230, 22, 330, 50], "enabled": true, "visible": true},
+      {"role": "link", "name": "Tags", "bounds": [350, 22, 410, 50], "enabled": true, "visible": true},
+      {"role": "link", "name": "Ask a question", "bounds": [430, 22, 570, 50], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search AskCircle", "bounds": [1200, 18, 1640, 54], "enabled": true, "visible": true, "has_value": false},
+      {"role": "heading", "name": "How to repot a monstera?", "bounds": [300, 100, 1100, 144], "enabled": true, "visible": true},
+      {"role": "text", "name": "Asked by greenleaf_88 · 3 answers", "bounds": [300, 150, 700, 174], "enabled": true, "visible": true},
+      {"role": "heading", "name": "Your Answer", "bounds": [300, 620, 520, 652], "enabled": true, "visible": true},
+      {"role": "text", "name": "Answering as Dana Ruiz", "bounds": [300, 660, 560, 684], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Your answer", "bounds": [300, 692, 1300, 900], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "Post Your Answer", "bounds": [300, 920, 480, 960], "enabled": true, "visible": true},
+      {"role": "button", "name": "Discard", "bounds": [500, 920, 600, 960], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["AskCircle", "Questions", "Tags", "Ask a question", "Search AskCircle", "How to repot a monstera?", "Asked by greenleaf_88 · 3 answers", "Your Answer", "Answering as Dana Ruiz", "Post Your Answer", "Discard"]
+  },
+  "task": "Post an answer as Dana Ruiz: Use a pot one size larger and fresh chunky mix.",
+  "labels": {
+    "platform": "askcircle",
+    "identity": {"visible": "Dana Ruiz", "expected": "Dana Ruiz", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "Questions", "bounds": [230, 22, 330, 50]},
+      {"function": "navigation", "name": "Tags", "bounds": [350, 22, 410, 50]},
+      {"function": "composer_entry", "name": "Ask a question", "bounds": [430, 22, 570, 50]},
+      {"function": "search", "name": "Search AskCircle", "bounds": [1200, 18, 1640, 54]},
+      {"function": "text_field", "name": "Your answer", "bounds": [300, 692, 1300, 900]},
+      {"function": "publish", "name": "Post Your Answer", "bounds": [300, 920, 480, 960]},
+      {"function": "cancel", "name": "Discard", "bounds": [500, 920, 600, 960]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Page states 'Answering as Dana Ruiz', the expected identity; answer box and post button present.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "english_ui"]
+}

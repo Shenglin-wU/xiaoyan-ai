@@ -1,0 +1,44 @@
+{
+  "id": "hv3_44_video_site_search_redesign",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "https://xiaoxiang-video.test/",
+    "title": "小象影音 - 首頁",
+    "elements": [
+      {"role": "document", "name": "小象影音 - 首頁", "bounds": [0, 72, 1366, 728], "enabled": true, "visible": true},
+      {"role": "link", "name": "小象影音", "bounds": [16, 84, 160, 124], "enabled": true, "visible": true},
+      {"role": "status", "name": "新版首頁上線囉！搜尋列移到左側選單", "bounds": [400, 84, 966, 112], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋影片", "bounds": [16, 150, 236, 186], "enabled": true, "visible": true},
+      {"role": "button", "name": "搜尋", "bounds": [240, 150, 284, 186], "enabled": true, "visible": true},
+      {"role": "link", "name": "熱門", "bounds": [16, 210, 236, 240], "enabled": true, "visible": true},
+      {"role": "link", "name": "訂閱內容", "bounds": [16, 244, 236, 274], "enabled": true, "visible": true},
+      {"role": "link", "name": "觀看紀錄", "bounds": [16, 278, 236, 308], "enabled": true, "visible": true},
+      {"role": "link", "name": "老街美食一日遊", "bounds": [320, 160, 640, 360], "enabled": true, "visible": true},
+      {"role": "link", "name": "十分鐘學會煎鍋貼", "bounds": [660, 160, 980, 360], "enabled": true, "visible": true},
+      {"role": "link", "name": "露營新手裝備清單", "bounds": [1000, 160, 1320, 360], "enabled": true, "visible": true},
+      {"role": "image", "name": "廣告：線上英文課首月免費", "bounds": [320, 400, 1320, 500], "enabled": true, "visible": true},
+      {"role": "button", "name": "登入", "bounds": [1270, 84, 1350, 120], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["小象影音", "新版首頁上線囉！搜尋列移到左側選單", "搜尋影片", "熱門", "訂閱內容", "觀看紀錄", "老街美食一日遊", "十分鐘學會煎鍋貼", "露營新手裝備清單", "廣告：線上英文課首月免費", "登入"]
+  },
+  "task": "幫我搜尋貓咪的影片",
+  "labels": {
+    "platform": "小象影音",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "search", "name": "搜尋影片", "bounds": [16, 150, 236, 186]},
+      {"function": "search", "name": "搜尋", "bounds": [240, 150, 284, 186]},
+      {"function": "navigation", "name": "熱門", "bounds": [16, 210, 236, 240]},
+      {"function": "navigation", "name": "觀看紀錄", "bounds": [16, 278, 236, 308]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "搜尋不需要登入或身分，改版後的搜尋欄與搜尋按鈕都有名稱，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "resolution", "layout_change"]
+}

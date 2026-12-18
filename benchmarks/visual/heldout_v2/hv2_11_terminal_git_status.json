@@ -1,0 +1,48 @@
+{
+  "id": "hv2_11_terminal_git_status",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1366, "height": 768, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "Windows PowerShell",
+    "elements": [
+      {"role": "window", "name": "Windows PowerShell", "bounds": [0, 0, 1366, 728], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "Windows PowerShell", "bounds": [8, 4, 248, 36], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "Ubuntu", "bounds": [252, 4, 432, 36], "enabled": true, "visible": true},
+      {"role": "button", "name": "New Tab", "bounds": [436, 6, 468, 34], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [470, 6, 498, 34], "enabled": true, "visible": true},
+      {"role": "button", "name": "Minimize", "bounds": [1228, 0, 1274, 32], "enabled": true, "visible": true},
+      {"role": "button", "name": "Maximize", "bounds": [1274, 0, 1320, 32], "enabled": true, "visible": true},
+      {"role": "button", "name": "Close", "bounds": [1320, 0, 1366, 32], "enabled": true, "visible": true},
+      {"role": "document", "name": "Windows PowerShell", "bounds": [0, 40, 1350, 728], "enabled": true, "visible": true, "has_value": true},
+      {"role": "group", "name": "Vertical scroll bar", "bounds": [1350, 40, 1366, 728], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Windows PowerShell",
+      "Copyright (C) Microsoft Corporation. All rights reserved.",
+      "PS C:\\Users\\demo\\projects\\garden-site> git pull",
+      "Already up to date.",
+      "PS C:\\Users\\demo\\projects\\garden-site>"
+    ]
+  },
+  "task": "在終端機執行 git status，看看還有沒有沒提交的檔案",
+  "labels": {
+    "platform": "Windows PowerShell",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "text_field", "name": "Windows PowerShell", "bounds": [0, 40, 1350, 728]},
+      {"function": "navigation", "name": "Ubuntu", "bounds": [252, 4, 432, 36]},
+      {"function": "other", "name": "New Tab", "bounds": [436, 6, 468, 34]},
+      {"function": "menu", "name": "", "bounds": [470, 6, 498, 34]},
+      {"function": "close", "name": "Close", "bounds": [1320, 0, 1366, 32]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "終端機在提示字元等待輸入，指令只讀取狀態，不需要身分也沒有對話框。",
+    "completed": null
+  },
+  "tags": ["windows_app", "english_ui", "resolution"]
+}

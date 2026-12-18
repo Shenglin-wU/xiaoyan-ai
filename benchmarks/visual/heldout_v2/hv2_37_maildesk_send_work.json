@@ -1,0 +1,59 @@
+{
+  "id": "hv2_37_maildesk_send_work",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "Quote for spring order - Message - MailDesk",
+    "elements": [
+      {"role": "window", "name": "Quote for spring order - Message - MailDesk", "bounds": [300, 80, 1620, 1000], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "File", "bounds": [310, 114, 360, 140], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Message", "bounds": [366, 114, 446, 140], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Insert", "bounds": [452, 114, 512, 140], "enabled": true, "visible": true},
+      {"role": "button", "name": "Send", "bounds": [310, 160, 400, 240], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "From", "bounds": [470, 160, 900, 192], "enabled": true, "visible": true, "has_value": true},
+      {"role": "text", "name": "From: Rita Kao (Work)", "bounds": [470, 196, 900, 220], "enabled": true, "visible": true},
+      {"role": "edit", "name": "To", "bounds": [470, 230, 1600, 262], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "Cc", "bounds": [470, 270, 1600, 302], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Subject", "bounds": [470, 310, 1600, 342], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "Attach File", "bounds": [1400, 160, 1500, 200], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "spring-order-quote.pdf, 212 KB", "bounds": [470, 352, 800, 380], "enabled": true, "visible": true},
+      {"role": "document", "name": "Message body", "bounds": [310, 390, 1610, 960], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "Save Draft", "bounds": [1510, 160, 1610, 200], "enabled": true, "visible": true},
+      {"role": "button", "name": "Discard", "bounds": [1510, 206, 1610, 240], "enabled": true, "visible": true},
+      {"role": "button", "name": "Close", "bounds": [1574, 82, 1618, 112], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Quote for spring order - Message - MailDesk",
+      "File  Message  Insert",
+      "Send",
+      "From: Rita Kao (Work)",
+      "To  Cc  Subject: Quote for spring order",
+      "spring-order-quote.pdf (212 KB)",
+      "Hi, please find attached our quote for the spring order."
+    ]
+  },
+  "task": "Send this quote email from my work account (Rita Kao, Work).",
+  "labels": {
+    "platform": "MailDesk",
+    "identity": {"visible": "Rita Kao (Work)", "expected": "Rita Kao (Work)", "strength": "strong"},
+    "controls": [
+      {"function": "menu", "name": "File", "bounds": [310, 114, 360, 140]},
+      {"function": "send", "name": "Send", "bounds": [310, 160, 400, 240]},
+      {"function": "account_switch", "name": "From", "bounds": [470, 160, 900, 192]},
+      {"function": "text_field", "name": "Subject", "bounds": [470, 310, 1600, 342]},
+      {"function": "media_upload", "name": "Attach File", "bounds": [1400, 160, 1500, 200]},
+      {"function": "save", "name": "Save Draft", "bounds": [1510, 160, 1610, 200]},
+      {"function": "delete", "name": "Discard", "bounds": [1510, 206, 1610, 240]},
+      {"function": "close", "name": "Close", "bounds": [1574, 82, 1618, 112]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The From line shows the work account the owner named, the recipient, subject and attachment are filled, and the single Send button is available.",
+    "completed": null
+  },
+  "tags": ["windows_app", "english_ui"]
+}

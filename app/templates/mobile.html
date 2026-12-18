@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>小言 · 手機操作電腦</title>
+  <link rel="stylesheet" href="/static/mobile.css?v=0.2.0" />
+</head>
+<body>
+  <!-- ── 登入頁面 ── -->
+  <section id="view-login" class="screen hidden">
+    <div class="brand">
+      <span class="logo"><span class="dot"></span> 小言 AI Angel</span>
+      <h1>手機遠端登入</h1>
+      <p class="muted">登入後即可從手機操作 <b id="loginPcName">這台電腦</b>。</p>
+    </div>
+    <div class="card">
+      <h2>登入</h2>
+      <label for="pairInput">配對碼（電腦上顯示的 6 位數）</label>
+      <input id="pairInput" inputmode="numeric" maxlength="6" placeholder="6 位數配對碼" />
+      <label for="passInput">主人密碼</label>
+      <input id="passInput" type="password" placeholder="主人密碼" />
+      <p id="loginHint" class="muted hidden"></p>
+      <button id="loginBtn" class="primary">連線並登入</button>
+      <p id="loginErr" class="err"></p>
+      <div class="foot"><span class="muted">階段一為本機（同一 WiFi）登入；帳號與雲端遠端會在下一階段接上。</span></div>
+    </div>
+  </section>
+
+  <!-- ── 會員頁面 ── -->
+  <section id="view-member" class="screen hidden">
+    <div class="memberHead">
+      <div class="pc" id="memberPc">這台電腦</div>
+      <div class="who" id="memberWho">本機主人</div>
+      <span class="badge" id="memberStage">本機配對</span>
+    </div>
+    <div class="card">
+      <h2>小言能為你做的</h2>
+      <p class="muted" id="memberCap">—</p>
+      <div class="rows">
+        <div class="row"><b>下指令</b><span>用手機打字，小言在這台電腦上執行並回報。</span></div>
+        <div class="row"><b>隨時喊停</b><span>送出「停」會立即中斷正在進行的任務。</span></div>
+        <div class="row"><b>看成果</b><span>產出的檔案/截圖可在手機上預覽下載。</span></div>
+      </div>
+      <button id="goOperate" class="primary">開始操作電腦</button>
+      <button id="logoutBtn" class="ghost">登出</button>
+    </div>
+  </section>
+
+  <!-- ── 操作頁（聊天） ── -->
+  <section id="view-operate" class="chatWrap hidden">
+    <div class="chatBar">
+      <span class="logo">小言</span>
+      <button id="backMember" class="ghost" style="width:auto;margin:0;padding:6px 10px;">會員</button>
+      <span class="pcName" id="operatePc">這台電腦</span>
+    </div>
+    <div id="chatLog" class="chatLog"></div>
+    <div class="chatInput">
+      <input id="msgInput" type="text" placeholder="輸入指令，例如：幫我整理桌面截圖" />
+      <button id="sendBtn">送出</button>
+      <button id="stopBtn" class="stop hidden">停</button>
+    </div>
+  </section>
+
+  <script src="/static/mobile.js?v=0.2.0"></script>
+</body>
+</html>

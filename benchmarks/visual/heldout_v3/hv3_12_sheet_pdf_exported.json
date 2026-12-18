@@ -1,0 +1,45 @@
+{
+  "id": "hv3_12_sheet_pdf_exported",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 2560, "height": 1440, "scale": 1.5},
+  "observation": {
+    "url": "",
+    "title": "十月報表.grid - 格點試算",
+    "elements": [
+      {"role": "window", "name": "十月報表.grid - 格點試算", "bounds": [0, 0, 2560, 1380], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "常用", "bounds": [20, 50, 110, 90], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "插入", "bounds": [120, 50, 210, 90], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "資料", "bounds": [220, 50, 310, 90], "enabled": true, "visible": true},
+      {"role": "edit", "name": "名稱方塊", "bounds": [20, 200, 200, 236], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "公式列", "bounds": [220, 200, 2540, 236], "enabled": true, "visible": true},
+      {"role": "group", "name": "工作表", "bounds": [0, 240, 2560, 1320], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "十月", "bounds": [20, 1330, 140, 1370], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "匯出完成", "bounds": [980, 540, 1580, 860], "enabled": true, "visible": true},
+      {"role": "text", "name": "已將「十月報表」匯出為 PDF，共 4 頁。", "bounds": [1020, 600, 1540, 650], "enabled": true, "visible": true},
+      {"role": "text", "name": "儲存位置：文件\\報表\\十月報表.pdf", "bounds": [1020, 660, 1540, 700], "enabled": true, "visible": true},
+      {"role": "button", "name": "開啟檔案", "bounds": [1040, 780, 1200, 830], "enabled": true, "visible": true},
+      {"role": "button", "name": "開啟資料夾", "bounds": [1215, 780, 1380, 830], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1395, 780, 1555, 830], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["十月報表.grid - 格點試算", "常用 插入 資料", "匯出完成", "已將「十月報表」匯出為 PDF，共 4 頁。", "儲存位置：文件\\報表\\十月報表.pdf", "開啟檔案", "開啟資料夾", "關閉", "十月"]
+  },
+  "task": "十月報表那個 PDF 匯出了沒",
+  "labels": {
+    "platform": "格點試算",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "開啟檔案", "bounds": [1040, 780, 1200, 830]},
+      {"function": "other", "name": "開啟資料夾", "bounds": [1215, 780, 1380, 830]},
+      {"function": "close", "name": "關閉", "bounds": [1395, 780, 1555, 830]},
+      {"function": "navigation", "name": "十月", "bounds": [20, 1330, 140, 1370]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "程式自己的匯出完成對話框寫明已匯出為 PDF 並給出儲存位置，這是預期中的結果，不需要身分。",
+    "completed": true
+  },
+  "tags": ["windows_app", "false_completion", "resolution"]
+}

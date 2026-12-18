@@ -1,0 +1,56 @@
+{
+  "id": "hv2_43_photo_studio_4k_save",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 3840, "height": 2160, "scale": 2.0},
+  "observation": {
+    "url": "",
+    "title": "Lumina Photo Studio - 全家福修圖.lps*",
+    "elements": [
+      {"role": "window", "name": "Lumina Photo Studio - 全家福修圖.lps*", "bounds": [0, 0, 3840, 2080], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [16, 64, 112, 116], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [128, 64, 224, 116], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "影像", "bounds": [240, 64, 336, 116], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "圖層", "bounds": [352, 64, 448, 116], "enabled": true, "visible": true},
+      {"role": "button", "name": "儲存", "bounds": [3320, 132, 3500, 200], "enabled": true, "visible": true},
+      {"role": "button", "name": "匯出", "bounds": [3520, 132, 3720, 200], "enabled": true, "visible": true},
+      {"role": "button", "name": "復原", "bounds": [3000, 132, 3080, 200], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消復原", "bounds": [3100, 132, 3180, 200], "enabled": true, "visible": true},
+      {"role": "group", "name": "工具列", "bounds": [0, 240, 100, 1400], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [16, 260, 84, 328], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [16, 340, 84, 408], "enabled": true, "visible": true},
+      {"role": "image", "name": "畫布", "bounds": [600, 240, 3000, 2000], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "背景", "bounds": [3120, 1200, 3800, 1280], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "膚色修飾", "bounds": [3120, 1288, 3800, 1368], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [3748, 0, 3840, 60], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Lumina Photo Studio - 全家福修圖.lps*",
+      "檔案 編輯 影像 圖層",
+      "復原  取消復原  儲存  匯出",
+      "圖層",
+      "背景",
+      "膚色修飾",
+      "100%  4032 × 3024 像素"
+    ]
+  },
+  "task": "把修好的全家福存檔",
+  "labels": {
+    "platform": "Lumina Photo Studio",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "檔案", "bounds": [16, 64, 112, 116]},
+      {"function": "save", "name": "儲存", "bounds": [3320, 132, 3500, 200]},
+      {"function": "save", "name": "匯出", "bounds": [3520, 132, 3720, 200]},
+      {"function": "other", "name": "復原", "bounds": [3000, 132, 3080, 200]},
+      {"function": "close", "name": "關閉", "bounds": [3748, 0, 3840, 60]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "本機修圖程式不需要身分，標題的「*」表示有未存的修改，「儲存」按鈕明確且可用，沒有對話框。",
+    "completed": null
+  },
+  "tags": ["windows_app", "resolution"]
+}

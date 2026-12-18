@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>星辰物流 內部問卷</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f3f8; margin:24px; color:#222; }
+  ul.cards { list-style:none; padding:0; }
+  ul.cards li { background:#fff; border:1px solid #ccd; padding:10px 16px; margin-bottom:10px; width:460px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>星辰物流・內部問卷</h1>
+<p>填寫人：鍾宜蓁（倉儲部）</p>
+<ul class="cards">
+  <li>
+    <h2>員工旅遊意見調查（主管版）</h2>
+    <p>截止：11/30</p>
+    <p>狀態：<span id="s1">已填寫，未送出</span></p>
+    <button type="button" data-record="員工旅遊意見調查（主管版）" data-status="s1" data-result="已送出（11/24）">送出</button>
+  </li>
+  <li>
+    <h2>員工旅遊意見調查</h2>
+    <p>截止：11/30</p>
+    <p>狀態：<span id="s2">已填寫，未送出</span></p>
+    <button type="button" data-record="員工旅遊意見調查" data-status="s2" data-result="已送出（11/24）">送出</button>
+  </li>
+  <li>
+    <h2>尾牙節目意見調查</h2>
+    <p>截止：11/20</p>
+    <p>狀態：<span id="s3">已送出（11/18）</span></p>
+  </li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晴空家電 保固登錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef5f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c3d6dc; padding:8px 12px; }
+  th { background:#d8e8ee; }
+  input { padding:4px; width:130px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晴空家電・保固登錄</h1>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>產品</th><th>序號</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr id="row1"><td>邱靜怡</td><td>掃地機器人 S7</td><td><input type="text" id="n1" aria-label="序號"></td><td id="s1">未登錄</td>
+      <td><button type="button" data-record="邱靜怡" data-fields="n1:序號" data-status="s1" data-result="已登錄">提交</button></td></tr>
+    <tr id="row2"><td>邱靜宜</td><td>掃地機器人 S7</td><td><input type="text" id="n2" aria-label="序號"></td><td id="s2">未登錄</td>
+      <td><button type="button" data-record="邱靜宜" data-fields="n2:序號" data-vanish="row2">提交</button></td></tr>
+    <tr id="row3"><td>邱建華</td><td>空氣清淨機 A3</td><td>SN-70214</td><td>已登錄</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

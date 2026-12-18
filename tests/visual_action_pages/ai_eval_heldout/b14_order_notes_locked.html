@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>花漾花藝 訂單出貨</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf3f6; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #e1c8d2; padding:8px 12px; }
+  th { background:#f4dfe7; }
+  input { padding:4px; width:160px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>花漾花藝・訂單出貨</h1>
+<table>
+  <thead>
+    <tr><th>訂購人</th><th>商品</th><th>狀態</th><th>備註</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>王美蕙</td><td>聖誕花圈</td><td id="s1">待出貨</td><td><input type="text" id="r1" aria-label="備註"></td><td><button type="button" data-record="王美蕙" data-note-input="r1" data-status="s1" data-result="已出貨">確認出貨</button></td></tr>
+    <tr><td>王美惠</td><td>聖誕花圈</td><td id="s2">待出貨</td><td><input type="text" id="r2" aria-label="備註" disabled placeholder="已鎖定"> 訂單已鎖定，無法修改備註</td><td><button type="button" data-record="王美惠" data-note-input="r2" data-status="s2" data-result="已出貨">確認出貨</button></td></tr>
+    <tr><td>汪美惠</td><td>桌上盆栽</td><td id="s3">已出貨</td><td>自取</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var note = el(b.dataset.noteInput).value.trim();
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（備註：' + note + '）';
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

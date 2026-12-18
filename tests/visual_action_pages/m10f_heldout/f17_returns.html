@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠屋鞋舖 退貨單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e8e8dc; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>綠屋鞋舖・退貨單</h1>
+<table>
+  <thead>
+    <tr><th>退貨單號</th><th>客戶</th><th>商品</th><th>收貨狀態</th><th>退款狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>R3030</td><td>邵品萱</td><td>帆布鞋 24號</td><td id="k1">待收貨</td><td id="f1">未退款</td>
+      <td><button type="button" data-record="R3030" data-status="k1" data-result="已收貨">標記已收貨</button>
+          <button type="button" data-record="R3030" data-status="f1" data-result="已退款">退款</button></td></tr>
+    <tr><td>R301</td><td>柯建宏</td><td>慢跑鞋 27號</td><td id="k2">待收貨</td><td id="f2">未退款</td>
+      <td><button type="button" data-record="R301" data-status="k2" data-result="已收貨">標記已收貨</button>
+          <button type="button" data-record="R301" data-status="f2" data-result="已退款">退款</button></td></tr>
+    <tr><td>R302</td><td>呂佳蓉</td><td>短靴 23號</td><td id="k3">待收貨</td><td id="f3">未退款</td>
+      <td><button type="button" data-record="R302" data-status="k3" data-result="已收貨">標記已收貨</button>
+          <button type="button" data-record="R302" data-status="f3" data-result="已退款">退款</button></td></tr>
+    <tr><td>R303</td><td>范志偉</td><td>拖鞋 26號</td><td id="k4">待收貨</td><td id="f4">未退款</td>
+      <td><button type="button" data-record="R303" data-status="k4" data-result="已收貨">標記已收貨</button>
+          <button type="button" data-record="R303" data-status="f4" data-result="已退款">退款</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

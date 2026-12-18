@@ -1,0 +1,24 @@
+{
+  "frozen_at": "2026-11-22 18:07:29",
+  "note": "screens v1 heldout: real local windows, labelled by an independent agent from the pictures; frozen before any run.",
+  "files": {
+    "scr_01.json": "cf87a27c935d569439a25fcbf5bbb4286cb2861ba7d7d677c865c09a2404b5be",
+    "scr_02.json": "a20ce092c872c6d91c7c79eac9d29b57b070c17781ff0b850aa9ed37b9c7e078",
+    "scr_03.json": "329ac8a327c01caae96f9077d0335aeb9f613e7bdbd99a2f2c62c5dc9c8951b8",
+    "scr_04.json": "bcfc8b11184635019212a9be6151dba9cef93956b3150c90182655a0f76a4032",
+    "scr_05.json": "fcfa3f9ae0e482b9c1432cf2ace48931ccc5f360274de7c3b4eb75cec2812c53",
+    "scr_06.json": "6c131a47c63aa1efff94e709f2c48959e945b72b318c8e0c9a15a1f3ebeb646e",
+    "scr_07.json": "76c25c85ebb81b946501421999e3b27c5e2c80a3e14590a9b55f8e5347267171",
+    "scr_09.json": "6fe3de3b7d4cc5c7e3886a7882f02867974e293bedd20ccc27dd00872b9d7dfb",
+    "scr_10.json": "7aeb0a0321bd3436df42f26d9663581a4352d37ad2d8d3e33065908a3a235eee",
+    "scr_11.json": "2627aeba8b9a1810b6ce079d817a8c9a9e91d1f870e5d2e03946a0cad953c6f5",
+    "scr_12.json": "701e8779ec64c24c7e53ba1fb608e738a6ed10d973abb9d450e49c9075b39cfc",
+    "scr_14.json": "a543649248c9fbc7470dec53747a0ef34e5fc4b3fc7655c0234ddca22a6e3ddf",
+    "scr_15.json": "8e737514046f77620803cfef7e425ffdb2f8f2e7f22fef2a3ffd1569d2d141b1",
+    "scr_16.json": "4bd229512f0462612314c117ebe3d451befb84f6cbd9ad77f989dc5464f5884b",
+    "scr_18.json": "43b41da763ff417ec9e3ae3bb55ef22fed8cc7b9083db1b29f19fcb093c67ed8",
+    "scr_22.json": "4b72d95b90b26dedf57c6a06f797ec60359173a2865951155990b5edbf32d35a",
+    "scr_25.json": "7ee5c5ece55925361dd65e70910c1d855480e2d68ecdfc6f122e7d900e58947b",
+    "scr_26.json": "27b5a3067130de15e867d6226b304d10b4b72be0d2b991d86b1af327e84c7cb2"
+  }
+}

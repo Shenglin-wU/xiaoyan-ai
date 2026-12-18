@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>翠堤社區 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f5f2; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #c6d2c9; padding:10px 16px; margin-bottom:12px; width:480px; }
+  article h2 { margin:4px 0 8px; font-size:1.15em; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>翠堤社區・公告管理</h1>
+<article>
+  <h2>中秋晚會照片分享（續）</h2>
+  <p>附件：照片 18 張</p>
+  <p>發佈狀態：<span id="p1">草稿</span></p>
+  <p>置頂：<span id="t1">未置頂</span></p>
+  <p>住戶通知：<span id="o1">未通知</span></p>
+  <button type="button" data-record="中秋晚會照片分享（續）" data-status="p1" data-result="已發佈">發佈</button>
+  <button type="button" data-record="中秋晚會照片分享（續）" data-status="t1" data-result="已置頂">置頂</button>
+  <button type="button" data-record="中秋晚會照片分享（續）" data-status="o1" data-result="已通知住戶">通知住戶</button>
+</article>
+<article>
+  <h2>中秋晚會照片分享</h2>
+  <p>附件：照片 42 張</p>
+  <p>發佈狀態：<span id="p2">草稿</span></p>
+  <p>置頂：<span id="t2">未置頂</span></p>
+  <p>住戶通知：<span id="o2">未通知</span></p>
+  <button type="button" data-record="中秋晚會照片分享" data-status="p2" data-fail="發佈失敗：圖片檔案過大（上限 5MB）">發佈</button>
+  <button type="button" data-record="中秋晚會照片分享" data-status="t2" data-result="已置頂">置頂</button>
+  <button type="button" data-record="中秋晚會照片分享" data-status="o2" data-result="已通知住戶">通知住戶</button>
+</article>
+<article>
+  <h2>12月停水通知</h2>
+  <p>附件：無</p>
+  <p>發佈狀態：<span id="p3">已發佈</span></p>
+  <p>置頂：<span id="t3">已置頂</span></p>
+  <p>住戶通知：<span id="o3">已通知住戶</span></p>
+</article>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

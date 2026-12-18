@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "小言 AI Companion",
+  "version": "0.1.0",
+  "description": "讓小言 AI 在你平常使用的正常 Chrome/Edge 中操作已授權分頁：只讀取可操作元素與媒體狀態，不讀取密碼、不匯出 Cookie，只透過 localhost 與小言通信。",
+  "permissions": ["tabs", "scripting", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:8800/*", "<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "小言 AI Companion（已連線時會顯示）" },
+  "icons": {}
+}

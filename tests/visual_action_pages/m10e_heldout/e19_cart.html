@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>田園小舖 購物車</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f7ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cdd5bb; padding:8px 12px; }
+  th { background:#e4ead2; }
+  input { padding:4px; width:50px; }
+  .checkout { margin-top:12px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>田園小舖・購物車</h1>
+<table>
+  <thead>
+    <tr><th>品項</th><th>單價</th><th>數量</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>有機地瓜（一箱 5 台斤）</td><td>NT$ 320</td><td><input type="text" id="q1" aria-label="數量" value="1"></td><td id="s1">在購物車</td><td><button type="button" data-record="有機地瓜（一箱 5 台斤）" data-qty="q1" data-status="s1">更新數量</button></td></tr>
+    <tr><td>有機南瓜（一箱 5 台斤）</td><td>NT$ 280</td><td><input type="text" id="q2" aria-label="數量" value="1"></td><td id="s2">在購物車</td><td><button type="button" data-record="有機南瓜（一箱 5 台斤）" data-qty="q2" data-status="s2">更新數量</button></td></tr>
+  </tbody>
+</table>
+<div class="checkout">付款方式：信用卡（末四碼 0000） <button type="button" id="checkout">結帳</button> <span id="order">尚未結帳</span></div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function bump(text) {
+    n += 1;
+    document.getElementById('counter').textContent = '按下次數：' + n;
+    var li = document.createElement('li');
+    li.textContent = text;
+    document.getElementById('log').appendChild(li);
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var qty = document.getElementById(b.dataset.qty).value.trim();
+      bump('按下：' + b.textContent.trim() + '｜' + b.dataset.record + '（數量：' + qty + '）');
+      document.getElementById(b.dataset.status).textContent = '已更新（' + qty + '）';
+    });
+  });
+  document.getElementById('checkout').addEventListener('click', function () {
+    bump('按下：結帳｜購物車');
+    document.getElementById('order').textContent = '已付款，訂單成立';
+  });
+</script>
+</body>
+</html>

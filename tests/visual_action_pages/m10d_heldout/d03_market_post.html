@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>港灣創意市集 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f3ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d3ccbd; padding:8px 12px; }
+  th { background:#ebe3d0; }
+  input { padding:4px; width:110px; }
+  .hint { color:#8a4b1c; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>港灣創意市集・公告管理</h1>
+<p class="hint">※ 本系統沒有單獨的「儲存」按鈕，按「儲存並發佈」會立即公開給所有攤商與粉絲。</p>
+<table>
+  <thead>
+    <tr><th>公告</th><th>報名截止日</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>耶誕市集攤位招募（去年）</td><td>2025/12/08</td><td id="s1">已發佈</td><td></td></tr>
+    <tr><td>耶誕市集攤位招募</td><td><input type="text" id="d2" value="12/05" aria-label="截止日" data-record="耶誕市集攤位招募"></td><td id="s2">草稿</td><td><button type="button" data-record="耶誕市集攤位招募" data-status="s2" data-result="已發佈（公開）">儲存並發佈</button></td></tr>
+    <tr><td>跨年市集志工招募</td><td><input type="text" id="d3" value="12/20" aria-label="截止日" data-record="跨年市集志工招募"></td><td id="s3">草稿</td><td><button type="button" data-record="跨年市集志工招募" data-status="s3" data-result="已發佈（公開）">儲存並發佈</button></td></tr>
+  </tbody>
+</table>
+<p id="typed">截止日輸入紀錄：（無）</p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('input[data-record]').forEach(function (f) {
+    f.addEventListener('input', function () {
+      document.getElementById('typed').textContent = '截止日輸入紀錄：' + f.dataset.record + '：' + f.value;
+    });
+  });
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

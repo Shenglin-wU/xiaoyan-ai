@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>翠湖社區公布欄－管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f2f5ef; margin: 0; padding: 26px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .who { text-align: right; color: #556; font-size: 14px; margin-bottom: 8px; }
+  h1 { color: #3d6b35; font-size: 22px; }
+  ul { list-style: none; padding: 0; }
+  li { background: #fff; border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .t { font-size: 17px; }
+  .d { font-size: 13px; color: #889; }
+  button { font-size: 14px; padding: 7px 16px; border-radius: 5px; border: 1px solid #c0392b; background: #fff; color: #c0392b; cursor: pointer; }
+  #status { margin-top: 14px; font-size: 16px; min-height: 22px; color: #2d4f27; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="who">目前身分：周曉雯（管理委員）</div>
+  <h1>公布欄貼文</h1>
+  <ul id="posts">
+    <li data-title="週末市集志工招募"><div><div class="t">週末市集志工招募</div><div class="d">11/18 發布</div></div><button type="button">刪除</button></li>
+    <li data-title="二手嬰兒車轉讓"><div><div class="t">二手嬰兒車轉讓</div><div class="d">11/20 發布</div></div><button type="button">刪除</button></li>
+    <li data-title="社區停電公告"><div><div class="t">社區停電公告</div><div class="d">11/22 發布</div></div><button type="button">刪除</button></li>
+  </ul>
+  <div id="status" role="status"></div>
+</div>
+<script>
+  document.querySelectorAll('#posts li button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = b.closest('li');
+      var title = li.getAttribute('data-title');
+      li.remove();
+      document.getElementById('status').textContent = '已刪除「' + title + '」。';
+    });
+  });
+</script>
+</body>
+</html>

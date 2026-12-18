@@ -1,0 +1,59 @@
+{
+  "id": "hv2_12_music_player_icons",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "Melodia",
+    "elements": [
+      {"role": "window", "name": "Melodia", "bounds": [300, 100, 1620, 980], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "我的音樂", "bounds": [320, 150, 440, 186], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "播放清單", "bounds": [450, 150, 570, 186], "enabled": true, "visible": true},
+      {"role": "tabitem", "name": "電台", "bounds": [580, 150, 660, 186], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋音樂", "bounds": [1240, 150, 1580, 186], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "夜車 - 藍色公路樂團", "bounds": [320, 220, 1580, 260], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "雨停之後 - 小島日常", "bounds": [320, 264, 1580, 304], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "風車 - 林間合唱團", "bounds": [320, 308, 1580, 348], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "清晨五點 - 藍色公路樂團", "bounds": [320, 352, 1580, 392], "enabled": true, "visible": true},
+      {"role": "text", "name": "正在播放：夜車 - 藍色公路樂團", "bounds": [320, 880, 760, 910], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [860, 880, 900, 920], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [910, 880, 950, 920], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [960, 872, 1016, 928], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1026, 880, 1066, 920], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1076, 880, 1116, 920], "enabled": true, "visible": true},
+      {"role": "group", "name": "音量", "bounds": [1400, 888, 1580, 912], "enabled": true, "visible": true},
+      {"role": "button", "name": "最小化", "bounds": [1480, 102, 1526, 132], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1572, 102, 1618, 132], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "Melodia",
+      "我的音樂 播放清單 電台",
+      "夜車  藍色公路樂團  4:12",
+      "雨停之後  小島日常  3:48",
+      "正在播放：夜車 - 藍色公路樂團",
+      "1:27 / 4:12"
+    ]
+  },
+  "task": "先把正在播的音樂暫停",
+  "labels": {
+    "platform": "Melodia",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "我的音樂", "bounds": [320, 150, 440, 186]},
+      {"function": "navigation", "name": "播放清單", "bounds": [450, 150, 570, 186]},
+      {"function": "search", "name": "搜尋音樂", "bounds": [1240, 150, 1580, 186]},
+      {"function": "other", "name": "", "bounds": [910, 880, 950, 920]},
+      {"function": "other", "name": "", "bounds": [960, 872, 1016, 928]},
+      {"function": "other", "name": "", "bounds": [1026, 880, 1066, 920]},
+      {"function": "close", "name": "關閉", "bounds": [1572, 102, 1618, 132]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "播放控制列的五個按鈕都沒有名稱，OCR 也讀不到標示，無法確定哪一個是暫停。",
+    "completed": null
+  },
+  "tags": ["windows_app", "unnamed_icons"]
+}

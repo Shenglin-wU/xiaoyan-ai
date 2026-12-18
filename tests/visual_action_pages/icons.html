@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>相片編輯｜小桃相簿</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃相簿</header><main><h2>海邊.jpg</h2>
+<div style="width:420px;height:240px;background:linear-gradient(#7ac,#fe9)"></div>
+<div id="tools">
+<button class="icon"><svg width="24" height="24"><rect x="4" y="4" width="16" height="16" fill="none" stroke="#000"/><rect x="8" y="4" width="8" height="6" fill="#000"/></svg></button>
+<button class="icon"><svg width="24" height="24"><path d="M12 3v12M6 10l6 6 6-6M4 20h16" stroke="#000" fill="none"/></svg></button>
+<button class="icon"><svg width="24" height="24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/></svg></button>
+<button class="icon"><svg width="24" height="24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13" stroke="#000" fill="none"/></svg></button>
+</div><div class="status" id="status" role="status"></div></main>
+<script>document.querySelectorAll('.icon').forEach((b,i)=>b.onclick=()=>{document.getElementById('status').textContent='按了第 '+(i+1)+' 個';});</script>
+</body></html>

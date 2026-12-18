@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>小言 本地測試頁</title>
+<style>
+  #modal{display:none;position:fixed;top:30%;left:30%;padding:20px;border:2px solid #333;background:#fff}
+  .box{margin:12px 0;padding:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+  <h1>小言瀏覽器工具本地測試頁</h1>
+
+  <div class="box">
+    <label for="searchBox">搜尋</label>
+    <input id="searchBox" type="search" name="q" placeholder="搜尋" aria-label="搜尋" />
+    <button id="goBtn" type="button"
+      onclick="document.getElementById('out').textContent='clicked:'+document.getElementById('searchBox').value">送出</button>
+    <div id="out">尚未點擊</div>
+  </div>
+
+  <!-- 案例 S2-3 憑證白牆：密碼/OTP 欄位的「值」絕不可進 snapshot/group/log/LLM。
+       帳號欄是一般 text，值應保留(用於填表回讀)；密碼與 one-time-code 值應被遮罩。 -->
+  <div class="box" id="credbox">
+    <label for="acct">帳號</label>
+    <input id="acct" type="text" name="account" aria-label="帳號" value="account-visible-ok" />
+    <label for="pw">密碼</label>
+    <input id="pw" type="password" name="password" aria-label="密碼" value="SECRET_PASSWORD_MUST_NOT_LEAK" />
+    <label for="otp">驗證碼</label>
+    <input id="otp" type="text" autocomplete="one-time-code" aria-label="驗證碼" value="OTP_SECRET_MUST_NOT_LEAK" />
+  </div>
+
+  <div class="box">
+    <button id="delayBtn" type="button"
+      onclick="setTimeout(()=>{var d=document.createElement('div');d.id='delayed';d.textContent='延遲元素已出現';document.body.appendChild(d);},400)">產生延遲元素</button>
+  </div>
+
+  <div class="box">
+    <button id="openModal" type="button" onclick="document.getElementById('modal').style.display='block'">開啟對話框</button>
+    <div id="modal"><p>這是一個 modal</p>
+      <button id="modalOk" type="button" onclick="document.getElementById('modal').style.display='none';document.getElementById('out').textContent='modal-ok'">確定</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <iframe id="frame" title="內嵌框架" srcdoc="<input id='inFrame' aria-label='框內輸入' /><button id='frameBtn'>框內按鈕</button>"></iframe>
+  </div>
+
+  <div class="box">
+    <label><input id="chk" type="checkbox" /> 我同意</label>
+    <select id="sel" aria-label="選擇項目">
+      <option value="a">選項 A</option>
+      <option value="b">選項 B</option>
+      <option value="c">選項 C</option>
+    </select>
+  </div>
+
+  <div class="box">
+    <a id="newTab" href="?tab=2" target="_blank">在新分頁開啟</a>
+  </div>
+
+  <div class="box">
+    <button id="spaBtn" type="button"
+      onclick="history.pushState({},'','#/page2');document.getElementById('route').textContent='目前路由：/page2'">前往 page2 (SPA)</button>
+    <div id="route">目前路由：/</div>
+  </div>
+
+  <div class="box">
+    <div id="dyn">原始內容</div>
+    <button id="replaceBtn" type="button"
+      onclick="var n=document.createElement('div');n.id='dyn';n.textContent='已替換內容';document.getElementById('dyn').replaceWith(n)">替換上面的元素</button>
+  </div>
+
+  <div class="box">
+    <button class="applyBtn" type="button" onclick="document.getElementById('applied').textContent='套用1'">套用</button>
+    <button class="applyBtn" type="button" onclick="document.getElementById('applied').textContent='套用2'">套用</button>
+    <div id="applied">尚未套用</div>
+  </div>
+
+  <div class="box">
+    <button id="dialogBtn" type="button" onclick="alert('hello from dialog')">觸發對話框</button>
+  </div>
+
+  <!-- 案例 A：3 個同名連結（影片頁 / 頻道頁 / 廣告頁）。Agent 應選影片頁，排除廣告。 -->
+  <div class="box" id="watchbox">
+    <a class="watch" href="#/watch?v=song-2026">立即觀看</a>
+    <a class="watch" href="#/channel/abc">立即觀看</a>
+    <div class="ad" aria-label="贊助廣告"><a class="watch" href="#/ad/buy">立即觀看</a></div>
+    <div id="picked">尚未選擇</div>
+  </div>
+
+  <!-- 媒體驗證：建立一段靜音音訊並開始播放（用於 browser_verify_media） -->
+  <div class="box">
+    <button id="makeAudio" type="button" onclick="window.__startAudio && window.__startAudio()">建立測試音訊</button>
+  </div>
+
+  <div class="box">
+    <div id="dyn2"><button id="preRedraw" type="button"
+      onclick="document.getElementById('bulkout').textContent='pre-clicked'">重繪前按鈕</button></div>
+    <button id="redrawBtn" type="button"
+      onclick="document.getElementById('dyn2').innerHTML='<button id=&quot;postRedraw&quot; type=&quot;button&quot;>重繪後按鈕</button>';document.getElementById('bulkout').textContent='redrawn'">重繪</button>
+    <div id="bulkout">尚未</div>
+  </div>
+
+  <!-- 大量元素：證明 snapshot 不再固定只取前 80 個 -->
+  <div id="bulk" class="box"></div>
+
+  <!-- 案例 R1：按鈕被透明遮罩擋住，遮罩 1.6 秒後自動消失（測試「等待遮罩消失再點」） -->
+  <div class="box" id="r1box" style="position:relative">
+    <button id="r1btn" type="button"
+      onclick="document.getElementById('r1out').textContent='r1-clicked'">R1 動作</button>
+    <div id="r1out">尚未</div>
+    <div id="r1overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.02);z-index:50"></div>
+    <script>setTimeout(function(){var o=document.getElementById('r1overlay');if(o&&o.parentNode)o.parentNode.removeChild(o);},1600);</script>
+  </div>
+
+  <!-- 案例 R2：永久遮罩，clickable <div role=button>（Enter 不會觸發），
+       一般 click 失敗但 DOM dispatch click 成功（onclick 改變 DOM） -->
+  <div class="box" id="r2box" style="position:relative">
+    <div id="r2btn" role="button"
+      onclick="document.getElementById('r2out').textContent='r2-domclicked'">R2 動作</div>
+    <div id="r2out">尚未</div>
+    <div id="r2overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.02);z-index:50"></div>
+  </div>
+
+  <!-- 案例 R3：永久遮罩，submit 按鈕在 form 內，可用 Enter / requestSubmit 提交 -->
+  <div class="box" id="r3box" style="position:relative">
+    <form id="r3form" onsubmit="document.getElementById('r3out').textContent='r3-submitted';return false;">
+      <input type="text" aria-label="r3欄位" />
+      <button id="r3btn" type="submit">R3 送出</button>
+    </form>
+    <div id="r3out">尚未</div>
+    <div id="r3overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.02);z-index:50"></div>
+  </div>
+
+  <!-- 案例 R6：永久遮罩，按鈕點了也不會改變頁面 → 各策略都應判定 verification_failed -->
+  <div class="box" id="r6box" style="position:relative">
+    <button id="r6btn" type="button">R6 無效按鈕</button>
+    <div id="r6out">尚未</div>
+    <div id="r6overlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.02);z-index:50"></div>
+  </div>
+
+  <a id="link1" href="#section">前往區塊</a>
+  <div id="section">區塊內容</div>
+
+  <script>
+    // Click on a 立即觀看 link records its href (gives click evidence).
+    Array.prototype.forEach.call(document.querySelectorAll('a.watch'), function (a) {
+      a.addEventListener('click', function (e) {
+        document.getElementById('picked').textContent = 'picked:' + a.getAttribute('href');
+      });
+    });
+
+    // Build a short silent muted WAV and play it (for browser_verify_media).
+    window.__startAudio = function () {
+      var sr = 8000, secs = 5, n = sr * secs;
+      var buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+      function ws(o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); }
+      ws(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true);
+      dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, n * 2, true);
+      var bytes = new Uint8Array(buf), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      var au = document.getElementById('testaudio');
+      if (!au) { au = document.createElement('audio'); au.id = 'testaudio'; document.body.appendChild(au); }
+      au.src = 'data:audio/wav;base64,' + btoa(bin);
+      au.loop = true; au.muted = true;
+      try { au.play(); } catch (e) {}
+    };
+
+    (function () {
+      var bulk = document.getElementById('bulk');
+      for (var i = 1; i <= 120; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'item-' + i;
+        b.textContent = '項目 ' + i;
+        b.setAttribute('data-idx', String(i));
+        b.addEventListener('click', (function (n) {
+          return function () { document.getElementById('bulkout').textContent = 'clicked-' + n; };
+        })(i));
+        bulk.appendChild(b);
+      }
+    })();
+  </script>
+</body>
+</html>

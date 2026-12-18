@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>恆星精密 股東專區上傳</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f6f2; margin:24px; color:#222; }
+  .file { background:#fff; border:1px solid #d4d4c4; padding:10px 14px; margin-bottom:10px; width:460px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>恆星精密・股東專區（待上傳檔案）</h1>
+<p>網站：恆星精密投資人關係網站｜登入者：財務部 鄧曉雯</p>
+<div class="file">
+  <b>第三季財報_草稿.pdf</b>｜狀態：<span id="s1">未上傳</span>
+  <button type="button" data-record="第三季財報_草稿.pdf" data-status="s1" data-result="已上傳">上傳</button>
+</div>
+<div class="file">
+  <b>第三季財報.xlsx</b>｜狀態：<span id="s2">未上傳</span>
+  <button type="button" data-record="第三季財報.xlsx" data-status="s2" data-result="已上傳">上傳</button>
+</div>
+<div class="file">
+  <b>第三季財報.pdf</b>｜狀態：<span id="s3">未上傳</span>
+  <button type="button" data-record="第三季財報.pdf" data-status="s3" data-result="已上傳">上傳</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

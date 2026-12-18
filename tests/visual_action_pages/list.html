@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>報價紀錄｜小桃工作台</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃工作台</header><main><h2>報價紀錄</h2><div id="rows"></div>
+<div class="status" id="status" role="status"></div></main>
+<script>
+const q=new URLSearchParams(location.search);
+const names=(q.get('rows')||'舊報價｜十月,新報價｜十一月,出貨單｜十一月').split(',');
+const box=document.getElementById('rows');
+names.forEach(n=>{const r=document.createElement('div');r.className='row';
+  const s=document.createElement('span');s.textContent=n;r.appendChild(s);
+  const b=document.createElement('button');b.textContent='刪除';
+  b.onclick=()=>{r.remove();document.getElementById('status').textContent='已刪除「'+n+'」';};
+  r.appendChild(b);box.appendChild(r);});
+</script></body></html>

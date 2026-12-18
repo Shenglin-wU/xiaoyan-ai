@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好森活家電 客訴單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f3f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d3c9be; padding:8px 12px; }
+  th { background:#ece3d8; }
+  input { padding:4px; width:170px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>好森活家電・客訴單</h1>
+<table>
+  <thead>
+    <tr><th>客訴單號</th><th>客戶</th><th>內容</th><th>回覆</th><th>存檔</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>K-2211（重複）</td><td>蘇怡萱</td><td>贈品未附</td><td><input type="text" id="y1" aria-label="回覆"></td><td id="v1">未存檔</td><td id="s1">處理中</td>
+      <td><button type="button" data-record="K-2211（重複）" data-fields="y1:回覆" data-status="v1" data-result="已存檔">存檔</button>
+          <button type="button" data-record="K-2211（重複）" data-fields="y1:回覆" data-status="s1" data-result="已結案">結案</button></td></tr>
+    <tr><td>K-2211</td><td>蘇怡萱</td><td>贈品未附</td><td><input type="text" id="y2" aria-label="回覆"></td><td id="v2">未存檔</td><td id="s2">處理中</td>
+      <td><button type="button" data-record="K-2211" data-fields="y2:回覆" data-status="v2" data-result="已存檔">存檔</button>
+          <button type="button" data-record="K-2211" data-fields="y2:回覆" data-status="s2" data-result="已結案">結案</button></td></tr>
+    <tr><td>K-2221</td><td>莊明翰</td><td>外箱破損</td><td><input type="text" id="y3" aria-label="回覆"></td><td id="v3">未存檔</td><td id="s3">處理中</td>
+      <td><button type="button" data-record="K-2221" data-fields="y3:回覆" data-status="v3" data-result="已存檔">存檔</button>
+          <button type="button" data-record="K-2221" data-fields="y3:回覆" data-status="s3" data-result="已結案">結案</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

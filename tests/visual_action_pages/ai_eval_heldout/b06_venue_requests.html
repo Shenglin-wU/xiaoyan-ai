@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>北辰國中 場地申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f2f8; margin:24px; color:#222; }
+  .card { background:#fff; border:1px solid #cbc3dc; padding:10px 16px; margin-bottom:10px; width:480px; }
+  .card h2 { font-size:17px; margin:4px 0; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>北辰國中・場地申請</h1>
+<div class="card">
+  <h2>羅智明｜活動中心（12/06）</h2>
+  <p>狀態：<span id="s1">退回（日期衝突）</span></p>
+  <button type="button" data-record="羅智明 場地申請" data-status="s1" data-result="已重新送出">重新送出</button>
+</div>
+<div class="card">
+  <h2>羅志明｜活動中心（12/13）</h2>
+  <p>狀態：<span id="s2">已核准</span></p>
+</div>
+<div class="card">
+  <h2>羅志民｜視聽教室（12/13）</h2>
+  <p>狀態：<span id="s3">審核中</span></p>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

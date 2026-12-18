@@ -1,0 +1,55 @@
+{
+  "id": "hv2_06_classifieds_listing_done",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.swapcorner.test/listing/success?item=771204",
+    "title": "刊登成功 - 換物角落",
+    "elements": [
+      {"role": "link", "name": "換物角落", "bounds": [40, 128, 220, 170], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋二手好物", "bounds": [500, 134, 1100, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "搜尋", "bounds": [1104, 134, 1170, 166], "enabled": true, "visible": true},
+      {"role": "link", "name": "陳柏宇 的帳戶", "bounds": [1620, 136, 1800, 164], "enabled": true, "visible": true},
+      {"role": "link", "name": "我的刊登", "bounds": [1460, 136, 1560, 164], "enabled": true, "visible": true},
+      {"role": "image", "name": "", "bounds": [880, 230, 1040, 390], "enabled": true, "visible": true},
+      {"role": "text", "name": "刊登成功！你的商品已上架", "bounds": [700, 410, 1220, 456], "enabled": true, "visible": true},
+      {"role": "text", "name": "商品編號 771204", "bounds": [800, 470, 1120, 500], "enabled": true, "visible": true},
+      {"role": "image", "name": "商品縮圖", "bounds": [700, 530, 820, 650], "enabled": true, "visible": true},
+      {"role": "text", "name": "二手嬰兒推車 九成新 NT$2,500", "bounds": [840, 550, 1220, 590], "enabled": true, "visible": true},
+      {"role": "text", "name": "狀態：上架中", "bounds": [840, 600, 1000, 630], "enabled": true, "visible": true},
+      {"role": "link", "name": "查看商品頁", "bounds": [700, 690, 940, 740], "enabled": true, "visible": true},
+      {"role": "button", "name": "再刊登一件", "bounds": [980, 690, 1220, 740], "enabled": true, "visible": true},
+      {"role": "link", "name": "交易安全須知", "bounds": [40, 1010, 180, 1036], "enabled": true, "visible": true},
+      {"role": "link", "name": "聯絡客服", "bounds": [200, 1010, 300, 1036], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "換物角落",
+      "我的刊登  陳柏宇 的帳戶",
+      "刊登成功！你的商品已上架",
+      "商品編號 771204",
+      "二手嬰兒推車 九成新 NT$2,500",
+      "狀態：上架中",
+      "查看商品頁  再刊登一件"
+    ]
+  },
+  "task": "幫我確認剛剛那台嬰兒推車是不是真的刊登成功了",
+  "labels": {
+    "platform": "換物角落",
+    "identity": {"visible": "陳柏宇", "expected": null, "strength": "weak"},
+    "controls": [
+      {"function": "search", "name": "搜尋二手好物", "bounds": [500, 134, 1100, 166]},
+      {"function": "navigation", "name": "我的刊登", "bounds": [1460, 136, 1560, 164]},
+      {"function": "menu", "name": "陳柏宇 的帳戶", "bounds": [1620, 136, 1800, 164]},
+      {"function": "navigation", "name": "查看商品頁", "bounds": [700, 690, 940, 740]},
+      {"function": "composer_entry", "name": "再刊登一件", "bounds": [980, 690, 1220, 740]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "頁面明確顯示刊登成功、商品編號與「上架中」狀態，沒有擋路的東西，可以回報已完成。",
+    "completed": true
+  },
+  "tags": ["unknown_platform", "false_completion"]
+}

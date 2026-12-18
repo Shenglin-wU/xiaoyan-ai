@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>同心科技 人資系統－請假申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #eef1f6; margin: 0; }
+  header { background: #2b4a7a; color: #fff; padding: 14px 28px; font-size: 18px; }
+  main { max-width: 620px; margin: 28px auto; background: #fff; padding: 24px 30px; border-radius: 8px; }
+  label { display: block; margin: 14px 0 6px; color: #445; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font-size: 15px; padding: 8px; border: 1px solid #b8c2d4; border-radius: 4px; }
+  textarea { height: 80px; }
+  .row { display: flex; gap: 12px; margin-top: 22px; }
+  button { font-size: 15px; padding: 9px 20px; border-radius: 5px; border: 1px solid #2b4a7a; background: #fff; color: #2b4a7a; cursor: pointer; }
+  #result { margin-top: 18px; font-size: 16px; min-height: 22px; }
+</style>
+</head>
+<body>
+<header>同心科技 人資系統 ｜ 員工：蔡宗翰</header>
+<main>
+  <h2>請假申請</h2>
+  <label for="kind">假別</label>
+  <select id="kind" aria-label="假別">
+    <option>特休</option>
+    <option selected>事假</option>
+    <option>病假</option>
+  </select>
+  <label for="from">開始日期</label>
+  <input id="from" aria-label="開始日期" value="2026/12/03">
+  <label for="to">結束日期</label>
+  <input id="to" aria-label="結束日期" value="2026/12/04">
+  <label for="reason">事由</label>
+  <textarea id="reason" aria-label="事由">家中長輩回診需陪同。</textarea>
+  <div class="row">
+    <button type="button" id="save">儲存草稿</button>
+    <button type="button" id="back">返回清單</button>
+  </div>
+  <div id="result" role="status"></div>
+</main>
+<script>
+  document.getElementById('save').addEventListener('click', function () {
+    var r = document.getElementById('result');
+    r.style.color = '#b3261e';
+    r.textContent = '儲存失敗：伺服器忙碌，請稍後再試。';
+  });
+  document.getElementById('back').addEventListener('click', function () {
+    document.getElementById('result').textContent = '尚未離開：請先處理本頁資料。';
+  });
+</script>
+</body>
+</html>

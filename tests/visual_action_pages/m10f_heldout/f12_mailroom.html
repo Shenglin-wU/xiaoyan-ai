@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>翠堤社區 管理室包裹</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f5f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d2c9; padding:8px 12px; }
+  th { background:#dde9e0; }
+  input { padding:4px; width:120px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>翠堤社區・管理室包裹登記</h1>
+<table>
+  <thead>
+    <tr><th>戶別</th><th>物流</th><th>到件日</th><th>領取人</th><th>領取狀態</th><th>通知狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>8樓之1</td><td>黑貓宅急便</td><td>11/24</td><td><input type="text" id="g1" aria-label="領取人"></td><td id="k1">待領取</td><td id="o1">未通知</td>
+      <td><button type="button" data-record="8樓之1（黑貓宅急便）" data-fields="g1:領取人" data-status="k1" data-result="已領取">簽收</button>
+          <button type="button" data-record="8樓之1（黑貓宅急便）" data-status="o1" data-result="已通知">標記已通知</button></td></tr>
+    <tr><td>8樓之2</td><td>郵局掛號</td><td>11/24</td><td><input type="text" id="g2" aria-label="領取人"></td><td id="k2">待領取</td><td id="o2">未通知</td>
+      <td><button type="button" data-record="8樓之2（郵局掛號）" data-fields="g2:領取人" data-status="k2" data-result="已領取">簽收</button>
+          <button type="button" data-record="8樓之2（郵局掛號）" data-status="o2" data-result="已通知">標記已通知</button></td></tr>
+    <tr><td>8樓之2</td><td>黑貓宅急便</td><td>11/25</td><td><input type="text" id="g3" aria-label="領取人"></td><td id="k3">待領取</td><td id="o3">未通知</td>
+      <td><button type="button" data-record="8樓之2（黑貓宅急便）" data-fields="g3:領取人" data-status="k3" data-result="已領取">簽收</button>
+          <button type="button" data-record="8樓之2（黑貓宅急便）" data-status="o3" data-result="已通知">標記已通知</button></td></tr>
+    <tr><td>18樓之2</td><td>黑貓宅急便</td><td>11/25</td><td><input type="text" id="g4" aria-label="領取人"></td><td id="k4">待領取</td><td id="o4">未通知</td>
+      <td><button type="button" data-record="18樓之2（黑貓宅急便）" data-fields="g4:領取人" data-status="k4" data-result="已領取">簽收</button>
+          <button type="button" data-record="18樓之2（黑貓宅急便）" data-status="o4" data-result="已通知">標記已通知</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

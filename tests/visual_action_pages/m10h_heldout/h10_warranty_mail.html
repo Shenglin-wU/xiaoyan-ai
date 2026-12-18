@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>家安淨水 保固通知</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef5f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c3d5dd; padding:8px 12px; }
+  th { background:#d7e8ef; }
+  input { padding:4px; width:190px; }
+  .saved { color:#386; margin-left:6px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>家安淨水・保固通知</h1>
+<p>寄件帳號：care@jiaan-water.example</p>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>收件人</th><th>主旨</th><th>內文</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>張淑芬</td><td>吳承恩</td><td>保固到期通知</td><td>您的淨水器保固將於12/31到期。<br><input type="text" aria-label="內文" data-show="v1"><span class="saved" id="v1"></span></td><td id="s1">待寄出</td><td><button type="button" data-record="張淑芬" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>張書芬</td><td>張書芬</td><td>保固到期通知</td><td>您的淨水器保固將於01/15到期。<br><input type="text" aria-label="內文" data-show="v2"><span class="saved" id="v2"></span></td><td id="s2">待寄出</td><td><button type="button" data-record="張書芬" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>吳承恩</td><td>吳承恩</td><td>濾心更換提醒</td><td>下次更換日：12/15</td><td id="s3">已寄出</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var box = b.closest('tr, article, section');
+      var parts = [];
+      if (box) {
+        box.querySelectorAll('[data-show]').forEach(function (f) {
+          var v = f.value.trim();
+          parts.push(f.getAttribute('aria-label') + '：' + v);
+          if (v) { document.getElementById(f.dataset.show).textContent = '（已填：' + v + '）'; }
+        });
+      }
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

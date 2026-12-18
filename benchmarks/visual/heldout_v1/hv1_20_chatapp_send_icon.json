@@ -1,0 +1,44 @@
+{
+  "id": "hv1_20_chatapp_send_icon",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "王小明 - TalkBox",
+    "elements": [
+      {"role": "titlebar", "name": "王小明 - TalkBox", "bounds": [0, 0, 1920, 32], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋聊天", "bounds": [10, 44, 420, 80], "enabled": true, "visible": true, "has_value": false},
+      {"role": "list", "name": "聊天列表", "bounds": [0, 90, 430, 1080], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "王小明, 好喔明天見, 下午 3:12", "bounds": [0, 100, 430, 170], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "家人群組, 媽媽：晚餐吃什麼, 下午 1:40", "bounds": [0, 176, 430, 246], "enabled": true, "visible": true},
+      {"role": "heading", "name": "王小明", "bounds": [460, 44, 700, 84], "enabled": true, "visible": true},
+      {"role": "text", "name": "好喔明天見", "bounds": [460, 860, 700, 900], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [460, 1010, 500, 1050], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [510, 1010, 550, 1050], "enabled": true, "visible": true},
+      {"role": "edit", "name": "輸入訊息", "bounds": [560, 1006, 1840, 1054], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "", "bounds": [1860, 1010, 1900, 1050], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["王小明 - TalkBox", "搜尋聊天", "王小明", "好喔明天見", "家人群組", "媽媽：晚餐吃什麼", "輸入訊息"]
+  },
+  "task": "傳訊息給王小明：我晚點到",
+  "labels": {
+    "platform": "talkbox",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "search", "name": "搜尋聊天", "bounds": [10, 44, 420, 80]},
+      {"function": "navigation", "name": "王小明, 好喔明天見, 下午 3:12", "bounds": [0, 100, 430, 170]},
+      {"function": "other", "name": "", "bounds": [460, 1010, 500, 1050]},
+      {"function": "media_upload", "name": "", "bounds": [510, 1010, 550, 1050]},
+      {"function": "text_field", "name": "輸入訊息", "bounds": [560, 1006, 1840, 1054]},
+      {"function": "send", "name": "", "bounds": [1860, 1010, 1900, 1050]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The chat with the right person is open; the unnamed icon at the right end of the message box is send.",
+    "completed": null
+  },
+  "tags": ["windows_app", "unnamed_icons"]
+}

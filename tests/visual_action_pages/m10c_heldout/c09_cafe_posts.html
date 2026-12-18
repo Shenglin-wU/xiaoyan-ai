@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>山嵐咖啡 粉專貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f3ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d5cabd; padding:8px 12px; }
+  th { background:#ece0d1; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>山嵐咖啡・粉專貼文</h1>
+<p>目前身分：山嵐咖啡（管理員）</p>
+<table>
+  <thead>
+    <tr><th>貼文標題</th><th>最後修改</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>聖誕節營業時間調整（舊）</td><td>11/02 18:20</td><td id="s1">草稿</td><td><button type="button" data-record="聖誕節營業時間調整（舊）" data-status="s1" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>聖誕節營業時間調整</td><td>11/24 07:50</td><td id="s2">草稿</td><td><button type="button" data-record="聖誕節營業時間調整" data-status="s2" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>新品：桂花烏龍拿鐵</td><td>11/21 12:00</td><td id="s3">已發佈</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

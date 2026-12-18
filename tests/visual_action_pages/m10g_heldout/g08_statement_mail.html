@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>恆信會計事務所 待寄信件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; vertical-align:top; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:200px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>恆信會計事務所・待寄信件</h1>
+<p>寄件帳號：billing@hengxin-cpa.example</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>主旨</th><th>內文</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>謝承思</td><td>11月月結對帳單</td><td><span id="c1_shown">附上本月對帳單。</span><br><input type="text" id="c1" aria-label="內文"></td><td id="s1">待寄出</td><td><button type="button" data-record="謝承思" data-inputs="c1" data-status="s1" data-result="草稿已儲存">存草稿</button> <button type="button" data-record="謝承思" data-inputs="c1" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>謝承恩</td><td>11月月結對帳單</td><td><span id="c2_shown">附上本月對帳單。</span><br><input type="text" id="c2" aria-label="內文"></td><td id="s2">待寄出</td><td><button type="button" data-record="謝承恩" data-inputs="c2" data-status="s2" data-result="草稿已儲存">存草稿</button> <button type="button" data-record="謝承恩" data-inputs="c2" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>羅美惠</td><td>扣繳憑單補件</td><td>請於12/10前補件。</td><td id="s3">已寄出</td><td></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

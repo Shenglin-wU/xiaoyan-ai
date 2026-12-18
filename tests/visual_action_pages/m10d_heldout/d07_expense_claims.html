@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晴川設計 簽核中心</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f5f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d0d6; padding:8px 12px; }
+  th { background:#e2e7ec; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晴川設計・簽核中心</h1>
+<p>簽核人：財務部 簡志遠</p>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>月份</th><th>文件</th><th>金額</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>陳怡君</td><td>十一月</td><td>請款單</td><td>NT$6,420</td><td id="s1">待核准</td><td><button type="button" data-record="陳怡君（十一月・請款單）" data-status="s1" data-result="已核准">核准</button></td></tr>
+    <tr><td>陳怡君</td><td>十二月</td><td>差旅單</td><td>NT$3,180</td><td id="s2">待核准</td><td><button type="button" data-record="陳怡君（十二月・差旅單）" data-status="s2" data-result="已核准">核准</button></td></tr>
+    <tr><td>林志豪</td><td>十二月</td><td>請款單</td><td>NT$12,900</td><td id="s3">待核准</td><td><button type="button" data-record="林志豪（十二月・請款單）" data-status="s3" data-result="已核准">核准</button></td></tr>
+    <tr><td>陳怡均</td><td>十二月</td><td>請款單</td><td>NT$2,050</td><td id="s4">待核准</td><td><button type="button" data-record="陳怡均（十二月・請款單）" data-status="s4" data-result="已核准">核准</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

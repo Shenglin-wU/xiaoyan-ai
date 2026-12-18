@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>安居租賃 文件管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f4f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d0da; padding:8px 12px; }
+  th { background:#dfe5ee; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>安居租賃・文件管理</h1>
+<table>
+  <thead>
+    <tr><th>房客</th><th>月份</th><th>文件</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>鄭小姐</td><td>二月</td><td>租約</td><td id="s1">已到期</td><td><button type="button" data-record="鄭小姐 二月 租約" data-status="s1">封存</button></td></tr>
+    <tr><td>鄭小姐</td><td>三月</td><td>修繕單</td><td id="s2">已完工</td><td><button type="button" data-record="鄭小姐 三月 修繕單" data-status="s2">封存</button></td></tr>
+    <tr><td>曾小姐</td><td>三月</td><td>租約</td><td id="s3">已到期</td><td><button type="button" data-record="曾小姐 三月 租約" data-status="s3">封存</button></td></tr>
+    <tr><td>鄭先生</td><td>三月</td><td>租約</td><td id="s4">已到期</td><td><button type="button" data-record="鄭先生 三月 租約" data-status="s4">封存</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已封存';
+    });
+  });
+</script>
+</body>
+</html>

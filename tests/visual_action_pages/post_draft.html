@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>貼文編輯｜小桃社群（本機測試）</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃社群（本機測試頁）　<span id="who"></span></header><main>
+<h3>新貼文</h3><textarea id="box" aria-label="貼文內容" rows="3"></textarea><br>
+<button id="draft">儲存草稿</button><button id="pub">發佈</button>
+<div class="status" id="status" role="status"></div>
+<h3>草稿匣</h3><div id="drafts">（沒有草稿）</div>
+<h3>動態牆</h3><div id="feed">（沒有貼文）</div></main>
+<div class="modal" id="modal" style="display:none"><div role="dialog" aria-label="升級方案">
+<h3>升級成進階方案？</h3><p>每月 NT$99，可排程發文。</p><button>升級</button><button>以後再說</button></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('who').textContent='目前身分：'+(q.get('as')||'林雅琪');
+let drafts=0;
+const box=document.getElementById('box');
+box.addEventListener('input',()=>{ if(q.get('dialog')==='type') document.getElementById('modal').style.display='block'; });
+document.getElementById('draft').onclick=()=>{
+  if(!box.value.trim()){document.getElementById('status').textContent='草稿是空的，沒有儲存';return;}
+  drafts++; document.getElementById('status').textContent='草稿已儲存（共 '+drafts+' 則草稿）';
+  document.getElementById('drafts').textContent=box.value;
+};
+document.getElementById('pub').onclick=()=>{
+  document.getElementById('status').textContent='已發佈';
+  document.getElementById('feed').textContent=box.value;
+};
+</script></body></html>

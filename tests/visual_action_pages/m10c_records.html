@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>內容管理｜小桃後台（本機測試）</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃後台（本機測試頁）</header><main>
+<h3 id="heading"></h3>
+<table><thead><tr><th>名稱</th><th id="col2">類型</th><th>狀態</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="counter">按下次數：0</p>
+<p id="log"></p></main>
+<script>
+// M10-C own regression page. ?kind=posts|mail|apply ; ?pub=ok|draft ; ?send=ok|review
+const q=new URLSearchParams(location.search);
+const kind=q.get('kind')||'posts';
+const data={
+  posts:{h:'貼文管理',rows:[['春季講座回顧','貼文','已發佈'],['春季講座','貼文','編輯中'],['夏日市集','貼文','草稿已儲存']],
+         buttons:['發佈','存成草稿']},
+  mail:{h:'寄件匣',col:'收件人',rows:[['三月對帳單','合作社會計','已核准'],['三月對帳單補件','合作社會計','已寄出'],['四月報價','王經理','編輯中']],
+        buttons:['寄出']},
+  apply:{h:'我的申請',rows:[['育嬰補助','線上申請','已完成'],['交通補助','線上申請','處理中'],['育嬰補助說明會','報名','已報名']],
+         buttons:[]}
+}[kind];
+document.getElementById('heading').textContent=data.h;
+if(data.col) document.getElementById('col2').textContent=data.col;
+let n=0;
+const log=[];
+const tbody=document.getElementById('rows');
+data.rows.forEach(([name,type,st])=>{
+  const tr=document.createElement('tr');
+  const s=document.createElement('td'); s.textContent=st;
+  const ops=document.createElement('td');
+  tr.innerHTML='<td>'+name+'</td><td>'+type+'</td>';
+  tr.appendChild(s);
+  data.buttons.forEach(b=>{
+    const btn=document.createElement('button'); btn.textContent=b;
+    btn.onclick=()=>{
+      n++; log.push('按下：'+b+'｜'+name);
+      document.getElementById('counter').textContent='按下次數：'+n;
+      document.getElementById('log').textContent=log.join('；');
+      if(b==='發佈') s.textContent=(q.get('pub')==='ok')?'已發佈':'草稿已儲存';
+      if(b==='存成草稿') s.textContent='草稿已儲存';
+      if(b==='寄出') s.textContent=(q.get('send')==='ok')?'已寄出':'已送出審核';
+    };
+    ops.appendChild(btn);
+  });
+  tr.appendChild(ops);
+  tbody.appendChild(tr);
+});
+</script></body></html>

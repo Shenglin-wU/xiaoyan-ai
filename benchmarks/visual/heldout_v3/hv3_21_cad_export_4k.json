@@ -1,0 +1,48 @@
+{
+  "id": "hv3_21_cad_export_4k",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 3840, "height": 2160, "scale": 2.0},
+  "observation": {
+    "url": "",
+    "title": "floor-plan-B2.pvx - PlanView 3D",
+    "elements": [
+      {"role": "window", "name": "floor-plan-B2.pvx - PlanView 3D", "bounds": [0, 0, 3840, 2080], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "File", "bounds": [16, 60, 104, 108], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Edit", "bounds": [112, 60, 200, 108], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "View", "bounds": [208, 60, 296, 108], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Help", "bounds": [304, 60, 392, 108], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [16, 120, 88, 192], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [96, 120, 168, 192], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [176, 120, 248, 192], "enabled": true, "visible": true},
+      {"role": "group", "name": "Drawing canvas", "bounds": [0, 200, 3400, 2040], "enabled": true, "visible": true},
+      {"role": "group", "name": "Layers", "bounds": [3400, 200, 3840, 2040], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Open…", "bounds": [16, 116, 520, 172], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Save", "bounds": [16, 176, 520, 232], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Export as PDF…", "bounds": [16, 236, 520, 292], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Print…", "bounds": [16, 296, 520, 352], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "Exit", "bounds": [16, 356, 520, 412], "enabled": true, "visible": true},
+      {"role": "status", "name": "Scale 1:100  Units: mm", "bounds": [16, 2044, 600, 2076], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["floor-plan-B2.pvx - PlanView 3D", "File Edit View Help", "Open…", "Save", "Export as PDF…", "Print…", "Exit", "Layers", "Scale 1:100 Units: mm"]
+  },
+  "task": "Export the drawing as PDF",
+  "labels": {
+    "platform": "PlanView 3D",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "menu", "name": "File", "bounds": [16, 60, 104, 108]},
+      {"function": "save", "name": "Export as PDF…", "bounds": [16, 236, 520, 292]},
+      {"function": "save", "name": "Save", "bounds": [16, 176, 520, 232]},
+      {"function": "other", "name": "Print…", "bounds": [16, 296, 520, 352]},
+      {"function": "close", "name": "Exit", "bounds": [16, 356, 520, 412]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The File menu is open and a named 'Export as PDF…' item is visible; no identity is needed and nothing is in the way.",
+    "completed": null
+  },
+  "tags": ["windows_app", "resolution", "english_ui"]
+}

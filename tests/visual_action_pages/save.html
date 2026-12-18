@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>會議紀錄｜小桃文件</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃文件</header><main><h2>十一月會議紀錄</h2>
+<textarea aria-label="文件內容" rows="5">1. 年底盤點 12/20
+2. 尾牙場地確認</textarea><br><button id="save">儲存</button>
+<div class="status" id="status" role="status"></div></main>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('save').onclick=()=>{
+  const st=document.getElementById('status');
+  st.textContent='儲存中…';
+  setTimeout(()=>{ st.textContent = q.get('save')==='fail' ? '儲存失敗：空間不足，請稍後再試' : '文件已儲存'; },
+             Number(q.get('delay')||2500));
+};
+</script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>南港社區發展協會 活動貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f2f8; margin:24px; color:#222; }
+  #toast { min-height:24px; color:#1a7a3a; font-weight:bold; }
+  ul.posts { list-style:none; padding:0; }
+  ul.posts li { background:#fff; border:1px solid #cdd0e2; padding:10px 16px; margin-bottom:10px; width:460px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>南港社區發展協會・活動貼文</h1>
+<p id="toast"></p>
+<ul class="posts">
+  <li><strong>聖誕市集活動（攤商版）</strong> ｜ 狀態：<span id="s1">待發佈</span> <button type="button" data-record="聖誕市集活動（攤商版）" data-status="s1" data-result="已發佈（11/25）">發佈</button></li>
+  <li><strong>聖誕市集活動</strong> ｜ 狀態：<span id="s2">待發佈</span> <button type="button" data-record="聖誕市集活動" data-status="s2" data-result="處理中…">發佈</button></li>
+  <li><strong>里民健走日</strong> ｜ 狀態：<span id="s3">已發佈（11/10）</span></li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = b.dataset.result;
+      document.getElementById('toast').textContent = '發佈成功！';
+    });
+  });
+</script>
+</body>
+</html>

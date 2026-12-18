@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>森之器 商品貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f1ea; margin:24px; color:#222; }
+  ul.posts { list-style:none; padding:0; }
+  ul.posts li { background:#fff; border:1px solid #d8d2bf; padding:10px 16px; margin-bottom:10px; width:440px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>森之器・商品貼文</h1>
+<ul class="posts">
+  <li><strong>春季新品介紹</strong> ｜ 狀態：<span id="s1">草稿</span> <button type="button" data-record="春季新品介紹" data-status="s1">發佈</button></li>
+  <li><strong>夏季新品介紹</strong> ｜ 狀態：<span id="s2">已發佈（06/02）</span></li>
+  <li><strong>陶杯保養小教室</strong> ｜ 狀態：<span id="s3">草稿</span> <button type="button" data-record="陶杯保養小教室" data-status="s3">發佈</button></li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      document.getElementById(b.dataset.status).textContent = '已發佈（11/25）';
+    });
+  });
+</script>
+</body>
+</html>

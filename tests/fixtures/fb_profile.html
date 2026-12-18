@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>本人個人頁（測試）</title></head>
+<body>
+  <h1>我的個人檔案</h1>
+  <nav>動態時報 關於 朋友 相片</nav>
+
+  <!-- 本人原創貼文 1（一般，FB 用 dir=auto 渲染貼文本文） -->
+  <div role="article">
+    <header>小言測試帳號 · 3 小時</header>
+    <div dir="auto">今天去吃了拉麵，湯頭超讚 😋 天氣好就該出門走走 #美食 #日常</div>
+  </div>
+
+  <!-- 本人原創貼文 2（一般） -->
+  <div role="article">
+    <header>小言測試帳號 · 昨天</header>
+    <div dir="auto">剛追完一部劇，整個人被結局震到。大家有沒有推薦的片單嗎？求個分享！</div>
+  </div>
+
+  <!-- 本人原創貼文 3（截斷，含「查看更多」，但唯讀不可點開） -->
+  <div role="article">
+    <header>小言測試帳號 · 2 天</header>
+    <div dir="auto">這週工作心得有點長，分點記一下：第一，專注比加班重要；第二，工具要對 …… 查看更多</div>
+  </div>
+
+  <!-- 轉貼他人貼文：外層含「分享了」表頭 + dir=auto 原文 → 應排除 -->
+  <div role="article">
+    <header>小言測試帳號 分享了一則貼文</header>
+    <div dir="auto">覺得這篇文章講得很好，整理得很完整，推給大家一起看看學習一下</div>
+    <div role="article">
+      <header>某新聞媒體 · 5 天</header>
+      <div dir="auto">【別人的原文】這是其他作者寫的內容，小言絕不可以拿去學風格參考。</div>
+    </div>
+  </div>
+
+</body>
+</html>

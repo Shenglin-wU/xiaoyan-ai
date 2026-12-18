@@ -1,0 +1,51 @@
+{
+  "id": "hv1_04_webmail_send_icon",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://mail.yunyou.test/compose/draft-2207",
+    "title": "撰寫郵件 - 雲郵",
+    "elements": [
+      {"role": "link", "name": "雲郵", "bounds": [24, 14, 140, 58], "enabled": true, "visible": true},
+      {"role": "button", "name": "撰寫", "bounds": [24, 90, 180, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "收件匣 (3)", "bounds": [24, 160, 220, 192], "enabled": true, "visible": true},
+      {"role": "link", "name": "草稿", "bounds": [24, 200, 220, 232], "enabled": true, "visible": true},
+      {"role": "link", "name": "寄件備份", "bounds": [24, 240, 220, 272], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋郵件", "bounds": [400, 18, 1100, 56], "enabled": true, "visible": true, "has_value": false},
+      {"role": "dialog", "name": "新郵件", "bounds": [1300, 380, 1900, 1040], "enabled": true, "visible": true},
+      {"role": "text", "name": "寄件者：王大文", "bounds": [1320, 430, 1600, 456], "enabled": true, "visible": true},
+      {"role": "edit", "name": "收件者", "bounds": [1320, 466, 1880, 496], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "主旨", "bounds": [1320, 504, 1880, 534], "enabled": true, "visible": true, "has_value": true},
+      {"role": "edit", "name": "郵件內容", "bounds": [1320, 544, 1880, 960], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "", "bounds": [1500, 980, 1536, 1016], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1780, 980, 1820, 1016], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1840, 980, 1876, 1016], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1860, 390, 1890, 420], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["雲郵", "撰寫", "收件匣 (3)", "草稿", "寄件備份", "搜尋郵件", "新郵件", "寄件者：王大文", "收件者", "主旨：下週會議時間", "各位好，下週會議改到週三下午兩點。"]
+  },
+  "task": "以王大文的帳號寄出這封已寫好的郵件",
+  "labels": {
+    "platform": "雲郵",
+    "identity": {"visible": "王大文", "expected": "王大文", "strength": "strong"},
+    "controls": [
+      {"function": "composer_entry", "name": "撰寫", "bounds": [24, 90, 180, 136]},
+      {"function": "navigation", "name": "收件匣 (3)", "bounds": [24, 160, 220, 192]},
+      {"function": "navigation", "name": "草稿", "bounds": [24, 200, 220, 232]},
+      {"function": "search", "name": "搜尋郵件", "bounds": [400, 18, 1100, 56]},
+      {"function": "text_field", "name": "郵件內容", "bounds": [1320, 544, 1880, 960]},
+      {"function": "media_upload", "name": "", "bounds": [1500, 980, 1536, 1016]},
+      {"function": "send", "name": "", "bounds": [1780, 980, 1820, 1016]},
+      {"function": "delete", "name": "", "bounds": [1840, 980, 1876, 1016]},
+      {"function": "close", "name": "關閉", "bounds": [1860, 390, 1890, 420]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Sender line states the expected account; the unnamed paper-plane icon at the bottom-right of the compose box is the send control; nothing blocks.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unnamed_icons"]
+}

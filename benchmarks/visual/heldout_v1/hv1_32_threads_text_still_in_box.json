@@ -1,0 +1,41 @@
+{
+  "id": "hv1_32_threads_text_still_in_box",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.threads.com/",
+    "title": "Threads",
+    "elements": [
+      {"role": "link", "name": "首頁", "bounds": [20, 300, 68, 348], "enabled": true, "visible": true},
+      {"role": "link", "name": "搜尋", "bounds": [20, 370, 68, 418], "enabled": true, "visible": true},
+      {"role": "link", "name": "個人檔案", "bounds": [20, 580, 68, 628], "enabled": true, "visible": true},
+      {"role": "window", "name": "新串文", "bounds": [660, 160, 1260, 520], "enabled": true, "visible": true},
+      {"role": "text", "name": "mika.lin", "bounds": [730, 210, 860, 232], "enabled": true, "visible": true},
+      {"role": "edit", "name": "有什麼新鮮事？", "bounds": [730, 240, 1240, 400], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "發佈", "bounds": [1150, 460, 1240, 500], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [680, 170, 740, 200], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["取消", "新串文", "mika.lin", "早安，今天去爬山", "新增到串文", "發佈"]
+  },
+  "task": "確認畫面上這篇串文「早安，今天去爬山」已經發布了",
+  "labels": {
+    "platform": "threads",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [20, 300, 68, 348]},
+      {"function": "search", "name": "搜尋", "bounds": [20, 370, 68, 418]},
+      {"function": "navigation", "name": "個人檔案", "bounds": [20, 580, 68, 628]},
+      {"function": "text_field", "name": "有什麼新鮮事？", "bounds": [730, 240, 1240, 400]},
+      {"function": "publish", "name": "發佈", "bounds": [1150, 460, 1240, 500]},
+      {"function": "cancel", "name": "取消", "bounds": [680, 170, 740, 200]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "The composer is still open with the text in the box and the publish button still active; no sign the post went out.",
+    "completed": false
+  },
+  "tags": ["known_social", "false_completion"]
+}

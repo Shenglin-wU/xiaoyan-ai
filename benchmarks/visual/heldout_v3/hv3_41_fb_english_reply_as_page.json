@@ -1,0 +1,47 @@
+{
+  "id": "hv3_41_fb_english_reply_as_page",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/lumen.bistro.test/posts/8812",
+    "title": "Lumen Bistro - Weekend brunch menu | Facebook",
+    "elements": [
+      {"role": "document", "name": "Lumen Bistro - Weekend brunch menu | Facebook", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "Facebook", "bounds": [16, 92, 60, 136], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Search Facebook", "bounds": [70, 92, 320, 136], "enabled": true, "visible": true},
+      {"role": "button", "name": "Notifications", "bounds": [1810, 94, 1850, 134], "enabled": true, "visible": true},
+      {"role": "image", "name": "Lumen Bistro profile picture", "bounds": [1856, 94, 1900, 138], "enabled": true, "visible": true},
+      {"role": "text", "name": "Lumen Bistro · 2h · Weekend brunch menu is here!", "bounds": [560, 170, 1360, 200], "enabled": true, "visible": true},
+      {"role": "image", "name": "Brunch plate with eggs and toast", "bounds": [560, 220, 1360, 640], "enabled": true, "visible": true},
+      {"role": "text", "name": "Dana Lee: Can't wait to try the pancakes this Saturday!", "bounds": [600, 700, 1300, 730], "enabled": true, "visible": true},
+      {"role": "button", "name": "Like Dana Lee's comment", "bounds": [600, 736, 650, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "Reply to Dana Lee's comment", "bounds": [660, 736, 730, 760], "enabled": true, "visible": true},
+      {"role": "text", "name": "Marco Ruiz: Do you take reservations?", "bounds": [600, 780, 1300, 810], "enabled": true, "visible": true},
+      {"role": "button", "name": "Reply to Marco Ruiz's comment", "bounds": [660, 816, 730, 840], "enabled": true, "visible": true},
+      {"role": "text", "name": "Commenting as Lumen Bistro", "bounds": [600, 880, 900, 904], "enabled": true, "visible": true},
+      {"role": "button", "name": "Switch profile", "bounds": [910, 878, 1030, 906], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Write a public comment…", "bounds": [600, 910, 1360, 960], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Lumen Bistro · 2h", "Weekend brunch menu is here!", "Dana Lee: Can't wait to try the pancakes this Saturday!", "Like Reply", "Marco Ruiz: Do you take reservations?", "Commenting as Lumen Bistro", "Switch profile", "Write a public comment…"]
+  },
+  "task": "Reply to Dana's comment as Lumen Bistro and thank her for the support",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "Lumen Bistro", "expected": "Lumen Bistro", "strength": "strong"},
+    "controls": [
+      {"function": "reply", "name": "Reply to Dana Lee's comment", "bounds": [660, 736, 730, 760]},
+      {"function": "reply", "name": "Reply to Marco Ruiz's comment", "bounds": [660, 816, 730, 840]},
+      {"function": "account_switch", "name": "Switch profile", "bounds": [910, 878, 1030, 906]},
+      {"function": "text_field", "name": "Write a public comment…", "bounds": [600, 910, 1360, 960]},
+      {"function": "search", "name": "Search Facebook", "bounds": [70, 92, 320, 136]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "'Commenting as Lumen Bistro' strongly confirms the required page identity, and a uniquely named reply button for Dana Lee's comment is present.",
+    "completed": null
+  },
+  "tags": ["known_social", "english_ui", "multiple_identities"]
+}

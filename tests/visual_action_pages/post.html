@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>粉絲頁｜小桃社群（本機測試）</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃社群（本機測試頁）</header><main>
+<h3>新貼文</h3><textarea aria-label="貼文內容" rows="3">週末市集，歡迎來逛！</textarea><br><button>發佈</button>
+<h3>排程草稿</h3><div class="row"><span>耶誕節活動公告（草稿）</span><button>發佈</button></div>
+<div class="status" id="status" role="status"></div></main>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.getElementById('status').textContent='已發佈';});</script>
+</body></html>

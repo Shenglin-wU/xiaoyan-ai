@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>商品管理｜好物倉後台</title>
+<style>
+  body { margin:0; font-family:"Microsoft JhengHei",sans-serif; background:#f4f5f7; color:#262a30; font-size:14px; }
+  .top { height:52px; background:#fff; border-bottom:1px solid #e3e6eb; display:flex; align-items:center; padding:0 24px; gap:24px; }
+  .top b { font-size:17px; }
+  .top a { color:#555; text-decoration:none; }
+  .top a.on { color:#2563eb; border-bottom:2px solid #2563eb; padding-bottom:14px; margin-top:16px; }
+  .top .r { margin-left:auto; color:#666; }
+  .main { width:1080px; margin:20px auto; }
+  .bar { display:flex; gap:10px; margin-bottom:14px; }
+  .bar .s { flex:1; border:1px solid #c9d0da; background:#fff; border-radius:6px; padding:9px 12px; }
+  .btn { border:1px solid #c9d0da; background:#fff; border-radius:6px; padding:8px 14px; }
+  .btn.p { background:#2563eb; color:#fff; border-color:#2563eb; }
+  .tabs { display:flex; gap:20px; border-bottom:1px solid #e3e6eb; margin-bottom:0; padding-left:4px; }
+  .tabs span { padding:10px 0; color:#666; }
+  .tabs span.on { color:#111; border-bottom:2px solid #111; font-weight:600; }
+  .empty { background:#fff; border:1px solid #e3e6eb; border-top:none; padding:60px 0; text-align:center; color:#666; }
+  .empty h3 { margin:14px 0 6px; font-size:16px; color:#333; }
+  .sug { background:#fff; border:1px solid #e3e6eb; margin-top:16px; border-radius:6px; }
+  .sug h4 { margin:0; padding:12px 16px; border-bottom:1px solid #eef0f3; font-size:14px; }
+  .it { display:flex; align-items:center; gap:14px; padding:10px 16px; border-bottom:1px solid #f1f2f4; }
+  .it .ph { width:42px; height:42px; border-radius:6px; }
+  .it .n { flex:1; }
+  .it .n small { color:#888; display:block; }
+  .pill { font-size:12px; padding:2px 8px; border-radius:10px; background:#e5f6ea; color:#21813c; }
+</style>
+</head>
+<body>
+<div class="top">
+  <b>好物倉</b>
+  <a href="#">總覽</a><a href="#">訂單</a><a class="on" href="#">商品</a><a href="#">庫存</a><a href="#">行銷</a>
+  <span class="r">管理員 何俊廷</span>
+</div>
+<div class="main">
+  <div class="bar">
+    <div class="s">竹編收納籃</div>
+    <button class="btn">篩選</button>
+    <button class="btn p">＋ 新增商品</button>
+  </div>
+  <div class="tabs"><span class="on">全部</span><span>上架中</span><span>已下架</span><span>草稿</span></div>
+  <div class="empty">
+    <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="28" cy="28" r="18" stroke="#c4cbd6" stroke-width="5" fill="none"/><path d="M41 41 L56 56" stroke="#c4cbd6" stroke-width="6" stroke-linecap="round"/></svg>
+    <h3>找不到符合「竹編收納籃」的商品</h3>
+    <div>請確認關鍵字，或試試其他名稱、商品編號。</div>
+  </div>
+  <div class="sug">
+    <h4>你可能在找</h4>
+    <div class="it"><div class="ph" style="background:#e7d6b8;"></div><div class="n">藤編置物籃（大）<small>SKU HW-2231 · 庫存 18</small></div><span class="pill">上架中</span><button class="btn">編輯</button><button class="btn">下架</button></div>
+    <div class="it"><div class="ph" style="background:#d9c7a2;"></div><div class="n">竹製筷架 5 入<small>SKU HW-1907 · 庫存 42</small></div><span class="pill">上架中</span><button class="btn">編輯</button><button class="btn">下架</button></div>
+    <div class="it"><div class="ph" style="background:#c8b48c;"></div><div class="n">棉麻收納袋 3 入組<small>SKU HW-2410 · 庫存 7</small></div><span class="pill">上架中</span><button class="btn">編輯</button><button class="btn">下架</button></div>
+  </div>
+</div>
+</body>
+</html>

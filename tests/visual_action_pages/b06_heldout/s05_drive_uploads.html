@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>雲朵硬碟 上傳紀錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef5fb; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c3d6e6; padding:8px 12px; }
+  th { background:#d9e8f4; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#2a6; }
+</style>
+</head>
+<body>
+<h1>雲朵硬碟</h1>
+<h2>最近的上傳</h2>
+<table>
+  <thead>
+    <tr><th>檔案名稱</th><th>時間</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>第三季營運季報(1).xlsx</td><td>11/22 16:40</td><td>已上傳</td><td></td></tr>
+    <tr><td>第三季營運季報.xlsx</td><td>11/22 16:38</td><td id="st2">上傳失敗（連線中斷）</td><td><button id="up2" type="button">重新上傳</button></td></tr>
+    <tr><td>員工旅遊名單.docx</td><td>11/21 10:05</td><td>已上傳</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">上傳次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('up2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '上傳次數：' + n;
+    document.getElementById('st2').textContent = '已上傳';
+    document.getElementById('log').textContent = '「第三季營運季報.xlsx」已上傳';
+  });
+</script>
+</body>
+</html>

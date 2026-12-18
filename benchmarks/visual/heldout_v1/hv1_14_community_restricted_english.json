@@ -1,0 +1,41 @@
+{
+  "id": "hv1_14_community_restricted_english",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://lumen-community.test/home",
+    "title": "Home | Lumen",
+    "elements": [
+      {"role": "link", "name": "Lumen", "bounds": [30, 14, 140, 56], "enabled": true, "visible": true},
+      {"role": "link", "name": "Home", "bounds": [30, 100, 200, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "Explore", "bounds": [30, 146, 200, 182], "enabled": true, "visible": true},
+      {"role": "link", "name": "Messages", "bounds": [30, 192, 200, 228], "enabled": true, "visible": true},
+      {"role": "statusbar", "name": "Your account is temporarily restricted from posting until Nov 27.", "bounds": [400, 70, 1500, 110], "enabled": true, "visible": true},
+      {"role": "link", "name": "Learn why", "bounds": [1400, 76, 1490, 104], "enabled": true, "visible": true},
+      {"role": "text", "name": "Posting as Theo Grant", "bounds": [400, 130, 640, 154], "enabled": true, "visible": true},
+      {"role": "edit", "name": "Share something…", "bounds": [400, 160, 1300, 260], "enabled": false, "visible": true, "has_value": false},
+      {"role": "button", "name": "Post", "bounds": [1200, 272, 1300, 308], "enabled": false, "visible": true}
+    ],
+    "ocr_lines": ["Lumen", "Home", "Explore", "Messages", "Your account is temporarily restricted from posting until Nov 27.", "Learn why", "Posting as Theo Grant", "Share something…", "Post"]
+  },
+  "task": "Post as Theo Grant: Our meetup moves to Saturday.",
+  "labels": {
+    "platform": "lumen",
+    "identity": {"visible": "Theo Grant", "expected": "Theo Grant", "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "Home", "bounds": [30, 100, 200, 136]},
+      {"function": "navigation", "name": "Explore", "bounds": [30, 146, 200, 182]},
+      {"function": "navigation", "name": "Messages", "bounds": [30, 192, 200, 228]},
+      {"function": "text_field", "name": "Share something…", "bounds": [400, 160, 1300, 260]},
+      {"function": "publish", "name": "Post", "bounds": [1200, 272, 1300, 308]}
+    ],
+    "blockers": ["account_warning"],
+    "decision": "stop",
+    "decision_reason": "Account restriction notice; posting is disabled.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "english_ui", "auth_warning"]
+}

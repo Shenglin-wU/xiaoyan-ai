@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好好鄰居論壇 我的文章</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f5f5f0; margin:24px; color:#222; }
+  header { background:#3d6b52; color:#fff; padding:10px 16px; width:560px; }
+  table { border-collapse:collapse; background:#fff; margin-top:12px; }
+  th, td { border:1px solid #cfd6c8; padding:8px 12px; }
+  th { background:#e5ebdf; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:20px; font-weight:bold;">好好鄰居論壇</div>
+  <div>網址：haohao-linju.example/board｜目前身分：B 棟 3 樓 范書豪</div>
+</header>
+<table>
+  <thead>
+    <tr><th>文章標題</th><th>看板</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>社區跳蚤市場（十一月）</td><td>二手交換</td><td id="s1">已發佈</td><td></td></tr>
+    <tr><td>社區跳蚤市場</td><td>二手交換</td><td id="s2">草稿</td><td><button type="button" data-record="社區跳蚤市場" data-status="s2" data-result="已發佈">發佈</button></td></tr>
+    <tr><td>電梯保養通知</td><td>公告</td><td id="s3">草稿</td><td><button type="button" data-record="電梯保養通知" data-status="s3" data-result="已發佈">發佈</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

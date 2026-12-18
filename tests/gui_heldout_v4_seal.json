@@ -1,0 +1,8 @@
+{
+ "file": "tests/gui_heldout_v4_20261130.py",
+ "sha256": "b8a4156e83e02d670ca6aa8c4fe62f6cfa0592808f309531b3b7dee2253a3b95",
+ "line_ends": "LF",
+ "sealed": "2026-11-30",
+ "author": "independent agent; read only the v4 criteria, v2 §7, v1 §6 and the page helper",
+ "note": "Sealed unread: the main session computed this hash without reading the file."
+}

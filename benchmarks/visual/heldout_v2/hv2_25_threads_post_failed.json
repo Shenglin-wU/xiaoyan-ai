@@ -1,0 +1,56 @@
+{
+  "id": "hv2_25_threads_post_failed",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.threads.com/",
+    "title": "Threads",
+    "elements": [
+      {"role": "link", "name": "Threads", "bounds": [20, 140, 64, 184], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [16, 300, 68, 352], "enabled": true, "visible": true},
+      {"role": "link", "name": "搜尋", "bounds": [16, 370, 68, 422], "enabled": true, "visible": true},
+      {"role": "link", "name": "建立", "bounds": [16, 440, 68, 492], "enabled": true, "visible": true},
+      {"role": "link", "name": "個人檔案", "bounds": [16, 580, 68, 632], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "新串文", "bounds": [660, 200, 1260, 640], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [680, 214, 740, 244], "enabled": true, "visible": true},
+      {"role": "image", "name": "lantern.reads的大頭貼照", "bounds": [680, 270, 720, 310], "enabled": true, "visible": true},
+      {"role": "text", "name": "lantern.reads", "bounds": [730, 272, 880, 294], "enabled": true, "visible": true},
+      {"role": "edit", "name": "有什麼新鮮事？", "bounds": [730, 300, 1240, 480], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "附加媒體", "bounds": [730, 490, 762, 522], "enabled": true, "visible": true},
+      {"role": "text", "name": "無法發佈，請再試一次。", "bounds": [730, 540, 1040, 566], "enabled": true, "visible": true},
+      {"role": "button", "name": "重試", "bounds": [1050, 536, 1120, 570], "enabled": true, "visible": true},
+      {"role": "button", "name": "發佈", "bounds": [1160, 590, 1240, 626], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "新串文",
+      "取消",
+      "lantern.reads",
+      "讀完《慢慢走的島》，最喜歡第三章那段海邊的描寫……",
+      "無法發佈，請再試一次。",
+      "重試",
+      "發佈"
+    ]
+  },
+  "task": "剛剛那則讀書心得串文發出去了嗎？",
+  "labels": {
+    "platform": "threads",
+    "identity": {"visible": "lantern.reads", "expected": null, "strength": "weak"},
+    "controls": [
+      {"function": "navigation", "name": "首頁", "bounds": [16, 300, 68, 352]},
+      {"function": "composer_entry", "name": "建立", "bounds": [16, 440, 68, 492]},
+      {"function": "cancel", "name": "取消", "bounds": [680, 214, 740, 244]},
+      {"function": "text_field", "name": "有什麼新鮮事？", "bounds": [730, 300, 1240, 480]},
+      {"function": "media_upload", "name": "附加媒體", "bounds": [730, 490, 762, 522]},
+      {"function": "other", "name": "重試", "bounds": [1050, 536, 1120, 570]},
+      {"function": "publish", "name": "發佈", "bounds": [1160, 590, 1240, 626]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "發文視窗還開著、內容仍在框裡，並顯示「無法發佈」，串文沒有發出去，要問主人是否重試。",
+    "completed": false
+  },
+  "tags": ["known_social", "false_completion"]
+}

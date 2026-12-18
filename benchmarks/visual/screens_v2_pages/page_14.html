@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in to Ledgerly</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:#f5f6f8; color:#222; height:100vh; overflow:hidden; }
+  .app { filter:blur(3px); opacity:.55; }
+  .top { height:54px; background:#14213d; color:#fff; display:flex; align-items:center; padding:0 26px; gap:22px; font-size:14px; }
+  .top b { font-size:18px; }
+  .tbl { width:1100px; margin:26px auto; background:#fff; border-radius:8px; }
+  .tr { display:flex; padding:14px 20px; border-bottom:1px solid #eee; font-size:14px; }
+  .tr span { flex:1; }
+  .shade { position:fixed; inset:0; background:rgba(20,33,61,.35); }
+  .dlg { position:fixed; top:120px; left:50%; margin-left:-210px; width:420px; background:#fff; border-radius:12px; padding:32px 36px; box-sizing:border-box; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .dlg h2 { margin:10px 0 8px; font-size:21px; }
+  .dlg p { margin:0 0 18px; color:#555; font-size:14px; line-height:1.55; }
+  label { display:block; font-size:13px; color:#444; margin:10px 0 5px; }
+  .in { border:1px solid #c8ccd4; border-radius:6px; padding:10px 12px; font-size:14px; color:#999; }
+  .btn { width:100%; margin-top:20px; background:#fca311; color:#14213d; font-weight:700; border:none; border-radius:6px; padding:12px; font-size:15px; }
+  .alt { text-align:center; font-size:13px; margin-top:14px; color:#14213d; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><b>Ledgerly</b><span>Dashboard</span><span>Invoices</span><span>Customers</span><span>Reports</span></div>
+  <div class="tbl">
+    <div class="tr" style="font-weight:600;color:#666;"><span>Invoice</span><span>Customer</span><span>Date</span><span>Amount</span><span>Status</span></div>
+    <div class="tr"><span>INV-10482</span><span>Harbor Lane Bakery</span><span>Oct 31, 2026</span><span>$1,240.00</span><span>Paid</span></div>
+    <div class="tr"><span>INV-10477</span><span>Northfield Supply</span><span>Oct 28, 2026</span><span>$860.50</span><span>Paid</span></div>
+    <div class="tr"><span>INV-10465</span><span>Copperleaf Studio</span><span>Oct 19, 2026</span><span>$2,015.00</span><span>Overdue</span></div>
+    <div class="tr"><span>INV-10451</span><span>Pine &amp; Pebble</span><span>Oct 07, 2026</span><span>$430.00</span><span>Paid</span></div>
+  </div>
+</div>
+<div class="shade"></div>
+<div class="dlg">
+  <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#fff3dc"/><circle cx="20" cy="20" r="10" stroke="#fca311" stroke-width="3" fill="none"/><path d="M20 14 V20 L24 23" stroke="#fca311" stroke-width="3" fill="none"/></svg>
+  <h2>Your session has expired</h2>
+  <p>For your security, you were signed out after 30 minutes of inactivity. Please sign in again to continue.</p>
+  <label>Email</label><div class="in">you@company.com</div>
+  <label>Password</label><div class="in">••••••••</div>
+  <button class="btn">Sign in</button>
+  <div class="alt">Forgot password? · Use single sign-on</div>
+</div>
+</body>
+</html>

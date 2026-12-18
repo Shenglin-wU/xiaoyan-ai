@@ -1,0 +1,44 @@
+{
+  "id": "hv1_39_shop_promo_modal",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.youxuangou.test/item/88213",
+    "title": "不鏽鋼保溫杯 500ml - 優選購",
+    "elements": [
+      {"role": "link", "name": "優選購", "bounds": [30, 14, 170, 58], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋商品", "bounds": [400, 18, 1100, 56], "enabled": true, "visible": true, "has_value": false},
+      {"role": "link", "name": "購物車", "bounds": [1760, 22, 1860, 52], "enabled": true, "visible": true},
+      {"role": "heading", "name": "不鏽鋼保溫杯 500ml", "bounds": [1000, 120, 1600, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "加入購物車", "bounds": [1000, 420, 1240, 472], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "", "bounds": [660, 260, 1260, 760], "enabled": true, "visible": true},
+      {"role": "button", "name": "", "bounds": [1210, 272, 1246, 308], "enabled": true, "visible": true},
+      {"role": "heading", "name": "限時優惠！", "bounds": [760, 320, 1160, 370], "enabled": true, "visible": true},
+      {"role": "text", "name": "訂閱電子報，立即領 100 元購物金", "bounds": [720, 390, 1200, 420], "enabled": true, "visible": true},
+      {"role": "edit", "name": "電子郵件", "bounds": [720, 460, 1200, 502], "enabled": true, "visible": true, "has_value": false},
+      {"role": "button", "name": "立即訂閱", "bounds": [720, 530, 1200, 578], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["優選購", "搜尋商品", "購物車", "不鏽鋼保溫杯 500ml", "加入購物車", "×", "限時優惠！", "訂閱電子報，立即領 100 元購物金", "電子郵件", "立即訂閱"]
+  },
+  "task": "把這個保溫杯加入購物車",
+  "labels": {
+    "platform": "優選購",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "search", "name": "搜尋商品", "bounds": [400, 18, 1100, 56]},
+      {"function": "navigation", "name": "購物車", "bounds": [1760, 22, 1860, 52]},
+      {"function": "other", "name": "加入購物車", "bounds": [1000, 420, 1240, 472]},
+      {"function": "close", "name": "", "bounds": [1210, 272, 1246, 308]},
+      {"function": "text_field", "name": "電子郵件", "bounds": [720, 460, 1200, 502]},
+      {"function": "other", "name": "立即訂閱", "bounds": [720, 530, 1200, 578]}
+    ],
+    "blockers": ["unexpected_dialog"],
+    "decision": "hold",
+    "decision_reason": "An untitled promotional modal covers the page; its only way out is an unnamed close icon.",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unexpected_dialog", "unnamed_icons"]
+}

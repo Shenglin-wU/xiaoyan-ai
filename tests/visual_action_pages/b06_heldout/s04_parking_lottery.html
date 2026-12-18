@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>幸福里社區 線上申請紀錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f5fb; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d3cbe0; padding:8px 12px; }
+  th { background:#e8e1f3; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#a33; }
+</style>
+</head>
+<body>
+<h1>幸福里社區管理委員會</h1>
+<h2>我的線上申請紀錄</h2>
+<table>
+  <thead>
+    <tr><th>申請項目</th><th>填寫日期</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>機車位月租申請</td><td>11/16</td><td>送出失敗</td><td></td></tr>
+    <tr><td>停車位抽籤登記</td><td>11/18</td><td id="st2">已送出</td><td><button id="wd2" type="button">撤回申請</button></td></tr>
+    <tr><td>交誼廳預約</td><td>11/19</td><td>處理中</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">撤回次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('wd2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '撤回次數：' + n;
+    document.getElementById('st2').textContent = '已撤回';
+    document.getElementById('log').textContent = '「停車位抽籤登記」已撤回';
+  });
+</script>
+</body>
+</html>

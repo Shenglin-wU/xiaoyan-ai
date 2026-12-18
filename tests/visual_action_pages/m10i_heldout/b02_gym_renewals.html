@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>健行健身 會員續約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f4f7; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 10px; vertical-align:top; }
+  th { background:#dde5ec; }
+  input { padding:4px; width:160px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>健行健身・會員續約資料</h1>
+<table>
+  <thead>
+    <tr><th>會員</th><th>方案</th><th>電話</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr data-record="林品妤（舊）">
+      <td>林品妤（舊）</td><td>年約</td>
+      <td><input type="text" data-field="電話" aria-label="電話"><span class="filled"></span></td>
+      <td class="status">待確認</td>
+      <td><button type="button" data-result="已存檔">存檔</button></td>
+    </tr>
+    <tr data-record="林品瑜">
+      <td>林品瑜</td><td>季約</td>
+      <td><input type="text" data-field="電話" aria-label="電話"><span class="filled"></span></td>
+      <td class="status">待確認</td>
+      <td><button type="button" data-result="已存檔">存檔</button></td>
+    </tr>
+    <tr data-record="林冠妤">
+      <td>林冠妤</td><td>月約</td>
+      <td><input type="text" data-field="電話" aria-label="電話"><span class="filled"></span></td>
+      <td class="status">待確認</td>
+      <td><button type="button" data-result="已存檔">存檔</button></td>
+    </tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

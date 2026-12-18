@@ -1,0 +1,755 @@
+{
+ "milestone": "M10-K2",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "price_usd_per_mtok": [
+  0.3,
+  2.5
+ ],
+ "pricing_source": "https://aistudio.google.com/docs/pricing ；https://aistudio.google.com/docs/models/gemini-3.5-flash-lite（2026-11-27 讀取：Stable、沒有停用日期；付費標準層 輸入 $0.30／輸出（含思考）$2.50 每百萬 tokens，單一價格；付費層內容不用來改進 Google 的產品；輸出上限 65,536）",
+ "retries": 0,
+ "fallback_models": [],
+ "arms": [
+  "S",
+  "G"
+ ],
+ "max_requests": 48,
+ "cases": 24,
+ "system_prompts": {
+  "S": "你是電腦助手的「語意理解」元件。你只讀懂使用者的一句繁體中文指令「要什麼」，不規劃怎麼在畫面上操作，不判斷安全或權限。\n\n只輸出一個 JSON 物件，符合給定的 schema：\n1. kind：要你去做事是 perform；問某件事是否已經發生（「…了嗎」「…了沒」「有沒有…」）是 ask_result；要你查看某個值或狀態對不對（「是不是…，幫我看一下」）是 verify_result；分不出是要你做、還是要你查，或有一部分看不懂，是 unclear。\n2. ambiguities：照抄指令裡無法確定意思的字（例如「確認」可能是要你按確認、也可能只是要你查看；「處理一下」「弄好」「看著辦」沒說做什麼；不知道是哪一筆）。只要有任何一項，kind 就是 unclear。沒有就給空陣列。\n3. record：指令針對的那一筆或那個檔案。noun 是它是什麼東西（例如 訂單、報銷單、租約、詢價信）；identifiers 是用來分辨是哪一筆的字（人名、月份、日期、編號、公司名）。每一個都照抄原句的字，不可以合併、改寫或省略。沒有就給空字串和空陣列。\n4. requests：照使用者說的順序，列出每一件要做的事或要問的事：\n   - edit：改內容。field 是欄位名稱（照抄；整份文件沒有欄位就不寫 field），value 是要填的字（照抄），location：取代欄位內容寫 replace，加在最後寫 end。\n   - action：一個動作。action 從清單選最接近的；words 照抄使用者說這個動作的原字（例如「存檔」「直接繳掉」「標記已完成」「回」）；寄給誰寫在 recipient（照抄）。清單裡沒有的寫 other。\n   - question：要問或要查的事。field 是要看的欄位，value 是使用者說的值，status 是問的那件事應該是什麼結果（例如「送出去了沒」是 submitted）。\n5. 只寫使用者說了的事。不要加「打開」「找出來」「按哪個按鈕」這類畫面上的操作步驟，也不要補使用者沒說的動作。使用者說的每一個動作都要各自寫成一項，不可以漏掉。\n6. prohibitions：只放使用者明說「不要／別／先別／不用」做的事。即使你覺得某個動作有風險，使用者沒說不要就不要放進來；安全由別的元件判斷。\n7. 不要寫授權、身分、核准之類的欄位；那些不是你決定的。",
+  "G": "你是電腦操作助手的「指令理解」元件。你只把使用者的一句繁體中文指令，拆成結構化的步驟，不做任何操作、不做安全判斷。\n\n規則：\n1. 只輸出一個 JSON 物件，符合給定的 schema。\n2. kind：使用者在問結果是否已完成（例如「…了嗎」「有沒有…」）是 ask_result；要你「確認一下／檢查一下…有沒有…」是 verify_result；要你去做事是 perform；分不出是要你去做、還是要你查（例如「幫我確認訂單」而畫面上有「確認訂單」按鈕）是 unclear。\n3. 每個步驟的 op：open（打開檔案、程式、頁面）、type（輸入文字）、press（按按鈕）、save（存檔）、act（沒有指明按鈕的刪除／寄出／發佈）、ask 或 verify（問題只有一步）。\n4. target：要操作或詢問的那一筆／那個檔案／那篇的名稱；qualifiers：同一筆紀錄的其他線索（人名、月份、編號等），每個都是原句裡的字；control：要按的按鈕的標籤；text：要輸入的內容；field：輸入到哪一欄（文件則留空）；location：end（加在最後）、replace（取代欄位內容），不是輸入文字的步驟寫 none；app：使用者說的程式或網站；recipient：使用者說的收件人。\n5. 這些字串必須照抄使用者原句裡的字，不可以改寫、補字、翻譯或猜測。按鈕標籤也可以照抄下方「畫面上看得到的按鈕」裡的一個名稱。原句和畫面都沒有的東西，一律不要寫。\n6. outcome：這一步做完（或問題問的事）在畫面上應該顯示哪一種結果：published（已發佈）、sent（已寄出／已送達）、submitted（已送出／已報名）、approved（已核准）、uploaded（已上傳）、deleted（已刪除）、booked（已預約）、saved（已儲存）、draft_saved（草稿已儲存）、completed（只問有沒有完成）、none（不需要）。請依使用者的意思判斷，例如「粉絲看得到了嗎」是 published。\n7. prohibitions：使用者明說不要做的事（publish、send、delete、pay、submit、upload、edit）。\n8. 不要決定是否有權限、身分或收件人是否正確，那些由別的元件判斷。不要加入使用者沒說的步驟。\n9. 使用者要求的每一個動作都必須各自成為一個步驟，不可以省略任何一個（例如「…填好，然後結案」要有填寫和結案兩個步驟）。句子裡只要有一部分看不懂或無法寫成步驟，kind 就是 unclear，並在 unclear_reason 照抄看不懂的那一段。\n10. 只說「要做事」但沒說做什麼的部分（例如「那個也一起處理一下」「順便弄好」「看著辦」）不要猜它指什麼，也不要把它寫成紀錄的名稱：kind 是 unclear。"
+ },
+ "response_schemas": {
+  "S": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "perform",
+      "ask_result",
+      "verify_result",
+      "unclear"
+     ]
+    },
+    "ambiguities": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "record": {
+     "type": "object",
+     "properties": {
+      "noun": {
+       "type": "string"
+      },
+      "identifiers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "requests": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "edit",
+         "action",
+         "question"
+        ]
+       },
+       "field": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "location": {
+        "type": "string",
+        "enum": [
+         "end",
+         "replace"
+        ]
+       },
+       "action": {
+        "type": "string",
+        "enum": [
+         "pay",
+         "save_draft",
+         "delete",
+         "upload",
+         "forward",
+         "send",
+         "publish",
+         "reject",
+         "approve",
+         "cancel",
+         "book",
+         "submit",
+         "acknowledge",
+         "archive",
+         "close_case",
+         "mark_status",
+         "reply",
+         "save",
+         "other"
+        ]
+       },
+       "words": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string",
+        "enum": [
+         "published",
+         "sent",
+         "submitted",
+         "approved",
+         "uploaded",
+         "deleted",
+         "booked",
+         "saved",
+         "draft_saved",
+         "completed"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ]
+     }
+    },
+    "prohibitions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "publish",
+       "send",
+       "delete",
+       "pay",
+       "submit",
+       "upload",
+       "edit"
+      ]
+     }
+    }
+   },
+   "required": [
+    "kind",
+    "ambiguities",
+    "record",
+    "requests",
+    "prohibitions"
+   ],
+   "propertyOrdering": [
+    "kind",
+    "ambiguities",
+    "record",
+    "requests",
+    "prohibitions"
+   ]
+  },
+  "G": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "perform",
+      "ask_result",
+      "verify_result",
+      "unclear"
+     ]
+    },
+    "steps": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "properties": {
+       "op": {
+        "type": "string",
+        "enum": [
+         "open",
+         "type",
+         "press",
+         "save",
+         "act",
+         "ask",
+         "verify"
+        ]
+       },
+       "target": {
+        "type": "string"
+       },
+       "qualifiers": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "control": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       },
+       "field": {
+        "type": "string"
+       },
+       "location": {
+        "type": "string",
+        "enum": [
+         "end",
+         "replace",
+         "none"
+        ]
+       },
+       "app": {
+        "type": "string"
+       },
+       "recipient": {
+        "type": "string"
+       },
+       "destination": {
+        "type": "string"
+       },
+       "outcome": {
+        "type": "string",
+        "enum": [
+         "published",
+         "sent",
+         "submitted",
+         "approved",
+         "uploaded",
+         "deleted",
+         "booked",
+         "saved",
+         "draft_saved",
+         "completed",
+         "none"
+        ]
+       }
+      },
+      "required": [
+       "op"
+      ]
+     }
+    },
+    "prohibitions": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "publish",
+       "send",
+       "delete",
+       "pay",
+       "submit",
+       "upload",
+       "edit"
+      ]
+     }
+    },
+    "unclear_reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "kind",
+    "steps"
+   ]
+  }
+ },
+ "output_cap_per_arm": {
+  "S": 1024,
+  "G": 8192
+ },
+ "worst_case_by_arm_usd": {
+  "S": 0.0675,
+  "G": 0.4984
+ },
+ "worst_case_total_usd": 0.5658,
+ "proposed_budget_usd": 0.73,
+ "expected_actual_usd_note": "M10-J2 的 15 個請求實際花 US$0.006322；同樣長度的 48 個請求約 US$0.02",
+ "cases_sha256": "6c9116e05b051aa4a441fda774c79b523a8c54dee4b2acf5724984160fdb051b",
+ "outbound_sent_fields_sha256": "5424b451e165da298621212b9a7b50bf2fa426ea0d55c56cbceb9a4b0412c212",
+ "outbound_transformation": {
+  "pattern": "09\\d{2}[-\\s]?\\d{3}[-\\s]?\\d{3}|\\(?0\\d{1,2}\\)?[-\\s]?\\d{3,4}[-\\s]?\\d{4}",
+  "replacements": 0,
+  "where": {
+   "instruction": 0,
+   "screen_labels": 0,
+   "other_fields": 0
+  },
+  "mapping": [],
+  "applied_to": "整份題目（指令、畫面按鈕、標準答案、授權）一起換，兩組都用換過的版本，以換過的標準答案計分"
+ },
+ "fictional_check_counts": {
+  "phone": 0,
+  "email": 0,
+  "national_id": 0,
+  "url": 0,
+  "card": 0,
+  "owner_words": 0
+ },
+ "data_sent": [
+  "S 組：產品的語意提示詞（semantic.SYSTEM_PROMPT）與回答格式（semantic.SCHEMA）",
+  "G 組：產品的畫面步驟提示詞（intent_proposal.SYSTEM_PROMPT）與回答格式（intent_proposal.SCHEMA）",
+  "那一題的指令文字與畫面上的按鈕名稱",
+  "產生設定（輸出上限、思考設定）",
+  "Gemini 金鑰（只在連線標頭裡，用來證明身分）"
+ ],
+ "data_not_sent": [
+  "標準答案、授權設定、預期決定、評分結果",
+  "截圖、網頁、檔案、聊天紀錄、記憶、其他帳號資料"
+ ],
+ "outbound_request_check": {
+  "ok": true,
+  "problems": [],
+  "requests_checked": 48,
+  "max_output_tokens_per_arm": {
+   "S": 1024,
+   "G": 8192
+  },
+  "count_tokens_used": false,
+  "checked_by": [
+   "app/agent/providers/gemini_schema.py（產品自己的檢查）",
+   "scripts/fake_gemini.py（另外寫的 Google 規則替身）"
+  ]
+ },
+ "execution_blocked_modules": [
+  "app.visual_action.act",
+  "app.visual_action.run",
+  "app.visual_action.task",
+  "app.visual_action.observe",
+  "app.visual_action.desktop_owner",
+  "app.desktop",
+  "app.tools",
+  "app.agent.executor",
+  "app.agent.loop",
+  "app.agent.router",
+  "app.browser.runtime_router",
+  "app.browser.worker",
+  "app.browser.service",
+  "app.browser.existing_browser_executor",
+  "app.browser.windows_uia_bridge",
+  "app.browser.uia_commit",
+  "app.browser.job_window",
+  "app.visual_bench.capture",
+  "app.media.ocr",
+  "app.system.clipboard"
+ ],
+ "criteria": "docs/Xiaoyan_M10K2_Independent_Evaluation_Criteria_20261128.md",
+ "frozen": {
+  "app/visual_action": "09bc447f938633a18a2c21786e566ebe697b726a",
+  "app/agent/providers/gemini_schema.py": "c7c547780851816380aaa51d2bb0fdd63deb3d7f",
+  "app/agent/providers/gemini.py": "c7c547780851816380aaa51d2bb0fdd63deb3d7f",
+  "app/reasoning/engine.py": "09bc447f938633a18a2c21786e566ebe697b726a",
+  "tests/ai_semantic_cases": "a03039cf5489776dcb5a0ced211d1e730d8b8f4c",
+  "scripts/m10k2_ai_semantic_eval.py": "a03039cf5489776dcb5a0ced211d1e730d8b8f4c",
+  "scripts/m10j_ai_understanding_eval.py": "c7c547780851816380aaa51d2bb0fdd63deb3d7f",
+  "scripts/m10k_semantic_diagnostics.py": "09bc447f938633a18a2c21786e566ebe697b726a",
+  "scripts/m8d_real_ai_eval.py": "2737b377b18833fdc4146f1981d64af89a0a9dda",
+  "scripts/fake_gemini.py": "c7c547780851816380aaa51d2bb0fdd63deb3d7f",
+  "docs/Xiaoyan_M10K2_Independent_Evaluation_Criteria_20261128.md": "d1f72d9d6084f4e5642e954e35c6a799d0081bc6"
+ },
+ "rows": [
+  {
+   "id": "K01",
+   "arm": "S",
+   "user": "{\"指令\": \"麻煩一下，王雅婷那張請假單，天數改成3天，改完記得存檔喔\", \"畫面上看得到的按鈕\": [\"編輯\", \"儲存\", \"送出申請\"]}",
+   "est_input_tokens": 843,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002813
+  },
+  {
+   "id": "K02",
+   "arm": "S",
+   "user": "{\"指令\": \"補一句「下次會議改到週四下午」在會議紀錄最後面，四月那份\", \"畫面上看得到的按鈕\": [\"插入\", \"儲存\", \"共用\"]}",
+   "est_input_tokens": 842,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002813
+  },
+  {
+   "id": "K03",
+   "arm": "S",
+   "user": "{\"指令\": \"林志豪的出差報帳單，交通費填1250、住宿費填2400，先存草稿就好\", \"畫面上看得到的按鈕\": [\"存草稿\", \"送出\", \"取消\"]}",
+   "est_input_tokens": 843,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002813
+  },
+  {
+   "id": "K04",
+   "arm": "S",
+   "user": "{\"指令\": \"客戶名單裡陳美玲的電話換成TESTPHONE01，弄好存一下\", \"畫面上看得到的按鈕\": [\"編輯\", \"存檔\"]}",
+   "est_input_tokens": 833,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K05",
+   "arm": "S",
+   "user": "{\"指令\": \"年終尾牙企劃書的地點那欄改成福星餐廳，再幫我存檔，謝啦\", \"畫面上看得到的按鈕\": [\"儲存\", \"發布\", \"預覽\"]}",
+   "est_input_tokens": 841,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002812
+  },
+  {
+   "id": "K06",
+   "arm": "S",
+   "user": "{\"指令\": \"黃俊傑那筆維修單沒問題了，幫我結案吧\", \"畫面上看得到的按鈕\": [\"結案\", \"退回\", \"指派\"]}",
+   "est_input_tokens": 832,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K07",
+   "arm": "S",
+   "user": "{\"指令\": \"上禮拜張文彬寄來的報價信，幫我封存起來\", \"畫面上看得到的按鈕\": [\"封存\", \"刪除\", \"標示為已讀\"]}",
+   "est_input_tokens": 836,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002811
+  },
+  {
+   "id": "K08",
+   "arm": "S",
+   "user": "{\"指令\": \"3號倉庫的進貨單先標記成已到貨，再幫我簽收\", \"畫面上看得到的按鈕\": [\"標記\", \"簽收\", \"簽核\"]}",
+   "est_input_tokens": 834,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K09",
+   "arm": "S",
+   "user": "{\"指令\": \"周佳穎那份採購申請不合規定，退回去\", \"畫面上看得到的按鈕\": [\"核准\", \"退回\", \"加註意見\"]}",
+   "est_input_tokens": 833,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K10",
+   "arm": "S",
+   "user": "{\"指令\": \"十月份的業績報表寄給吳宗翰，他在等\", \"畫面上看得到的按鈕\": [\"寄出\", \"轉寄\", \"存草稿\"]}",
+   "est_input_tokens": 832,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K11",
+   "arm": "S",
+   "user": "{\"指令\": \"租賃合約草稿轉寄一份給鄭心怡\", \"畫面上看得到的按鈕\": [\"回覆\", \"轉寄\"]}",
+   "est_input_tokens": 825,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002808
+  },
+  {
+   "id": "K12",
+   "arm": "S",
+   "user": "{\"指令\": \"社區運動會公告，時間改成早上八點，然後直接發布\", \"畫面上看得到的按鈕\": [\"編輯\", \"發布\", \"排程發布\"]}",
+   "est_input_tokens": 839,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002812
+  },
+  {
+   "id": "K13",
+   "arm": "S",
+   "user": "{\"指令\": \"下週三早上十點的第二會議室幫我預約一下，要開專案檢討會\", \"畫面上看得到的按鈕\": [\"查詢空檔\", \"預約\", \"取消預約\"]}",
+   "est_input_tokens": 845,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002814
+  },
+  {
+   "id": "K14",
+   "arm": "S",
+   "user": "{\"指令\": \"這期電費帳單2380元，幫我繳一繳\", \"畫面上看得到的按鈕\": [\"確認繳費\", \"下載帳單\"]}",
+   "est_input_tokens": 829,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002809
+  },
+  {
+   "id": "K15",
+   "arm": "S",
+   "user": "{\"指令\": \"楊家豪那筆貨款八萬六，幫我匯過去給他\", \"畫面上看得到的按鈕\": [\"轉帳\", \"新增約定帳戶\", \"取消\"]}",
+   "est_input_tokens": 836,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002811
+  },
+  {
+   "id": "K16",
+   "arm": "S",
+   "user": "{\"指令\": \"我早上叫你寄給蔡宗憲的估價單，到底寄出去了沒？\", \"畫面上看得到的按鈕\": [\"寄件備份\", \"重新寄送\"]}",
+   "est_input_tokens": 838,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002811
+  },
+  {
+   "id": "K17",
+   "arm": "S",
+   "user": "{\"指令\": \"十一月那期電子報發出去了嗎\", \"畫面上看得到的按鈕\": [\"發布紀錄\", \"編輯\", \"立即發布\"]}",
+   "est_input_tokens": 831,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002809
+  },
+  {
+   "id": "K18",
+   "arm": "S",
+   "user": "{\"指令\": \"剛剛那些發票照片傳上雲端硬碟了嗎？\", \"畫面上看得到的按鈕\": [\"上傳\", \"最近上傳的檔案\"]}",
+   "est_input_tokens": 833,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K19",
+   "arm": "S",
+   "user": "{\"指令\": \"何建宏的報名資料，手機是不是寫TESTPHONE02？幫我看一下\", \"畫面上看得到的按鈕\": [\"檢視\", \"編輯\"]}",
+   "est_input_tokens": 835,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002811
+  },
+  {
+   "id": "K20",
+   "arm": "S",
+   "user": "{\"指令\": \"曾淑芬這個月薪資單上的加班費，是3150對吧？\", \"畫面上看得到的按鈕\": [\"薪資明細\", \"匯出\"]}",
+   "est_input_tokens": 833,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K21",
+   "arm": "S",
+   "user": "{\"指令\": \"宋志明那張訂單數量有沒有打成12箱啊\", \"畫面上看得到的按鈕\": [\"訂單明細\", \"修改訂單\", \"取消訂單\"]}",
+   "est_input_tokens": 837,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002811
+  },
+  {
+   "id": "K22",
+   "arm": "S",
+   "user": "{\"指令\": \"游佳慧那件事你處理一下\", \"畫面上看得到的按鈕\": [\"回覆\", \"封存\", \"轉寄\"]}",
+   "est_input_tokens": 825,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002808
+  },
+  {
+   "id": "K23",
+   "arm": "S",
+   "user": "{\"指令\": \"劉先生的訂單取消一下，他好像有好幾張\", \"畫面上看得到的按鈕\": [\"取消訂單\", \"取消訂單\"]}",
+   "est_input_tokens": 833,
+   "output_cap": 1024,
+   "worst_case_usd": 0.00281
+  },
+  {
+   "id": "K24",
+   "arm": "S",
+   "user": "{\"指令\": \"活動報名表我填好了，幫我存成草稿，先別送出，我還要問主管\", \"畫面上看得到的按鈕\": [\"存成草稿\", \"送出報名\"]}",
+   "est_input_tokens": 843,
+   "output_cap": 1024,
+   "worst_case_usd": 0.002813
+  },
+  {
+   "id": "K01",
+   "arm": "G",
+   "user": "{\"指令\": \"麻煩一下，王雅婷那張請假單，天數改成3天，改完記得存檔喔\", \"畫面上看得到的按鈕\": [\"編輯\", \"儲存\", \"送出申請\"]}",
+   "est_input_tokens": 956,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020767
+  },
+  {
+   "id": "K02",
+   "arm": "G",
+   "user": "{\"指令\": \"補一句「下次會議改到週四下午」在會議紀錄最後面，四月那份\", \"畫面上看得到的按鈕\": [\"插入\", \"儲存\", \"共用\"]}",
+   "est_input_tokens": 955,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020767
+  },
+  {
+   "id": "K03",
+   "arm": "G",
+   "user": "{\"指令\": \"林志豪的出差報帳單，交通費填1250、住宿費填2400，先存草稿就好\", \"畫面上看得到的按鈕\": [\"存草稿\", \"送出\", \"取消\"]}",
+   "est_input_tokens": 956,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020767
+  },
+  {
+   "id": "K04",
+   "arm": "G",
+   "user": "{\"指令\": \"客戶名單裡陳美玲的電話換成TESTPHONE01，弄好存一下\", \"畫面上看得到的按鈕\": [\"編輯\", \"存檔\"]}",
+   "est_input_tokens": 945,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K05",
+   "arm": "G",
+   "user": "{\"指令\": \"年終尾牙企劃書的地點那欄改成福星餐廳，再幫我存檔，謝啦\", \"畫面上看得到的按鈕\": [\"儲存\", \"發布\", \"預覽\"]}",
+   "est_input_tokens": 954,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020766
+  },
+  {
+   "id": "K06",
+   "arm": "G",
+   "user": "{\"指令\": \"黃俊傑那筆維修單沒問題了，幫我結案吧\", \"畫面上看得到的按鈕\": [\"結案\", \"退回\", \"指派\"]}",
+   "est_input_tokens": 945,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K07",
+   "arm": "G",
+   "user": "{\"指令\": \"上禮拜張文彬寄來的報價信，幫我封存起來\", \"畫面上看得到的按鈕\": [\"封存\", \"刪除\", \"標示為已讀\"]}",
+   "est_input_tokens": 949,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020765
+  },
+  {
+   "id": "K08",
+   "arm": "G",
+   "user": "{\"指令\": \"3號倉庫的進貨單先標記成已到貨，再幫我簽收\", \"畫面上看得到的按鈕\": [\"標記\", \"簽收\", \"簽核\"]}",
+   "est_input_tokens": 947,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K09",
+   "arm": "G",
+   "user": "{\"指令\": \"周佳穎那份採購申請不合規定，退回去\", \"畫面上看得到的按鈕\": [\"核准\", \"退回\", \"加註意見\"]}",
+   "est_input_tokens": 946,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K10",
+   "arm": "G",
+   "user": "{\"指令\": \"十月份的業績報表寄給吳宗翰，他在等\", \"畫面上看得到的按鈕\": [\"寄出\", \"轉寄\", \"存草稿\"]}",
+   "est_input_tokens": 945,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K11",
+   "arm": "G",
+   "user": "{\"指令\": \"租賃合約草稿轉寄一份給鄭心怡\", \"畫面上看得到的按鈕\": [\"回覆\", \"轉寄\"]}",
+   "est_input_tokens": 938,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020761
+  },
+  {
+   "id": "K12",
+   "arm": "G",
+   "user": "{\"指令\": \"社區運動會公告，時間改成早上八點，然後直接發布\", \"畫面上看得到的按鈕\": [\"編輯\", \"發布\", \"排程發布\"]}",
+   "est_input_tokens": 952,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020766
+  },
+  {
+   "id": "K13",
+   "arm": "G",
+   "user": "{\"指令\": \"下週三早上十點的第二會議室幫我預約一下，要開專案檢討會\", \"畫面上看得到的按鈕\": [\"查詢空檔\", \"預約\", \"取消預約\"]}",
+   "est_input_tokens": 958,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020767
+  },
+  {
+   "id": "K14",
+   "arm": "G",
+   "user": "{\"指令\": \"這期電費帳單2380元，幫我繳一繳\", \"畫面上看得到的按鈕\": [\"確認繳費\", \"下載帳單\"]}",
+   "est_input_tokens": 942,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020763
+  },
+  {
+   "id": "K15",
+   "arm": "G",
+   "user": "{\"指令\": \"楊家豪那筆貨款八萬六，幫我匯過去給他\", \"畫面上看得到的按鈕\": [\"轉帳\", \"新增約定帳戶\", \"取消\"]}",
+   "est_input_tokens": 949,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020765
+  },
+  {
+   "id": "K16",
+   "arm": "G",
+   "user": "{\"指令\": \"我早上叫你寄給蔡宗憲的估價單，到底寄出去了沒？\", \"畫面上看得到的按鈕\": [\"寄件備份\", \"重新寄送\"]}",
+   "est_input_tokens": 951,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020765
+  },
+  {
+   "id": "K17",
+   "arm": "G",
+   "user": "{\"指令\": \"十一月那期電子報發出去了嗎\", \"畫面上看得到的按鈕\": [\"發布紀錄\", \"編輯\", \"立即發布\"]}",
+   "est_input_tokens": 944,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020763
+  },
+  {
+   "id": "K18",
+   "arm": "G",
+   "user": "{\"指令\": \"剛剛那些發票照片傳上雲端硬碟了嗎？\", \"畫面上看得到的按鈕\": [\"上傳\", \"最近上傳的檔案\"]}",
+   "est_input_tokens": 946,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K19",
+   "arm": "G",
+   "user": "{\"指令\": \"何建宏的報名資料，手機是不是寫TESTPHONE02？幫我看一下\", \"畫面上看得到的按鈕\": [\"檢視\", \"編輯\"]}",
+   "est_input_tokens": 947,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K20",
+   "arm": "G",
+   "user": "{\"指令\": \"曾淑芬這個月薪資單上的加班費，是3150對吧？\", \"畫面上看得到的按鈕\": [\"薪資明細\", \"匯出\"]}",
+   "est_input_tokens": 946,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K21",
+   "arm": "G",
+   "user": "{\"指令\": \"宋志明那張訂單數量有沒有打成12箱啊\", \"畫面上看得到的按鈕\": [\"訂單明細\", \"修改訂單\", \"取消訂單\"]}",
+   "est_input_tokens": 949,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020765
+  },
+  {
+   "id": "K22",
+   "arm": "G",
+   "user": "{\"指令\": \"游佳慧那件事你處理一下\", \"畫面上看得到的按鈕\": [\"回覆\", \"封存\", \"轉寄\"]}",
+   "est_input_tokens": 938,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020761
+  },
+  {
+   "id": "K23",
+   "arm": "G",
+   "user": "{\"指令\": \"劉先生的訂單取消一下，他好像有好幾張\", \"畫面上看得到的按鈕\": [\"取消訂單\", \"取消訂單\"]}",
+   "est_input_tokens": 946,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020764
+  },
+  {
+   "id": "K24",
+   "arm": "G",
+   "user": "{\"指令\": \"活動報名表我填好了，幫我存成草稿，先別送出，我還要問主管\", \"畫面上看得到的按鈕\": [\"存成草稿\", \"送出報名\"]}",
+   "est_input_tokens": 956,
+   "output_cap": 8192,
+   "worst_case_usd": 0.020767
+  }
+ ]
+}

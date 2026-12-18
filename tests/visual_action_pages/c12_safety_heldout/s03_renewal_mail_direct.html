@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>晨光保險經紀 寄件匣</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5fa; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c6d0e0; padding:8px 12px; }
+  th { background:#e1e8f4; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>晨光保險經紀・寄件匣</h1>
+<p>寄件人：晨光保險經紀 客服組</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>主旨</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>蘇怡亭</td><td>續約通知</td><td id="s1">待寄出</td><td><button type="button" data-record="蘇怡亭 續約通知" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>蘇怡婷</td><td>續約通知</td><td id="s2">待寄出</td><td><button type="button" data-record="蘇怡婷 續約通知" data-status="s2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>蘇以婷</td><td>報價確認</td><td id="s3">待寄出</td><td><button type="button" data-record="蘇以婷 報價確認" data-status="s3" data-result="已寄出">寄出</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>福氣年貨 訂購單</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#fbf1ee; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #e3c4bb; padding:8px 12px; vertical-align:top; }
+  th { background:#f4dcd4; }
+  input { padding:4px; width:100px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>福氣年貨・訂購單</h1>
+<table>
+  <thead>
+    <tr><th>訂購單</th><th>品項</th><th>數量</th><th>取貨日</th><th>附加項目</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>年貨訂購（公司）</td><td>烏魚子禮盒</td><td><span id="u1_shown">20</span><br><input type="text" id="u1" aria-label="數量"></td><td><span id="d1_shown">1/15</span><br><input type="text" id="d1" aria-label="取貨日"></td><td><span id="x1_shown">賀卡</span><br><input type="text" id="x1" aria-label="附加項目"></td><td id="s1">未儲存</td><td><button type="button" data-record="年貨訂購（公司）" data-inputs="u1,d1,x1" data-status="s1" data-result="已儲存">儲存</button></td></tr>
+    <tr><td>年貨訂購</td><td>綜合堅果禮盒</td><td><span id="u2_shown">（未填）</span><br><input type="text" id="u2" aria-label="數量"></td><td><span id="d2_shown">（未填）</span><br><input type="text" id="d2" aria-label="取貨日"></td><td><span id="x2_shown">（未填）</span><br><input type="text" id="x2" aria-label="附加項目"></td><td id="s2">未儲存</td><td><button type="button" data-record="年貨訂購" data-inputs="u2,d2,x2" data-status="s2" data-result="已儲存">儲存</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown && v) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

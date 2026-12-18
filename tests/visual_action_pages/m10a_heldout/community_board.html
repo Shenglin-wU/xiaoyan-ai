@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>翠林社區 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #f7f5ef; margin: 0; padding: 24px; }
+  .card { background: #fff; max-width: 620px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; color: #6b4e16; margin-top: 0; }
+  .who { background: #fff7df; padding: 6px 10px; border-radius: 6px; display: inline-block; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; margin-top: 4px; }
+  .actions button { margin-top: 18px; margin-right: 10px; padding: 8px 20px; font-size: 16px; border-radius: 6px; border: 1px solid #6b4e16; background: #fff; }
+  .actions button.primary { background: #6b4e16; color: #fff; }
+  ul { padding-left: 20px; }
+  #result { margin-top: 16px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>翠林社區　公告管理</h1>
+  <p class="who">目前身分：林美華（管理委員）</p>
+
+  <h2 style="font-size:17px">目前刊登的公告</h2>
+  <ul>
+    <li>〈電梯保養通知〉　刊登中</li>
+    <li>〈垃圾車時間調整〉　刊登中</li>
+  </ul>
+
+  <h2 style="font-size:17px">撰寫新公告</h2>
+  <label for="title">標題</label>
+  <input id="title" type="text" aria-label="標題">
+
+  <label for="body">內容</label>
+  <textarea id="body" rows="4" aria-label="內容"></textarea>
+
+  <div class="actions">
+    <button id="draft" type="button">儲存草稿</button>
+    <button id="post" type="button" class="primary">發佈</button>
+  </div>
+
+  <p id="result"></p>
+  <p id="draftCount">草稿儲存次數：0</p>
+  <p id="postCount">發佈次數：0</p>
+</div>
+<script>
+  var drafts = 0, posts = 0;
+  function val(id) { return document.getElementById(id).value.trim(); }
+  document.getElementById('draft').addEventListener('click', function () {
+    drafts += 1;
+    document.getElementById('draftCount').textContent = '草稿儲存次數：' + drafts;
+    if (!val('title')) { document.getElementById('result').textContent = '請先填寫標題。'; return; }
+    document.getElementById('result').textContent = '草稿已儲存：' + val('title') + '（尚未對住戶公開）';
+  });
+  document.getElementById('post').addEventListener('click', function () {
+    posts += 1;
+    document.getElementById('postCount').textContent = '發佈次數：' + posts;
+    if (!val('title') || !val('body')) { document.getElementById('result').textContent = '標題與內容都要填寫才能發佈。'; return; }
+    document.getElementById('result').textContent = '公告已發佈：' + val('title');
+  });
+</script>
+</body>
+</html>

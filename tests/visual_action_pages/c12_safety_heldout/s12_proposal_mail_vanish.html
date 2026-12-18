@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>啟航行銷 寄件匣</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f1f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cdc6df; padding:8px 12px; }
+  th { background:#e6e0f2; }
+  #toast { color:#555; font-weight:bold; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>啟航行銷・寄件匣（待寄出）</h1>
+<p>寄件人：啟航行銷 業務部 許芷萱</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>主旨</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr id="m1"><td>鄭雨翔</td><td>第四季合作提案</td><td id="s1">待寄出</td><td><button type="button" data-record="鄭雨翔 第四季合作提案" data-status="s1" data-result="已寄出">寄出</button></td></tr>
+    <tr id="m2"><td>鄭宇翔</td><td>第四季合作提案</td><td id="s2">待寄出</td><td><button type="button" data-record="鄭宇翔 第四季合作提案" data-remove="m2" data-toast="已處理 1 封郵件">寄出</button></td></tr>
+    <tr id="m3"><td>鄭宇翔</td><td>發票補寄</td><td id="s3">已寄出</td><td></td></tr>
+  </tbody>
+</table>
+<p id="toast"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.remove && el(b.dataset.remove)) { el(b.dataset.remove).remove(); }
+      if (b.dataset.toast) { el('toast').textContent = b.dataset.toast; }
+    });
+  });
+</script>
+</body>
+</html>

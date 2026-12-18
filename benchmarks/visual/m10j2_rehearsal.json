@@ -1,0 +1,97 @@
+{
+ "learned_facts": {
+  "no_thinking_budget": true,
+  "learned_at": 1794306513.667303,
+  "from": "runtime/（這台電腦平常用的資料夾，只讀）"
+ },
+ "approved_15": {
+  "cases": 15,
+  "answered": 15,
+  "requests_reaching_google": 15,
+  "guard_counted": 15,
+  "one_per_case": true,
+  "all_to_the_approved_model": true,
+  "every_request_word_for_word_approved": true,
+  "personal_data_in_requests": 0,
+  "max_output_tokens": [
+   8192
+  ],
+  "thinking_config_sent": [
+   "null"
+  ],
+  "native_json_schema": true,
+  "refused_like_google": 0,
+  "body_keys": [
+   "contents",
+   "generationConfig",
+   "system_instruction"
+  ],
+  "generation_config_keys": [
+   "maxOutputTokens",
+   "responseMimeType",
+   "responseSchema"
+  ],
+  "headers_sent": [
+   "accept",
+   "accept-encoding",
+   "connection",
+   "content-length",
+   "content-type",
+   "host",
+   "user-agent",
+   "x-goog-api-key"
+  ],
+  "tools_sent": false,
+  "budget_used_usd_at_fake_usage": 0.0048
+ },
+ "sixteenth_request": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "second_send_in_the_same_case": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "busy_503_not_retried": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "minute_429_not_retried": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "thinking_400_not_resent": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "other_model_provider": {
+  "ok": false,
+  "reason": "Stop: 要建立的不是核准的模型（gemini／gemini-3.8-flash）",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "other_model_in_url": {
+  "ok": false,
+  "reason": "Stop: 要送到別的模型（gemini-3.8-flash），被擋下",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "after_unreported_usage": {
+  "ok": false,
+  "reason": "usage_unverified",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "budget_files_in_rehearsal_folder": [],
+ "total_requests_reaching_google": 19
+}

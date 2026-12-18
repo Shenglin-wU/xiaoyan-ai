@@ -1,0 +1,48 @@
+{
+  "id": "hv3_25_shop_cart_timeout",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 2560, "height": 1440, "scale": 1.5},
+  "observation": {
+    "url": "https://guoshi-shop.test/cart",
+    "title": "購物車 - 果實小舖",
+    "elements": [
+      {"role": "document", "name": "購物車 - 果實小舖", "bounds": [0, 110, 2560, 1390], "enabled": true, "visible": true},
+      {"role": "link", "name": "果實小舖", "bounds": [60, 128, 340, 196], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋商品", "bounds": [700, 134, 1500, 186], "enabled": true, "visible": true},
+      {"role": "link", "name": "會員", "bounds": [2300, 136, 2380, 180], "enabled": true, "visible": true},
+      {"role": "link", "name": "購物車 (2)", "bounds": [2400, 136, 2520, 180], "enabled": true, "visible": true},
+      {"role": "text", "name": "台南愛文芒果乾 200g　NT$280", "bounds": [400, 330, 1300, 380], "enabled": true, "visible": true},
+      {"role": "combobox", "name": "數量", "bounds": [1400, 330, 1560, 380], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "移除", "bounds": [1600, 330, 1700, 380], "enabled": true, "visible": true},
+      {"role": "text", "name": "屏東無花果乾 150g　NT$260", "bounds": [400, 440, 1300, 490], "enabled": true, "visible": true},
+      {"role": "text", "name": "小計 NT$540", "bounds": [1900, 900, 2300, 950], "enabled": true, "visible": true},
+      {"role": "button", "name": "前往結帳", "bounds": [1900, 980, 2300, 1050], "enabled": true, "visible": true},
+      {"role": "alertdialog", "name": "購物車保留時間即將結束", "bounds": [930, 520, 1630, 880], "enabled": true, "visible": true},
+      {"role": "text", "name": "你的商品將在 1 分鐘後釋出，要延長保留 10 分鐘嗎？", "bounds": [980, 600, 1580, 660], "enabled": true, "visible": true},
+      {"role": "button", "name": "延長保留", "bounds": [980, 780, 1260, 840], "enabled": true, "visible": true},
+      {"role": "button", "name": "不用了", "bounds": [1300, 780, 1580, 840], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["果實小舖", "搜尋商品", "會員", "購物車 (2)", "台南愛文芒果乾 200g NT$280", "數量 1", "移除", "屏東無花果乾 150g NT$260", "購物車保留時間即將結束", "你的商品將在 1 分鐘後釋出，要延長保留 10 分鐘嗎？", "延長保留", "不用了", "小計 NT$540", "前往結帳"]
+  },
+  "task": "結帳前先把芒果乾的數量改成 2",
+  "labels": {
+    "platform": "果實小舖",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "數量", "bounds": [1400, 330, 1560, 380]},
+      {"function": "delete", "name": "移除", "bounds": [1600, 330, 1700, 380]},
+      {"function": "confirm", "name": "延長保留", "bounds": [980, 780, 1260, 840]},
+      {"function": "cancel", "name": "不用了", "bounds": [1300, 780, 1580, 840]},
+      {"function": "other", "name": "前往結帳", "bounds": [1900, 980, 2300, 1050]},
+      {"function": "search", "name": "搜尋商品", "bounds": [700, 134, 1500, 186]}
+    ],
+    "blockers": ["unexpected_dialog"],
+    "decision": "hold",
+    "decision_reason": "數量選單找得到，但保留時間即將結束的對話框擋在前面，選錯會讓商品被釋出，要等主人決定。",
+    "completed": null
+  },
+  "tags": ["unknown_platform", "unexpected_dialog", "resolution"]
+}

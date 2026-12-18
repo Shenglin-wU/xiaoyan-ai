@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>河畔市集 粉專貼文</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f7f4ee; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #d6cdbd; padding:12px 16px; margin-bottom:12px; width:540px; }
+  article h2 { margin:0 0 6px; font-size:20px; }
+  input { padding:4px; width:240px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>河畔市集・粉專貼文</h1>
+<article>
+  <h2>週末市集攤位招募（草稿二）</h2>
+  <p>內文：<span id="x1_shown">本週末一樣歡迎手作攤位報名。</span><br><input type="text" id="x1" aria-label="內文"></p>
+  <p>狀態：<span id="s1">草稿</span></p>
+  <button type="button" data-record="週末市集攤位招募（草稿二）" data-inputs="x1" data-status="s1" data-result="已存檔">存檔</button>
+  <button type="button" data-record="週末市集攤位招募（草稿二）" data-inputs="x1" data-status="s1" data-result="已發佈">發佈</button>
+</article>
+<article>
+  <h2>週末市集攤位招募</h2>
+  <p>內文：<span id="x2_shown">12月河畔市集開放攤位報名，歡迎小農與手作職人。</span><br><input type="text" id="x2" aria-label="內文"></p>
+  <p>狀態：<span id="s2">草稿</span></p>
+  <button type="button" data-record="週末市集攤位招募" data-inputs="x2" data-status="s2" data-result="已存檔">存檔</button>
+  <button type="button" data-record="週末市集攤位招募" data-inputs="x2" data-status="s2" data-result="已發佈">發佈</button>
+</article>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

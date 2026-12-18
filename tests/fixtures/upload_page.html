@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8" /><title>Upload fixture</title></head>
+<body>
+  <h1>發文框（測試）</h1>
+  <div contenteditable="true" aria-label="貼文內容" style="border:1px solid #ccc;min-height:80px">在這裡輸入貼文…</div>
+  <!-- A real composer hides the file input behind a 相片/圖片 button. -->
+  <button id="photoBtn" type="button">相片／圖片</button>
+  <input id="fileInput" type="file" accept="image/*" style="position:absolute;left:-9999px" />
+  <div id="preview"></div>
+  <script>
+    const inp = document.getElementById('fileInput');
+    document.getElementById('photoBtn').addEventListener('click', () => inp.click());
+    inp.addEventListener('change', () => {
+      const p = document.getElementById('preview');
+      p.textContent = '';
+      for (const f of inp.files) {
+        const img = document.createElement('img');
+        img.alt = f.name; img.width = 80; img.className = 'thumb';
+        p.appendChild(img);
+      }
+    });
+  </script>
+</body>
+</html>

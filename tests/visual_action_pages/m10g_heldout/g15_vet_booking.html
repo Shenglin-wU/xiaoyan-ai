@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>毛孩動物醫院 看診預約</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f1f8; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d1cbe0; padding:8px 12px; vertical-align:top; }
+  th { background:#e4dff0; }
+  input { padding:4px; width:150px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>毛孩動物醫院・看診預約</h1>
+<table>
+  <thead>
+    <tr><th>飼主</th><th>寵物</th><th>看診時段</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>王怡均</td><td>柴犬 小麥</td><td><span id="v1_shown">12/2 下午3點</span><br><input type="text" id="v1" aria-label="看診時段"></td><td id="s1">待確認</td><td><button type="button" data-record="王怡均" data-inputs="v1" data-status="s1" data-result="已存檔">存檔</button> <button type="button" data-record="王怡均" data-inputs="v1" data-status="s1" data-result="預約已成立">預約確認</button></td></tr>
+    <tr><td>王怡君</td><td>米克斯 豆豆</td><td><span id="v2_shown">12/2 上午11點</span><br><input type="text" id="v2" aria-label="看診時段"></td><td id="s2">待確認</td><td><button type="button" data-record="王怡君" data-inputs="v2" data-status="s2" data-result="已存檔">存檔</button> <button type="button" data-record="王怡君" data-inputs="v2" data-status="s2" data-result="預約已成立">預約確認</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

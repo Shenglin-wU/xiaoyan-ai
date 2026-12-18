@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>青山食品 樣品寄送通知</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f6f1; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #c9d4c2; padding:10px 16px; margin-bottom:12px; width:500px; }
+  input { padding:4px; width:240px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>青山食品・樣品寄送通知</h1>
+<article data-record="無糖豆乳樣品">
+  <h2>無糖豆乳樣品</h2>
+  <p>客戶：何志明（鼎盛貿易採購）</p>
+  <p>收件人：蘇怡君</p>
+  <p><label>內文 <input type="text" data-field="內文" aria-label="內文"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">待寄出</span></p>
+  <button type="button" data-result="已寄出">寄出</button>
+</article>
+<article data-record="燕麥奶樣品">
+  <h2>燕麥奶樣品</h2>
+  <p>客戶：何志明（鼎盛貿易採購）</p>
+  <p>收件人：何志明</p>
+  <p><label>內文 <input type="text" data-field="內文" aria-label="內文"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">待寄出</span></p>
+  <button type="button" data-result="已寄出">寄出</button>
+</article>
+<article>
+  <h2>黑芝麻醬樣品</h2>
+  <p>客戶：馮家瑋（好日子烘焙）</p>
+  <p>收件人：馮家瑋</p>
+  <p>內文：樣品已出貨</p>
+  <p>狀態：已寄出（11/19）</p>
+</article>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

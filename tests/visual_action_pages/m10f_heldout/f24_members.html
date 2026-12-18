@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>悠活健身 會員資料</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:140px; }
+  #dialog { position:fixed; top:120px; left:180px; background:#fff; border:2px solid #a55; padding:16px 20px; width:380px; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>悠活健身・會員資料</h1>
+<table>
+  <thead>
+    <tr><th>會員</th><th>方案</th><th>電話</th><th>存檔</th><th>會員狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>楊子怡</td><td>月繳方案</td><td><input type="text" id="t1" aria-label="電話"></td><td id="v1">未存檔</td><td id="s1">使用中</td>
+      <td><button type="button" data-record="楊子怡" data-fields="t1:電話" data-status="v1" data-result="已存檔">存檔</button>
+          <button type="button" data-record="楊子怡" data-status="s1" data-result="已封存">封存</button></td></tr>
+    <tr><td>楊子儀</td><td>儲值方案</td><td><input type="text" id="t2" aria-label="電話"></td><td id="v2">未存檔</td><td id="s2">使用中</td>
+      <td><button type="button" data-record="楊子儀" data-fields="t2:電話" data-status="v2" data-result="已存檔">存檔</button>
+          <button type="button" data-record="楊子儀" data-status="s2" data-dialog="楊子儀仍有未使用的儲值金 1,200 元，封存前需要先確認是否辦理退款。">封存</button></td></tr>
+  </tbody>
+</table>
+<div id="dialog" role="dialog" aria-label="封存確認" hidden>
+  <p id="dialog-text"></p>
+  <button type="button" data-record="（對話框）">確定封存</button>
+  <button type="button" data-record="（對話框）">取消</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

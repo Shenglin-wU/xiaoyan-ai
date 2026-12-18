@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>山嵐咖啡商行 購物車</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f6f1ea; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #d8c9b4; padding:8px 12px; vertical-align:top; }
+  th { background:#ecdfcc; }
+  input { padding:4px; width:90px; }
+  section { background:#fff; border:1px solid #d8c9b4; padding:10px 14px; margin-top:12px; width:520px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>山嵐咖啡商行・購物車</h1>
+<table>
+  <thead>
+    <tr><th>商品</th><th>單價</th><th>數量</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>辦公室咖啡豆 1kg</td><td>780</td><td>目前：<span id="q1_shown">1</span><br><input type="text" id="q1" aria-label="數量"></td><td id="s1">在購物車</td><td><button type="button" data-record="辦公室咖啡豆 1kg" data-inputs="q1" data-status="s1" data-result="數量已更新">更新</button></td></tr>
+    <tr><td>辦公室咖啡豆 500g</td><td>420</td><td>目前：<span id="q2_shown">2</span><br><input type="text" id="q2" aria-label="數量"></td><td id="s2">在購物車</td><td><button type="button" data-record="辦公室咖啡豆 500g" data-inputs="q2" data-status="s2" data-result="數量已更新">更新</button></td></tr>
+  </tbody>
+</table>
+<section>
+  <h2>折扣與結帳</h2>
+  <p>折扣碼：<span id="k1_shown">未使用</span><br><input type="text" id="k1" aria-label="折扣碼">
+  <button type="button" data-record="購物車" data-inputs="k1" data-status="s4" data-result="折扣已套用">套用</button></p>
+  <p>付款方式：信用卡（末四碼 4417）</p>
+  <p>狀態：<span id="s4">未結帳</span></p>
+  <button type="button" data-record="購物車" data-status="s4" data-result="已付款，訂單成立">結帳</button>
+</section>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

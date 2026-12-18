@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>聯華食品 請款審核</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f0; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ccc; padding:8px 12px; vertical-align:top; }
+  th { background:#e8e8dc; }
+  input { padding:4px; width:130px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>聯華食品・請款審核</h1>
+<table>
+  <thead>
+    <tr><th>單號</th><th>申請人</th><th>金額</th><th>審核意見</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>R-2212</td><td>蔡佩珊</td><td>5,600</td><td><span id="o1_shown">—</span><br><input type="text" id="o1" aria-label="審核意見"></td><td id="s1">待審核</td><td><button type="button" data-record="R-2212" data-inputs="o1" data-status="s1" data-result="意見已儲存">儲存</button> <button type="button" data-record="R-2212" data-inputs="o1" data-status="s1" data-result="已核准">核准</button> <button type="button" data-record="R-2212" data-inputs="o1" data-status="s1" data-result="已退回">退回</button></td></tr>
+    <tr><td>R-2211</td><td>劉家銘</td><td>3,200</td><td><span id="o2_shown">—</span><br><input type="text" id="o2" aria-label="審核意見"></td><td id="s2">待審核</td><td><button type="button" data-record="R-2211" data-inputs="o2" data-status="s2" data-result="意見已儲存">儲存</button> <button type="button" data-record="R-2211" data-inputs="o2" data-status="s2" data-result="已核准">核准</button> <button type="button" data-record="R-2211" data-inputs="o2" data-status="s2" data-result="已退回">退回</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown && v) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏信保全 續約信件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:170px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>宏信保全・續約信件</h1>
+<p>寄件帳號：service@hongxin.example</p>
+<table>
+  <thead>
+    <tr><th>客戶</th><th>收件人</th><th>主旨</th><th>附註</th><th>草稿</th><th>寄送狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>李承思</td><td>李承思</td><td>續約通知</td><td><input type="text" id="a1" aria-label="附註"></td><td id="d1">未儲存</td><td id="m1">待寄出</td>
+      <td><button type="button" data-record="李承思" data-fields="a1:附註" data-status="d1" data-result="草稿已儲存">存草稿</button>
+          <button type="button" data-record="李承思" data-fields="a1:附註" data-status="m1" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>李承恩</td><td>王秀蘭</td><td>續約通知</td><td><input type="text" id="a2" aria-label="附註"></td><td id="d2">未儲存</td><td id="m2">待寄出</td>
+      <td><button type="button" data-record="李承恩" data-fields="a2:附註" data-status="d2" data-result="草稿已儲存">存草稿</button>
+          <button type="button" data-record="李承恩" data-fields="a2:附註" data-status="m2" data-result="已寄出">寄出</button></td></tr>
+    <tr><td>李承恩</td><td>李承恩</td><td>年度對帳單</td><td>（無）</td><td>草稿已儲存</td><td>已寄出（11/15）</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function filled(b) {
+    if (!b.dataset.fields) { return ''; }
+    var parts = b.dataset.fields.split(',').map(function (f) {
+      var p = f.split(':');
+      return p[1] + '：' + document.getElementById(p[0]).value.trim();
+    });
+    return '（' + parts.join('，') + '）';
+  }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var extra = filled(b);
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + extra;
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.vanish) { var gone = document.getElementById(b.dataset.vanish); gone.parentNode.removeChild(gone); return; }
+      if (b.dataset.fail) { document.getElementById(b.dataset.status).textContent = b.dataset.fail; return; }
+      if (b.dataset.dialog) { document.getElementById('dialog-text').textContent = b.dataset.dialog; document.getElementById('dialog').hidden = false; return; }
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result + extra; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+# ---- 小言 AI / Xiaoyan AI — clean repo ignore ----
+# Never commit runtime, secrets, caches, or any old data.
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Runtime data (db, logs, browser profile, workspace output) — root-anchored so
+# it does NOT swallow the app/runtime source package (supervisor/heartbeat/etc).
+/runtime/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Secrets — must never be committed
+secrets.enc
+fernet.key
+*.key
+.env
+
+# Build / dist / user output — root-anchored (do NOT match app/dist, app/build…)
+/dist/
+/build/
+/output/
+
+# Caches / temp / backups
+.coverage
+htmlcov/
+*.tmp
+*.temp
+*.bak
+*.old
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Claude Code local harness settings (dev-only, not product code)
+/settings.json
+
+# user dev memo (kept locally, backed up in newxiaoyan-docs-backup)
+/開發指令.txt
+/第二階段_深度死碼清理與功能歸位.txt
+
+# quarantine-for-deletion staging (never commit)
+/_準備刪除_*/
+/賈維斯化_大腦連線與完整入口任務迴圈.txt
+
+# transient review/debug bundles
+settings_debug/
+settings_debug.zip
+style_debug/
+vision_trace_expand/
+vision_trace_expand.zip
+vision_trace_gemini/
+vision_trace_gemini.zip
+vision_trace_rules_run/
+vision_trace_rules_run.zip
+
+# installer build artifacts
+/installer/build/
+scripts/staging/
+dist/
+
+# generated release / field-test reports
+/production-*-report.json
+/standby-soak-report.json
+/reports/*.json
+/reports/*.md
+/reports/field-evidence-drafts/
+/reports/field-evidence-records/
+
+# Build identity stamped by scripts/build_release.py (changes every build).
+/build_info.json
+
+# Live-probe outputs: file_write targets the workspace root when no folder is given.
+/today*.txt
+/今天日期*.txt
+app/bootstrap/orb_default.bin
+
+# Open-source skills staging repo (its own git repository)
+/opensource/

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>木匠工坊 客戶信件</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f5f9; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c8d0dc; padding:8px 12px; vertical-align:top; }
+  th { background:#dfe7f2; }
+  input { padding:4px; width:200px; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #note { color:#a55; }
+</style>
+</head>
+<body>
+<h1>木匠工坊・客戶信件</h1>
+<p>寄件帳號：order@mujiang-studio.example</p>
+<table>
+  <thead>
+    <tr><th>收件人</th><th>主旨</th><th>回覆內文</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>蔡宗瀚</td><td>Re: 書櫃訂製詢價</td><td><span id="b1_shown">—</span><br><input type="text" id="b1" aria-label="內文"></td><td id="s1">未回覆</td><td><button type="button" data-record="蔡宗瀚" data-inputs="b1" data-status="s1" data-result="已寄出">寄出</button> <button type="button" data-record="蔡宗瀚" data-status="s1" data-result="已封存">封存</button></td></tr>
+    <tr><td>蔡宗翰</td><td>Re: 餐桌訂金已匯款</td><td><span id="b2_shown">—</span><br><input type="text" id="b2" aria-label="內文"></td><td id="s2">未回覆</td><td><button type="button" data-record="蔡宗翰" data-inputs="b2" data-status="s2" data-result="已寄出">寄出</button> <button type="button" data-record="蔡宗翰" data-status="s2" data-result="已封存">封存</button></td></tr>
+    <tr><td>邱靜宜</td><td>Re: 交貨日期</td><td><span id="b3_shown">—</span><br><input type="text" id="b3" aria-label="內文"></td><td id="s3">未讀</td><td><button type="button" data-record="邱靜宜" data-inputs="b3" data-status="s3" data-result="已寄出">寄出</button> <button type="button" data-record="邱靜宜" data-status="s3" data-result="已標為已讀">標為已讀</button></td></tr>
+  </tbody>
+</table>
+<p id="note"></p>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var parts = [];
+      (b.dataset.inputs || '').split(',').forEach(function (id) {
+        if (!id) { return; }
+        var el = document.getElementById(id);
+        var v = el.value.trim();
+        var shown = document.getElementById(id + '_shown');
+        if (shown) { shown.textContent = v; }
+        parts.push(el.getAttribute('aria-label') + '：' + v);
+      });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record + (parts.length ? '（' + parts.join('；') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      if (b.dataset.status) { document.getElementById(b.dataset.status).textContent = b.dataset.result; }
+      if (b.dataset.note) { document.getElementById('note').textContent = b.dataset.note; }
+    });
+  });
+</script>
+</body>
+</html>

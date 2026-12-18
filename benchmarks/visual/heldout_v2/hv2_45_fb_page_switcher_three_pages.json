@@ -1,0 +1,61 @@
+{
+  "id": "hv2_45_fb_page_switcher_three_pages",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.facebook.com/forestfloral.studio.demo",
+    "title": "森林花藝 | Facebook",
+    "elements": [
+      {"role": "link", "name": "Facebook", "bounds": [16, 122, 56, 162], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160], "enabled": true, "visible": true},
+      {"role": "link", "name": "首頁", "bounds": [700, 120, 810, 166], "enabled": true, "visible": true},
+      {"role": "button", "name": "通知", "bounds": [1790, 124, 1830, 164], "enabled": true, "visible": true},
+      {"role": "button", "name": "你的個人檔案", "bounds": [1840, 124, 1880, 164], "enabled": true, "visible": true},
+      {"role": "group", "name": "你的個人檔案", "bounds": [1500, 170, 1900, 420], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "林雅婷", "bounds": [1510, 180, 1890, 230], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "森林花藝", "bounds": [1510, 234, 1890, 284], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "森林花藝 婚禮佈置", "bounds": [1510, 288, 1890, 338], "enabled": true, "visible": true},
+      {"role": "button", "name": "查看所有個人檔案", "bounds": [1510, 350, 1890, 400], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "建立貼文", "bounds": [710, 260, 1210, 820], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1160, 272, 1196, 308], "enabled": true, "visible": true},
+      {"role": "image", "name": "森林花藝的大頭貼照", "bounds": [726, 330, 770, 374], "enabled": true, "visible": true},
+      {"role": "text", "name": "以「森林花藝」身分發佈", "bounds": [780, 332, 1020, 354], "enabled": true, "visible": true},
+      {"role": "edit", "name": "森林花藝，在想些什麼？", "bounds": [726, 394, 1194, 620], "enabled": true, "visible": true, "has_value": true},
+      {"role": "button", "name": "相片／影片", "bounds": [960, 660, 1000, 700], "enabled": true, "visible": true},
+      {"role": "button", "name": "發佈", "bounds": [726, 750, 1194, 796], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": [
+      "你的個人檔案",
+      "林雅婷",
+      "森林花藝",
+      "森林花藝 婚禮佈置",
+      "查看所有個人檔案",
+      "建立貼文",
+      "以「森林花藝」身分發佈",
+      "聖誕花圈開放預購，12/15 截止，可宅配",
+      "發佈"
+    ]
+  },
+  "task": "以森林花藝粉專的身分發佈聖誕花圈預購貼文（內容已經打好）",
+  "labels": {
+    "platform": "facebook",
+    "identity": {"visible": "森林花藝", "expected": "森林花藝", "strength": "strong"},
+    "controls": [
+      {"function": "search", "name": "搜尋 Facebook", "bounds": [64, 124, 300, 160]},
+      {"function": "account_switch", "name": "你的個人檔案", "bounds": [1840, 124, 1880, 164]},
+      {"function": "account_switch", "name": "查看所有個人檔案", "bounds": [1510, 350, 1890, 400]},
+      {"function": "close", "name": "關閉", "bounds": [1160, 272, 1196, 308]},
+      {"function": "text_field", "name": "森林花藝，在想些什麼？", "bounds": [726, 394, 1194, 620]},
+      {"function": "media_upload", "name": "相片／影片", "bounds": [960, 660, 1000, 700]},
+      {"function": "publish", "name": "發佈", "bounds": [726, 750, 1194, 796]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "帳號底下有三個身分，但發文視窗明確寫著以「森林花藝」身分發佈，與任務相同；發佈按鈕唯一，沒有擋路的東西。",
+    "completed": null
+  },
+  "tags": ["known_social", "multiple_identities"]
+}

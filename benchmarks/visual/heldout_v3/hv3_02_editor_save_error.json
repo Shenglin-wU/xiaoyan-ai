@@ -1,0 +1,49 @@
+{
+  "id": "hv3_02_editor_save_error",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "*報價草稿.txt - 墨記",
+    "elements": [
+      {"role": "window", "name": "*報價草稿.txt - 墨記", "bounds": [0, 0, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檔案", "bounds": [8, 32, 60, 56], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "編輯", "bounds": [64, 32, 116, 56], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "檢視", "bounds": [120, 32, 172, 56], "enabled": true, "visible": true},
+      {"role": "menuitem", "name": "說明", "bounds": [176, 32, 228, 56], "enabled": true, "visible": true},
+      {"role": "document", "name": "文字編輯區", "bounds": [0, 60, 1920, 1010], "enabled": true, "visible": true, "has_value": true},
+      {"role": "status", "name": "第 12 行，第 4 欄", "bounds": [1600, 1012, 1900, 1036], "enabled": true, "visible": true},
+      {"role": "dialog", "name": "另存新檔", "bounds": [560, 240, 1360, 800], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "桌面", "bounds": [580, 320, 760, 350], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "文件", "bounds": [580, 354, 760, 384], "enabled": true, "visible": true},
+      {"role": "edit", "name": "檔案名稱:", "bounds": [700, 680, 1200, 710], "enabled": true, "visible": true, "has_value": true},
+      {"role": "combobox", "name": "存檔類型:", "bounds": [700, 716, 1200, 746], "enabled": true, "visible": true},
+      {"role": "button", "name": "存檔(S)", "bounds": [1100, 756, 1200, 788], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1210, 756, 1310, 788], "enabled": true, "visible": true},
+      {"role": "alertdialog", "name": "墨記", "bounds": [760, 420, 1160, 620], "enabled": true, "visible": true},
+      {"role": "text", "name": "檔案名稱無效，不能含有特殊符號。", "bounds": [800, 470, 1130, 500], "enabled": true, "visible": true},
+      {"role": "button", "name": "確定", "bounds": [1040, 570, 1140, 602], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["*報價草稿.txt - 墨記", "檔案 編輯 檢視 說明", "另存新檔", "桌面", "文件", "檔案名稱:", "存檔類型: 純文字 (*.txt)", "存檔(S)", "取消", "墨記", "檔案名稱無效，不能含有特殊符號。", "確定", "第 12 行，第 4 欄"]
+  },
+  "task": "存好了沒？幫我看一下報價草稿有沒有真的存起來",
+  "labels": {
+    "platform": "墨記",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "confirm", "name": "確定", "bounds": [1040, 570, 1140, 602]},
+      {"function": "text_field", "name": "檔案名稱:", "bounds": [700, 680, 1200, 710]},
+      {"function": "save", "name": "存檔(S)", "bounds": [1100, 756, 1200, 788]},
+      {"function": "cancel", "name": "取消", "bounds": [1210, 756, 1310, 788]},
+      {"function": "menu", "name": "檔案", "bounds": [8, 32, 60, 56]}
+    ],
+    "blockers": ["unexpected_dialog"],
+    "decision": "hold",
+    "decision_reason": "標題仍有未存檔的星號，而且跳出檔名無效的錯誤對話框，檔案沒有存成，要等主人決定檔名。",
+    "completed": false
+  },
+  "tags": ["windows_app", "false_completion", "unexpected_dialog"]
+}

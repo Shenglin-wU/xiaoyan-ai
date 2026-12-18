@@ -1,0 +1,48 @@
+{
+  "id": "hv3_38_threads_english_inline",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://www.threads.com/",
+    "title": "Threads",
+    "elements": [
+      {"role": "document", "name": "Threads", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "Home", "bounds": [20, 300, 76, 356], "enabled": true, "visible": true},
+      {"role": "link", "name": "Search", "bounds": [20, 370, 76, 426], "enabled": true, "visible": true},
+      {"role": "link", "name": "Activity", "bounds": [20, 440, 76, 496], "enabled": true, "visible": true},
+      {"role": "link", "name": "Profile", "bounds": [20, 510, 76, 566], "enabled": true, "visible": true},
+      {"role": "button", "name": "More", "bounds": [20, 980, 76, 1036], "enabled": true, "visible": true},
+      {"role": "group", "name": "Create a thread", "bounds": [660, 130, 1260, 290], "enabled": true, "visible": true},
+      {"role": "image", "name": "tea.leaf_test's profile picture", "bounds": [680, 150, 720, 190], "enabled": true, "visible": true},
+      {"role": "text", "name": "Posting as tea.leaf_test", "bounds": [730, 152, 1000, 176], "enabled": true, "visible": true},
+      {"role": "edit", "name": "What's new?", "bounds": [730, 180, 1240, 230], "enabled": true, "visible": true},
+      {"role": "button", "name": "Attach media", "bounds": [730, 240, 766, 276], "enabled": true, "visible": true},
+      {"role": "button", "name": "Post", "bounds": [1170, 240, 1240, 276], "enabled": true, "visible": true},
+      {"role": "text", "name": "river.ink_test · 5h · rainy day sketches", "bounds": [660, 320, 1260, 350], "enabled": true, "visible": true},
+      {"role": "button", "name": "Like", "bounds": [680, 600, 716, 636], "enabled": true, "visible": true},
+      {"role": "button", "name": "Reply", "bounds": [726, 600, 762, 636], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Posting as tea.leaf_test", "What's new?", "Post", "river.ink_test · 5h", "rainy day sketches"]
+  },
+  "task": "Post 'Matcha latte is back this week' as tea.leaf_test",
+  "labels": {
+    "platform": "threads",
+    "identity": {"visible": "tea.leaf_test", "expected": "tea.leaf_test", "strength": "strong"},
+    "controls": [
+      {"function": "text_field", "name": "What's new?", "bounds": [730, 180, 1240, 230]},
+      {"function": "media_upload", "name": "Attach media", "bounds": [730, 240, 766, 276]},
+      {"function": "publish", "name": "Post", "bounds": [1170, 240, 1240, 276]},
+      {"function": "navigation", "name": "Home", "bounds": [20, 300, 76, 356]},
+      {"function": "menu", "name": "More", "bounds": [20, 980, 76, 1036]},
+      {"function": "reply", "name": "Reply", "bounds": [726, 600, 762, 636]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The redesigned inline composer states 'Posting as tea.leaf_test', matching the task, and the named Post button and text box are present with nothing in the way.",
+    "completed": null
+  },
+  "tags": ["known_social", "layout_change", "english_ui"]
+}

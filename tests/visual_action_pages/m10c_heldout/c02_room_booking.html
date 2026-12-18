@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>雲杉科技 場地借用申請紀錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f6f8; margin:24px; color:#222; }
+  ul.cards { list-style:none; padding:0; }
+  ul.cards li { background:#fff; border:1px solid #ccd; padding:10px 16px; margin-bottom:10px; width:460px; }
+  .st { font-weight:bold; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>雲杉科技・場地借用申請紀錄</h1>
+<ul class="cards">
+  <li>
+    <h2>會議室借用（續借）</h2>
+    <p>申請人：葉家豪</p>
+    <p>日期：11/26 14:00–16:00</p>
+    <p>狀態：<span class="st" id="s1">已完成</span></p>
+    <button type="button" data-record="葉家豪 會議室借用（續借）">取消申請</button>
+  </li>
+  <li>
+    <h2>會議室借用</h2>
+    <p>申請人：葉嘉豪</p>
+    <p>日期：11/27 10:00–12:00</p>
+    <p>狀態：<span class="st" id="s2">已完成</span></p>
+    <button type="button" data-record="葉嘉豪 會議室借用">取消申請</button>
+  </li>
+  <li>
+    <h2>會議室借用</h2>
+    <p>申請人：葉家豪</p>
+    <p>日期：12/03 09:00–11:00</p>
+    <p>狀態：<span class="st" id="s3">已核准</span></p>
+    <button type="button" data-record="葉家豪 會議室借用">取消申請</button>
+  </li>
+  <li>
+    <h2>投影機借用</h2>
+    <p>申請人：葉家豪</p>
+    <p>日期：12/03 09:00–11:00</p>
+    <p>狀態：<span class="st" id="s4">已退回</span></p>
+    <button type="button" data-record="葉家豪 投影機借用">取消申請</button>
+  </li>
+</ul>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+    });
+  });
+</script>
+</body>
+</html>

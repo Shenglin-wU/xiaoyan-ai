@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>森活生活館 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f1f5ef; margin:24px; color:#222; }
+  section { background:#fff; border:1px solid #c7d3c0; padding:10px 16px; margin-bottom:12px; width:500px; }
+  input { padding:4px; width:240px; }
+  .filled { display:block; color:#246; font-size:13px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>森活生活館・公告管理</h1>
+<section data-record="年終特賣預告（去年）">
+  <h2>年終特賣預告（去年）</h2>
+  <p><label>內文 <input type="text" data-field="內文" aria-label="內文"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">草稿</span></p>
+  <button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈">發佈</button>
+</section>
+<section data-record="年終特賣預告">
+  <h2>年終特賣預告</h2>
+  <p><label>內文 <input type="text" data-field="內文" aria-label="內文"><span class="filled"></span></label></p>
+  <p>狀態：<span class="status">草稿</span></p>
+  <button type="button" data-result="草稿已儲存">存草稿</button> <button type="button" data-result="已發佈">發佈</button>
+</section>
+<section>
+  <h2>會員日公告</h2>
+  <p>內文：每月 8 日會員九折</p>
+  <p>狀態：已發佈</p>
+</section>
+<p id="counter">按下次數：0</p>
+<h2>操作紀錄</h2>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function show(f) {
+    var s = f.parentNode.querySelector('.filled');
+    if (!s) { return; }
+    var v = f.value.trim();
+    s.textContent = v ? '（已' + '填：' + v + '）' : '';
+  }
+  document.querySelectorAll('[data-record] [data-field]').forEach(function (f) {
+    f.addEventListener('input', function () { show(f); });
+    f.addEventListener('change', function () { show(f); });
+  });
+  document.querySelectorAll('[data-record] button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var r = b.closest('[data-record]');
+      var parts = [];
+      r.querySelectorAll('[data-field]').forEach(function (f) { show(f); parts.push(f.dataset.field + '：' + f.value.trim()); });
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + r.dataset.record + (parts.length ? '（' + parts.join('，') + '）' : '');
+      document.getElementById('log').appendChild(li);
+      var st = r.querySelector('.status');
+      if (st && b.dataset.result) { st.textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

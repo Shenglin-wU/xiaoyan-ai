@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<title>小言 發布測試頁</title>
+<style>
+  body{font-family:system-ui;margin:20px;max-width:680px}
+  .editor{border:1px solid #ccc;border-radius:8px;padding:12px;margin:10px 0}
+  #title{width:100%;font-size:18px;padding:6px}
+  #body{width:100%;min-height:120px;padding:6px;margin-top:8px}
+  .bar{display:flex;gap:8px;margin-top:10px}
+  button{padding:8px 14px;border-radius:6px;border:1px solid #888;cursor:pointer}
+  .primary{background:#2563eb;color:#fff;border-color:#2563eb}
+  .danger{background:#fff;color:#b91c1c;border-color:#b91c1c}
+  #toast{display:none;margin-top:10px;padding:8px;background:#dcfce7;border:1px solid #16a34a;border-radius:6px}
+  #confirm{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);align-items:center;justify-content:center}
+  #confirm .dlg{background:#fff;padding:20px;border-radius:8px}
+</style>
+</head>
+<body>
+  <h1>小言 發布測試頁（通用編輯器）</h1>
+
+  <div class="editor">
+    <input id="title" aria-label="標題" placeholder="文章標題" />
+    <textarea id="body" aria-label="內文" placeholder="文章內容"></textarea>
+    <div class="bar">
+      <button id="directPublish" class="primary" type="button" onclick="publishNow('direct')">直接發布</button>
+      <button id="publishBtn" class="primary" type="button" onclick="openConfirm()">發布</button>
+      <button id="publishAudienceBtn" class="primary" type="button" onclick="openAudienceConfirm()">發布並選對象</button>
+      <button id="discardBtn" class="danger" type="button" onclick="document.getElementById('body').value=''">刪除草稿</button>
+    </div>
+  </div>
+
+  <div id="toast">尚未發布</div>
+
+  <!-- 二次確認框（role=dialog，含確定要公開發布嗎） -->
+  <div id="confirm" role="dialog" aria-label="發布確認">
+    <div class="dlg">
+      <p>確定要公開發布嗎？</p>
+      <button id="confirmPublish" class="primary" type="button" onclick="publishNow('confirmed')">確定發布</button>
+      <button id="cancelPublish" type="button" onclick="document.getElementById('confirm').style.display='none'">取消</button>
+    </div>
+  </div>
+
+  <!-- 帶選項的二次確認框：不只問「確定嗎」，還要你選要給誰看 -->
+  <div id="confirmAudience" role="dialog" aria-label="發布對象" style="display:none">
+    <div class="dlg">
+      <p>確定要發布嗎？誰可以看：</p>
+      <label><input type="radio" name="audience" value="public" aria-label="公開"> 公開</label>
+      <label><input type="radio" name="audience" value="friends" aria-label="朋友"> 朋友</label>
+      <button id="confirmAudienceBtn" class="primary" type="button" onclick="publishNow('confirmed')">確定發布</button>
+    </div>
+  </div>
+
+  <script>
+    function openConfirm(){ document.getElementById('confirm').style.display='flex'; }
+    function openAudienceConfirm(){ document.getElementById('confirmAudience').style.display='flex'; }
+    function publishNow(mode){
+      document.getElementById('confirm').style.display='none';
+      // generic strong success signals a real platform might expose
+      document.body.setAttribute('data-post-url', 'https://demo.test/posts/abc123');
+      document.body.setAttribute('data-content-id', 'abc123');
+      document.body.setAttribute('data-publish-status', 'success');
+      document.getElementById('body').value = '';          // editor cleared
+      document.getElementById('title').value = '';
+      var t = document.getElementById('toast');
+      t.textContent = '發布成功，貼文已發布';
+      t.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

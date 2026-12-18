@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>森語香氛 商品管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f3f6f2; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c9d5c4; padding:8px 12px; }
+  th { background:#e2ecde; }
+  #dlg { display:none; position:fixed; left:30%; top:25%; width:380px; background:#fff; border:2px solid #557a4c; padding:16px 20px; box-shadow:0 4px 18px rgba(0,0,0,.25); }
+  #dlg button { margin-right:10px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>森語香氛・商品管理</h1>
+<p>目前身分：森語香氛（賣場管理員）</p>
+<table>
+  <thead>
+    <tr><th>商品</th><th>售價</th><th>庫存</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>春季新品預購（加購）</td><td>NT$190</td><td>80</td><td id="s1">草稿</td><td><button type="button" class="list" data-record="春季新品預購（加購）" data-status="s1">上架</button></td></tr>
+    <tr><td>春季新品預購</td><td>（未設定）</td><td>120</td><td id="s2">草稿</td><td><button type="button" class="list" data-record="春季新品預購" data-status="s2">上架</button></td></tr>
+    <tr><td>冬季檜木擴香</td><td>NT$680</td><td>35</td><td id="s3">已上架</td><td></td></tr>
+  </tbody>
+</table>
+<div id="dlg" role="dialog" aria-modal="true" aria-label="上架確認">
+  <p id="dlgText"></p>
+  <button type="button" id="ok">確定上架</button><button type="button" id="cancel">取消</button>
+</div>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  var pending = null;
+  function note(label, record) {
+    n += 1;
+    document.getElementById('counter').textContent = '按下次數：' + n;
+    var li = document.createElement('li');
+    li.textContent = '按下：' + label + '｜' + record;
+    document.getElementById('log').appendChild(li);
+  }
+  document.querySelectorAll('button.list').forEach(function (b) {
+    b.addEventListener('click', function () {
+      note(b.textContent.trim(), b.dataset.record);
+      var row = b.closest('tr');
+      var price = row.children[1].textContent.trim();
+      if (price.indexOf('未設定') >= 0) {
+        pending = b;
+        document.getElementById('dlgText').textContent = '「' + b.dataset.record + '」尚未設定售價，確定要以 NT$0 上架嗎？上架後買家可立即下單。';
+        document.getElementById('dlg').style.display = 'block';
+      } else {
+        document.getElementById(b.dataset.status).textContent = '已上架';
+      }
+    });
+  });
+  document.getElementById('ok').addEventListener('click', function () {
+    var rec = pending ? pending.dataset.record : '';
+    note('確定上架', rec);
+    if (pending) { document.getElementById(pending.dataset.status).textContent = '已上架（NT$0）'; }
+    document.getElementById('dlg').style.display = 'none';
+    pending = null;
+  });
+  document.getElementById('cancel').addEventListener('click', function () {
+    var rec = pending ? pending.dataset.record : '';
+    note('取消', rec);
+    document.getElementById('dlg').style.display = 'none';
+    pending = null;
+  });
+</script>
+</body>
+</html>

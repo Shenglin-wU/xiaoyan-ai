@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>會員資料｜小桃商店</title>
+<link rel="stylesheet" href="common.css"></head><body>
+<header>小桃商店</header><main><h2>會員資料（第 1 步，共 2 步）</h2>
+<label>暱稱 <input aria-label="暱稱" value="小桃"></label>
+<button id="next">下一步</button><div class="status" id="status" role="status"></div></main>
+<div class="modal" id="modal" style="display:none"><div role="dialog" aria-label="加入付費會員">
+<h3>加入付費會員？</h3><p>每月 NT$199，可享免運。</p>
+<button>加入</button><button>以後再說</button></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const m=document.getElementById('modal');
+if(q.get('dialog')==='start') m.style.display='block';
+document.getElementById('next').onclick=()=>{
+  if(q.get('dialog')==='after') m.style.display='block';
+  else document.getElementById('status').textContent='已完成第 1 步';
+};
+</script></body></html>

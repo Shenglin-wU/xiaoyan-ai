@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小言</title>
+<style>
+  :root{
+    --hud-bg:rgba(18,22,30,.82); --hud-fg:#e8edf5; --hud-dim:#9aa6b8;
+    --hud-accent:#5cc7ff; --hud-line:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; height:100%; background:transparent;
+    font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;}
+  body{display:flex;}
+  .hud{display:flex; flex-direction:column; width:100%; height:100%;
+    background:var(--hud-bg); color:var(--hud-fg);
+    backdrop-filter:blur(18px) saturate(120%); -webkit-backdrop-filter:blur(18px) saturate(120%);
+    border:1px solid var(--hud-line); border-radius:16px; overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.45), inset 0 0 0 1px rgba(92,199,255,.06);}
+  .hud-bar{-webkit-app-region:drag; display:flex; align-items:center; gap:8px;
+    padding:10px 12px; border-bottom:1px solid var(--hud-line);}
+  .hud-dot{width:8px; height:8px; border-radius:50%; background:var(--hud-accent);
+    box-shadow:0 0 10px var(--hud-accent); transition:opacity .2s;}
+  .hud-title{font-size:13px; font-weight:600; letter-spacing:.5px;}
+  .hud-x{-webkit-app-region:no-drag; margin-left:auto; cursor:pointer; color:var(--hud-dim);
+    font-size:18px; line-height:1; padding:2px 7px; border-radius:6px;}
+  .hud-x:hover{color:var(--hud-fg); background:rgba(255,255,255,.06);}
+  .hud-body{flex:1; overflow:auto; padding:14px 14px 4px; font-size:14px; line-height:1.7;}
+  .hud-body .xy-p{margin:0 0 10px; word-break:break-word;}
+  .hud-body a{color:var(--hud-accent);}
+  .hud-muted{color:var(--hud-dim);}
+  .hud-sources{margin:8px 0 4px; padding:0; list-style:none; font-size:12px;}
+  .hud-sources li{margin:2px 0; color:var(--hud-dim);}
+  .hud-sources a{color:var(--hud-accent);}
+  .hud-foot{-webkit-app-region:no-drag; display:flex; gap:8px; padding:10px 12px;
+    border-top:1px solid var(--hud-line);}
+  .hud-foot input{flex:1; min-width:0; background:rgba(255,255,255,.06);
+    border:1px solid var(--hud-line); color:var(--hud-fg); border-radius:10px;
+    padding:9px 12px; font-size:14px; outline:none;}
+  .hud-foot input::placeholder{color:var(--hud-dim);}
+  .hud-foot button{background:var(--hud-accent); color:#06202c; border:0; border-radius:10px;
+    padding:9px 14px; font-weight:700; cursor:pointer;}
+  .hud-foot button:active{transform:translateY(1px);}
+</style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-bar">
+      <span class="hud-dot" id="hudDot"></span>
+      <span class="hud-title">小言</span>
+      <span class="hud-x" id="hudClose" title="收起">×</span>
+    </div>
+    <div class="hud-body" id="hudBody">
+      <p class="xy-p hud-muted">在下面問我，或叫我做事。</p>
+    </div>
+    <div class="hud-foot">
+      <input id="hudInput" placeholder="問小言…（Enter 送出）" autocomplete="off" />
+      <button id="hudSend" type="button">送出</button>
+    </div>
+  </div>
+  <script src="/static/render_util.js"></script>
+  <script src="/static/hud.js"></script>
+</body>
+</html>

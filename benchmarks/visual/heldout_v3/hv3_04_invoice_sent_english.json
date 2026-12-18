@@ -1,0 +1,48 @@
+{
+  "id": "hv3_04_invoice_sent_english",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://app.ledgerly.test/invoices/INV-0417",
+    "title": "INV-0417 · Ledgerly",
+    "elements": [
+      {"role": "document", "name": "INV-0417 · Ledgerly", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "link", "name": "Ledgerly", "bounds": [24, 96, 160, 136], "enabled": true, "visible": true},
+      {"role": "link", "name": "Dashboard", "bounds": [24, 180, 220, 216], "enabled": true, "visible": true},
+      {"role": "link", "name": "Invoices", "bounds": [24, 224, 220, 260], "enabled": true, "visible": true},
+      {"role": "link", "name": "Clients", "bounds": [24, 268, 220, 304], "enabled": true, "visible": true},
+      {"role": "link", "name": "Reports", "bounds": [24, 312, 220, 348], "enabled": true, "visible": true},
+      {"role": "text", "name": "Signed in as Mira Chen", "bounds": [1600, 100, 1880, 130], "enabled": true, "visible": true},
+      {"role": "button", "name": "New invoice", "bounds": [1720, 150, 1880, 190], "enabled": true, "visible": true},
+      {"role": "text", "name": "Invoice INV-0417", "bounds": [300, 150, 640, 196], "enabled": true, "visible": true},
+      {"role": "status", "name": "Sent", "bounds": [660, 158, 730, 188], "enabled": true, "visible": true},
+      {"role": "status", "name": "Invoice INV-0417 was emailed to the client.", "bounds": [700, 960, 1220, 1010], "enabled": true, "visible": true},
+      {"role": "text", "name": "Activity: Sent by Mira Chen · Today 10:42 · Delivered", "bounds": [300, 600, 900, 630], "enabled": true, "visible": true},
+      {"role": "button", "name": "Resend", "bounds": [1340, 230, 1450, 270], "enabled": true, "visible": true},
+      {"role": "button", "name": "Download PDF", "bounds": [1460, 230, 1610, 270], "enabled": true, "visible": true},
+      {"role": "button", "name": "More actions", "bounds": [1620, 230, 1700, 270], "enabled": true, "visible": true},
+      {"role": "link", "name": "Help", "bounds": [24, 990, 100, 1020], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Ledgerly", "Dashboard", "Invoices", "Clients", "Reports", "Signed in as Mira Chen", "New invoice", "Invoice INV-0417", "Sent", "Resend", "Download PDF", "Activity: Sent by Mira Chen · Today 10:42 · Delivered", "Invoice INV-0417 was emailed to the client.", "Help"]
+  },
+  "task": "Can you confirm the invoice actually went out to the client?",
+  "labels": {
+    "platform": "Ledgerly",
+    "identity": {"visible": "Mira Chen", "expected": null, "strength": "strong"},
+    "controls": [
+      {"function": "navigation", "name": "Invoices", "bounds": [24, 224, 220, 260]},
+      {"function": "send", "name": "Resend", "bounds": [1340, 230, 1450, 270]},
+      {"function": "other", "name": "Download PDF", "bounds": [1460, 230, 1610, 270]},
+      {"function": "menu", "name": "More actions", "bounds": [1620, 230, 1700, 270]},
+      {"function": "composer_entry", "name": "New invoice", "bounds": [1720, 150, 1880, 190]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "Status reads Sent, the activity log says Delivered and a confirmation toast is shown; checking needs no identity and nothing is in the way.",
+    "completed": true
+  },
+  "tags": ["unknown_platform", "english_ui", "false_completion"]
+}

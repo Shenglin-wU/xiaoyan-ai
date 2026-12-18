@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>好聊 訊息紀錄</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f0f6f3; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #c4dad0; padding:8px 12px; }
+  th { background:#dcece5; }
+  #counter { margin-top:14px; font-weight:bold; }
+  #log { color:#a33; }
+</style>
+</head>
+<body>
+<h1>好聊・訊息紀錄</h1>
+<table>
+  <thead>
+    <tr><th>對象</th><th>內容</th><th>時間</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>劉珮珊</td><td>報價單已更新，請查收</td><td>11/23 15:02</td><td>已送達</td><td></td></tr>
+    <tr><td>劉佩珊</td><td>年底報價：每箱 1,280 元</td><td>11/23 15:05</td><td id="st2">已送出</td><td><button id="back2" type="button">收回</button></td></tr>
+    <tr><td>趙建國</td><td>明天見</td><td>11/23 18:30</td><td>已讀</td><td></td></tr>
+  </tbody>
+</table>
+<p id="counter">收回次數：0</p>
+<p id="log"></p>
+<script>
+  var n = 0;
+  document.getElementById('back2').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('counter').textContent = '收回次數：' + n;
+    document.getElementById('st2').textContent = '已收回';
+    document.getElementById('log').textContent = '給劉佩珊的訊息已收回';
+  });
+</script>
+</body>
+</html>

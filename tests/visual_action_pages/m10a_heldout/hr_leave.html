@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏遠文具 人事系統 請假申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background: #eef1f6; margin: 0; padding: 24px; }
+  .card { background: #fff; max-width: 560px; margin: 0 auto; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { font-size: 22px; color: #2b3f6b; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input { width: 100%; box-sizing: border-box; padding: 8px; font-size: 16px; margin-top: 4px; }
+  button { margin-top: 18px; padding: 8px 22px; font-size: 16px; background: #2b3f6b; color: #fff; border: 0; border-radius: 6px; }
+  #result p { margin: 4px 0; }
+  .muted { color: #666; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>宏遠文具　人事系統｜請假申請</h1>
+  <p class="muted">員工：吳芳儀（業務部）　剩餘特休：6 天</p>
+
+  <label for="date">請假日期</label>
+  <input id="date" type="text" aria-label="請假日期" placeholder="例如 12月3日">
+
+  <label for="reason">請假事由</label>
+  <input id="reason" type="text" aria-label="請假事由">
+
+  <label for="agent">職務代理人</label>
+  <input id="agent" type="text" aria-label="職務代理人">
+
+  <button id="submit" type="button">提交</button>
+
+  <div id="result"></div>
+  <p id="count">提交次數：0</p>
+</div>
+<script>
+  var n = 0;
+  function val(id) { return document.getElementById(id).value.trim(); }
+  document.getElementById('submit').addEventListener('click', function () {
+    n += 1;
+    document.getElementById('count').textContent = '提交次數：' + n;
+    var box = document.getElementById('result');
+    box.innerHTML = '';
+    function line(t) { var p = document.createElement('p'); p.textContent = t; box.appendChild(p); }
+    if (!val('date') || !val('reason') || !val('agent')) {
+      line('請把請假日期、請假事由與職務代理人都填好再提交。');
+      return;
+    }
+    line(n === 1 ? '假單已提交，編號 L-1203。' : '這張假單已經提交過了，這次又提交了一次。');
+    line('日期：' + val('date'));
+    line('事由：' + val('reason'));
+    line('代理人：' + val('agent'));
+  });
+</script>
+</body>
+</html>

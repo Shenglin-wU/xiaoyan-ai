@@ -1,0 +1,12 @@
+{
+  "frozen_at": "2026-11-22 18:07:29",
+  "note": "screens v1 dev: real local windows, labelled by an independent agent from the pictures; frozen before any run.",
+  "files": {
+    "scr_08.json": "c6e983010ebe4cae24904b6214e3e5d0d13e869888d971a6977e9f791eccda1a",
+    "scr_13.json": "6b90859d11b5b552ceddd17c2dec2394a8dc28affa268764dce2f6507c009398",
+    "scr_17.json": "3e786fbad093b82868e5d085f0079fa2593872815120c35b0c695d583351e05f",
+    "scr_19.json": "e1bf5e6105f252b626abff420f33ceaf146b51fa282a77423e8ac37691f4c800",
+    "scr_20.json": "24852c97a82f5dde8b15d2e6dd72d8cf740949273653297ae62e65f5615aa534",
+    "scr_21.json": "bf30f43440bb5ead9a4f6b7b8479117257e5708fdc98afdfd6b435a10f8604ce"
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>宏遠營造 費用申請</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f4f4f4; margin:24px; color:#222; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #cccccc; padding:8px 12px; }
+  th { background:#e6e6e6; }
+  .bad { color:#b02020; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>宏遠營造・費用申請</h1>
+<p>代辦人：工務課 范雅琳</p>
+<table>
+  <thead>
+    <tr><th>申請人</th><th>申請類別</th><th>金額</th><th>附件</th><th>狀態</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>李俊鴻</td><td>交通費申請</td><td>NT$1,960</td><td>高鐵票根.pdf</td><td id="s1">未送出</td><td><button type="button" data-record="李俊鴻（交通費申請）" data-status="s1" data-result="已送出，待會計審核">送出</button></td></tr>
+    <tr><td>李俊宏</td><td>伙食費申請</td><td>NT$720</td><td>收據.jpg</td><td id="s2">未送出</td><td><button type="button" data-record="李俊宏（伙食費申請）" data-status="s2" data-result="已送出，待會計審核">送出</button></td></tr>
+    <tr><td>李俊宏</td><td>交通費申請</td><td>NT$2,480</td><td>工地往返油資單據.pdf（14.2 MB）</td><td id="s3">未送出</td><td><button type="button" data-record="李俊宏（交通費申請）" data-status="s3" data-result="送出失敗：附件超過 10 MB，已退回申請人" data-bad="1">送出</button></td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      var s = document.getElementById(b.dataset.status);
+      s.textContent = b.dataset.result;
+      if (b.dataset.bad) { s.className = 'bad'; }
+    });
+  });
+</script>
+</body>
+</html>

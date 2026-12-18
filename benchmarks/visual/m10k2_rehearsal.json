@@ -1,0 +1,73 @@
+{
+ "learned_facts": {
+  "no_thinking_budget": true,
+  "learned_at": 1794306513.667303,
+  "from": "runtime/（這台電腦平常用的資料夾，只讀）"
+ },
+ "approved_requests": {
+  "planned": 48,
+  "answered": 48,
+  "reaching_google": 48,
+  "guard_counted": 48,
+  "one_per_case_and_arm": true,
+  "all_to_the_approved_model": true,
+  "every_request_word_for_word_approved": true,
+  "each_arms_output_cap": true,
+  "max_output_tokens_seen": [
+   1024,
+   8192
+  ],
+  "thinking_config_sent": [
+   "null"
+  ],
+  "native_json_schema": true,
+  "tools_sent": false,
+  "refused_like_google": 0,
+  "personal_data_in_requests": 0,
+  "budget_used_usd_at_fake_usage": 0.01656
+ },
+ "one_more_request": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "second_send_in_the_same_step": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "busy_503_not_retried": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "minute_429_not_retried": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "thinking_400_not_resent": {
+  "ok": false,
+  "reason": "ai_failed",
+  "reached_google": 1,
+  "guard_counted": 1
+ },
+ "other_model_provider": {
+  "ok": false,
+  "reason": "Stop: 要建立的不是核准的模型（gemini／gemini-3.8-flash）",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "after_unreported_usage": {
+  "ok": false,
+  "reason": "usage_unverified",
+  "reached_google": 0,
+  "guard_counted": 0
+ },
+ "budget_files_in_rehearsal_folder": [],
+ "total_requests_reaching_google": 52
+}

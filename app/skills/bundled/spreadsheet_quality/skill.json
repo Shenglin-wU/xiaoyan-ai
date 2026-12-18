@@ -1,0 +1,13 @@
+{
+  "id": "spreadsheet_quality",
+  "name": "試算表整理與驗證",
+  "description": "處理 Excel、CSV 與表格整理，重視欄位、公式、格式與結果驗證。",
+  "version": "1.0.0",
+  "permissions": ["document_read", "table_create", "data_analysis"],
+  "allowed_tools": ["file_read_document", "make_table", "data_analyze", "create_spreadsheet"],
+  "triggers": ["Excel", "試算表", "CSV", "表格", "欄位", "公式", "成交明細", "客戶名單", "整理資料表", "統計表"],
+  "source_url": "https://github.com/anthropics/skills/blob/main/skills/xlsx/SKILL.md",
+  "source_license": "Reference patterns only; original Xiaoyan workflow",
+  "managed_by": "xiaoyan",
+  "enabled": true
+}

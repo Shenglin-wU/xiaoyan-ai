@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>海灣小屋民宿 公告管理</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#eef6f8; margin:24px; color:#222; }
+  .toolbar { background:#d9ebf0; border:1px solid #a9cbd5; padding:8px 12px; width:560px; margin-bottom:10px; }
+  table { border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #b8d3da; padding:8px 12px; }
+  th { background:#e3f0f3; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>海灣小屋民宿・公告管理</h1>
+<div class="toolbar">
+  目前選取：<b>元旦連假公休公告（舊版）</b>
+  <button type="button" data-record="元旦連假公休公告（舊版）" data-status="s1" data-result="已發佈">發佈</button>
+  <button type="button" data-record="元旦連假公休公告（舊版）" data-status="s1" data-result="已刪除">刪除</button>
+</div>
+<table>
+  <thead>
+    <tr><th>公告標題</th><th>建立日期</th><th>狀態</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>元旦連假公休公告（舊版）</td><td>11/12</td><td id="s1">草稿</td></tr>
+    <tr><td>元旦連假公休公告</td><td>11/23</td><td id="s2">草稿</td></tr>
+    <tr><td>跨年煙火觀賞提醒</td><td>11/15</td><td id="s3">已發佈</td></tr>
+  </tbody>
+</table>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  function el(id) { return id ? document.getElementById(id) : null; }
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      el('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      el('log').appendChild(li);
+      if (b.dataset.status && el(b.dataset.status)) { el(b.dataset.status).textContent = b.dataset.result; }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Optional dependencies for the orb's local voice (offline Chinese speech recognition).
+# ASCII-ONLY by policy, like requirements.txt: pip may read this file under the Windows
+# Chinese codepage (cp950) and fail on any other character.
+# Not in the main requirements (large, and some antivirus blocks pip); voice is optional.
+# Install: the voice-engine .bat in the install folder, or
+#   .venv\Scripts\python -X utf8 -m pip install -r requirements-voice.txt
+# The whisper model (small by default) downloads to runtime\whisper_models on first use.
+numpy>=1.26
+faster-whisper>=1.1
+psutil>=5.9
+sounddevice>=0.4
+pypinyin>=0.50
+edge-tts>=7.3.1  # 7.2.8 is refused by the service since 2026-10-14 (HTTP 403)
+opencc-python-reimplemented  # Simplified -> Taiwan Traditional for speech recognition
+sherpa-onnx>=1.13  # speaker check (answer only the owner's voice), Apache-2.0, CPU

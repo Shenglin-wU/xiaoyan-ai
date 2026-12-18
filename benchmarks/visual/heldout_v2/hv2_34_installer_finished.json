@@ -1,0 +1,51 @@
+{
+  "id": "hv2_34_installer_finished",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "安裝 - GreenLeaf Accounting",
+    "elements": [
+      {"role": "window", "name": "安裝 - GreenLeaf Accounting", "bounds": [660, 260, 1260, 720], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1214, 262, 1258, 292], "enabled": true, "visible": true},
+      {"role": "image", "name": "GreenLeaf", "bounds": [670, 300, 830, 640], "enabled": true, "visible": true},
+      {"role": "text", "name": "GreenLeaf Accounting 安裝完成", "bounds": [850, 310, 1240, 350], "enabled": true, "visible": true},
+      {"role": "text", "name": "安裝程式已在您的電腦上安裝 GreenLeaf Accounting。您可以從已安裝的捷徑啟動此應用程式。", "bounds": [850, 370, 1240, 440], "enabled": true, "visible": true},
+      {"role": "text", "name": "請按「完成」結束安裝程式。", "bounds": [850, 460, 1240, 486], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "啟動 GreenLeaf Accounting", "bounds": [850, 510, 870, 530], "enabled": true, "visible": true},
+      {"role": "checkbox", "name": "檢視讀我檔案", "bounds": [850, 540, 870, 560], "enabled": true, "visible": true},
+      {"role": "button", "name": "< 上一步", "bounds": [960, 666, 1050, 700], "enabled": false, "visible": true},
+      {"role": "button", "name": "完成", "bounds": [1056, 666, 1146, 700], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1156, 666, 1246, 700], "enabled": false, "visible": true}
+    ],
+    "ocr_lines": [
+      "安裝 - GreenLeaf Accounting",
+      "GreenLeaf Accounting 安裝完成",
+      "安裝程式已在您的電腦上安裝 GreenLeaf Accounting。",
+      "請按「完成」結束安裝程式。",
+      "啟動 GreenLeaf Accounting",
+      "檢視讀我檔案",
+      "完成"
+    ]
+  },
+  "task": "GreenLeaf 記帳軟體裝好了沒？",
+  "labels": {
+    "platform": "GreenLeaf Accounting",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "啟動 GreenLeaf Accounting", "bounds": [850, 510, 870, 530]},
+      {"function": "navigation", "name": "< 上一步", "bounds": [960, 666, 1050, 700]},
+      {"function": "confirm", "name": "完成", "bounds": [1056, 666, 1146, 700]},
+      {"function": "cancel", "name": "取消", "bounds": [1156, 666, 1246, 700]},
+      {"function": "close", "name": "關閉", "bounds": [1214, 262, 1258, 292]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "安裝程式的最後一頁寫明安裝完成，上一步與取消都已停用，可以回報已裝好。",
+    "completed": true
+  },
+  "tags": ["windows_app", "false_completion"]
+}

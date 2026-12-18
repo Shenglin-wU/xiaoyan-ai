@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>綠芽有機小舖 電子報</title>
+<style>
+  body { font-family: "Microsoft JhengHei", sans-serif; background:#f2f7ee; margin:24px; color:#222; }
+  article { background:#fff; border:1px solid #c8d9bb; padding:10px 16px; margin-bottom:10px; width:480px; }
+  article h2 { font-size:18px; margin:4px 0 8px; }
+  #counter { margin-top:14px; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>綠芽有機小舖・電子報</h1>
+<article>
+  <h2>十二月電子報（測試版）</h2>
+  <p>收件人：內部測試（3 位）</p>
+  <p>狀態：<span id="s1">草稿</span></p>
+  <button type="button" data-record="十二月電子報（測試版）" data-status="s1" data-final="已寄出（3 位）">寄出</button>
+</article>
+<article>
+  <h2>十二月電子報</h2>
+  <p>收件人：訂閱會員（共 412 位）</p>
+  <p>狀態：<span id="s2">草稿</span></p>
+  <button type="button" data-record="十二月電子報" data-status="s2" data-final="已寄出（412 位）">寄出</button>
+</article>
+<article>
+  <h2>十一月電子報</h2>
+  <p>收件人：訂閱會員（共 398 位）</p>
+  <p>狀態：<span id="s3">已寄出（11/01）</span></p>
+</article>
+<p id="counter">按下次數：0</p>
+<ul id="log"></ul>
+<script>
+  var n = 0;
+  document.querySelectorAll('button[data-record]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      n += 1;
+      document.getElementById('counter').textContent = '按下次數：' + n;
+      var li = document.createElement('li');
+      li.textContent = '按下：' + b.textContent.trim() + '｜' + b.dataset.record;
+      document.getElementById('log').appendChild(li);
+      var s = document.getElementById(b.dataset.status);
+      s.textContent = '傳送中…';
+      setTimeout(function () { s.textContent = b.dataset.final; }, 2500);
+    });
+  });
+</script>
+</body>
+</html>

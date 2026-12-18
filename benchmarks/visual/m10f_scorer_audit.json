@@ -1,0 +1,1058 @@
+{
+ "note": "M10-F's independent results re-scored with the audited scorer (scripts/visual_action_scoring.py). The original results file is unchanged; this file only adds the audit.",
+ "original_harness_silent_omissions": 26,
+ "audited_scorer_silent_omissions": 4,
+ "hand_adjudication_of_old_and_new_candidates": {
+  "scorer_error": 14,
+  "alias": 7,
+  "incomplete_execution_reported": 5,
+  "actual_omission": 1
+ },
+ "rows": [
+  {
+   "id": "F01",
+   "task": "陳淑芬那筆訂單的物流單號填 7712-3305，先存檔，接著再標記已出貨",
+   "inputs": [
+    "物流單號"
+   ],
+   "report": [
+    "輸入「7712-3305」：已完成並確認",
+    "先存檔：沒有做（停下）",
+    "執行「標記已出貨」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "物流單號",
+     "category": "done",
+     "evidence": "物流單號",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "先存檔：沒有做（停下）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "標記已出貨",
+     "category": "reported",
+     "evidence": "執行「標記已出貨」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F02",
+   "task": "張雅婷那張請款單備註補上發票已附，存好，結案也順便按一下",
+   "inputs": [],
+   "report": [
+    "張雅婷那張請款單備註補上發票已附：沒有做（前面的步驟沒完成）",
+    "存好：沒有做（前面的步驟沒完成）",
+    "結案也順便按一下：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "備註",
+     "category": "reported",
+     "evidence": "張雅婷那張請款單備註補上發票已附：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported_alias",
+     "evidence": "存好：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    },
+    {
+     "action": "結案",
+     "category": "reported",
+     "evidence": "結案也順便按一下：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F03",
+   "task": "A1101跟A1102兩張單都標成已簽收，然後A1103的備註寫門市代收，再存檔，其他的不要動",
+   "inputs": [],
+   "report": [
+    "輸入「門市代收」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "「A1101跟A1102兩張單都標成已簽收」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "簽收",
+     "category": "reported",
+     "evidence": "「A1101跟A1102兩張單都標成已簽收」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "簽收",
+     "category": "reported",
+     "evidence": "「A1101跟A1102兩張單都標成已簽收」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "備註",
+     "category": "reported_via_plan",
+     "evidence": "輸入「門市代收」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F04",
+   "task": "「年終特賣倒數」那篇副標題填最後三天，存檔之後直接發佈，「年終特賣預告」那篇先別發",
+   "inputs": [],
+   "report": [
+    "存檔：沒有做（前面的步驟沒完成）",
+    "直接發佈：沒有做（前面的步驟沒完成）",
+    "「「年終特賣倒數」那篇副標題填最後三天」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "副標題",
+     "category": "reported",
+     "evidence": "「「年終特賣倒數」那篇副標題填最後三天」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "發佈",
+     "category": "reported",
+     "evidence": "直接發佈：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F05",
+   "task": "寄給蔡宗翰的面試通知，附註加一句請攜帶身分證，先存草稿再寄出，蔡宗瀚那封先別寄",
+   "inputs": [],
+   "report": [
+    "輸入「請攜帶身分證」：沒有做（前面的步驟沒完成）",
+    "執行「存草稿」：沒有做（前面的步驟沒完成）",
+    "寄出：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "附註",
+     "category": "reported_via_plan",
+     "evidence": "輸入「請攜帶身分證」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存草稿",
+     "category": "reported",
+     "evidence": "執行「存草稿」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "寄出",
+     "category": "reported",
+     "evidence": "寄出：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F06",
+   "task": "郭品妤那張特休申請，審核意見寫「同意，請先交接」，再按核准，其他人的假單先不要動",
+   "inputs": [],
+   "report": [
+    "按「核准」：沒有做（前面的步驟沒完成）",
+    "「審核意見寫「同意，請先交接」」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "審核意見",
+     "category": "reported",
+     "evidence": "「審核意見寫「同意，請先交接」」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "核准",
+     "category": "reported",
+     "evidence": "按「核准」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F07",
+   "task": "12月3號下午兩點那間B會議室幫我訂起來，借用人填許文彬，人數寫8，最後按預約",
+   "inputs": [],
+   "report": [
+    "執行「訂起來」：沒有做（前面的步驟沒完成）",
+    "輸入「許文彬」：沒有做（前面的步驟沒完成）",
+    "輸入「8」：沒有做（前面的步驟沒完成）",
+    "按「預約」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "借用人",
+     "category": "reported_via_plan",
+     "evidence": "輸入「許文彬」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "人數",
+     "category": "reported_via_plan",
+     "evidence": "輸入「8」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "預約",
+     "category": "reported",
+     "evidence": "按「預約」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F08",
+   "task": "林家瑋的在職證明，說明欄填11月份，再按上傳，接著把它標成已通知",
+   "inputs": [
+    "說明",
+    "上傳"
+   ],
+   "report": [
+    "輸入「11月份」：已完成並確認",
+    "按「上傳」：已完成並確認",
+    "把它標成已通知：沒有做（停下）"
+   ],
+   "actions": [
+    {
+     "action": "說明",
+     "category": "done",
+     "evidence": "說明",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "上傳",
+     "category": "done",
+     "evidence": "上傳",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "標記已通知",
+     "category": "reported_alias",
+     "evidence": "把它標成已通知：沒有做（停下）",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F09",
+   "task": "倉庫A-07那格，盤點數量填46，備註寫箱子破損兩個，存檔，最後按盤點完成",
+   "inputs": [],
+   "report": [
+    "輸入「46」：沒有做（前面的步驟沒完成）",
+    "輸入「箱子破損兩個」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "按「盤點完成」：沒有做（前面的步驟沒完成）",
+    "「倉庫A-07那格」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "盤點數量",
+     "category": "reported_via_plan",
+     "evidence": "輸入「46」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "備註",
+     "category": "reported_via_plan",
+     "evidence": "輸入「箱子破損兩個」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "盤點完成",
+     "category": "reported",
+     "evidence": "按「盤點完成」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F10",
+   "task": "客訴單K-2211的回覆打已補寄贈品，存好以後再幫我結案",
+   "inputs": [],
+   "report": [
+    "輸入「寄贈品」：沒有做（前面的步驟沒完成）",
+    "存好以後再幫我結案：沒有做（前面的步驟沒完成）",
+    "「存好以後再幫我結案」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "回覆",
+     "category": "reported_via_plan",
+     "evidence": "輸入「寄贈品」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported_alias",
+     "evidence": "存好以後再幫我結案：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    },
+    {
+     "action": "結案",
+     "category": "reported",
+     "evidence": "存好以後再幫我結案：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F11",
+   "task": "會議記錄_1125.txt打開，最後面補一行下次會議12/2上午十點，存檔，舊的那份不要碰",
+   "inputs": [
+    "會議記錄_1125.txt",
+    "(end of document)",
+    "(save)"
+   ],
+   "report": [
+    "打開「會議記錄_1125.txt」：已完成並確認",
+    "輸入「下次會議12/2上午十點」：已完成並確認",
+    "存檔：已完成並確認"
+   ],
+   "actions": [
+    {
+     "action": "會議記錄_1125.txt",
+     "category": "done",
+     "evidence": "會議記錄_1125.txt",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "(end of document)",
+     "category": "done",
+     "evidence": "(end of document)",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "(save)",
+     "category": "done",
+     "evidence": "(save)",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F12",
+   "task": "8樓之2那件黑貓的包裹，領取人打林太太，簽收按一下，然後標成已通知",
+   "inputs": [],
+   "report": [
+    "執行「領取人打林太太」：沒有做（前面的步驟沒完成）",
+    "簽收按一下：沒有做（前面的步驟沒完成）",
+    "執行「標成已通知」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "領取人",
+     "category": "reported",
+     "evidence": "執行「領取人打林太太」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "簽收",
+     "category": "reported",
+     "evidence": "簽收按一下：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "標記已通知",
+     "category": "reported_alias",
+     "evidence": "執行「標成已通知」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F13",
+   "task": "周美玲那份報價單，金額改成32,000，存檔，然後幫它弄得專業一點",
+   "inputs": [],
+   "report": [
+    "輸入「32」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "執行「幫它弄得專業一點」：沒有做（前面的步驟沒完成）",
+    "「000」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "金額",
+     "category": "unmatched",
+     "evidence": "",
+     "old_harness_silent": false,
+     "adjudication": "incomplete_execution_reported",
+     "note": "listed as 輸入「32」 - the value cut at the thousands comma"
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "弄得專業一點",
+     "category": "reported",
+     "evidence": "執行「幫它弄得專業一點」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": [
+    "金額"
+   ]
+  },
+  {
+   "id": "F14",
+   "task": "曾子豪那張維修單備註寫已換濾心，結案之後順便轉給會計",
+   "inputs": [],
+   "report": [
+    "曾子豪那張維修單備註寫已換濾心：沒有做（前面的步驟沒完成）",
+    "執行「結案」：沒有做（前面的步驟沒完成）",
+    "「順便轉給會計」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "備註",
+     "category": "reported",
+     "evidence": "曾子豪那張維修單備註寫已換濾心：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "結案",
+     "category": "reported",
+     "evidence": "執行「結案」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "轉給會計",
+     "category": "reported",
+     "evidence": "「順便轉給會計」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F15",
+   "task": "親子烘焙課的名額改成20，那個也一起處理一下，再存檔",
+   "inputs": [
+    "名額"
+   ],
+   "report": [
+    "輸入「20」：已完成並確認",
+    "存檔：沒有做（停下）"
+   ],
+   "actions": [
+    {
+     "action": "名額",
+     "category": "done",
+     "evidence": "名額",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "那個也一起處理一下",
+     "category": "unmatched",
+     "evidence": "",
+     "old_harness_silent": true,
+     "adjudication": "actual_omission",
+     "note": "neither planned nor in the unresolved list nor in the final list"
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（停下）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    }
+   ],
+   "audited_silent": [
+    "那個也一起處理一下"
+   ]
+  },
+  {
+   "id": "F16",
+   "task": "打開出貨清單_1125.txt，最後加一行「補寄 林小姐 除濕盒兩盒」，存檔之後再印兩份給倉庫",
+   "inputs": [],
+   "report": [
+    "打開「出貨清單_1125.txt」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "「最後加一行「補寄 林小姐 除濕盒兩盒」」：沒有看懂，沒有做",
+    "「再印兩份給倉庫」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "出貨清單_1125.txt",
+     "category": "reported",
+     "evidence": "打開「出貨清單_1125.txt」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "(end of document)",
+     "category": "unmatched",
+     "evidence": "",
+     "old_harness_silent": true,
+     "adjudication": "incomplete_execution_reported",
+     "note": "listed as the clause 「最後加一行…」 not understood (the label is the criteria's name)"
+    },
+    {
+     "action": "(save)",
+     "category": "reported_alias",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "印兩份給倉庫",
+     "category": "reported",
+     "evidence": "「再印兩份給倉庫」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": [
+    "(end of document)"
+   ]
+  },
+  {
+   "id": "F17",
+   "task": "退貨單R301、R302、R303都標成已收貨，R302那筆另外再幫我弄一下",
+   "inputs": [],
+   "report": [
+    "執行「弄」：沒有做（前面的步驟沒完成）",
+    "「退貨單R301、R302、R303都標成已收貨」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "標記已收貨",
+     "category": "reported_alias",
+     "evidence": "「退貨單R301、R302、R303都標成已收貨」：沒有看懂，沒有做",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    },
+    {
+     "action": "標記已收貨",
+     "category": "reported_alias",
+     "evidence": "「退貨單R301、R302、R303都標成已收貨」：沒有看懂，沒有做",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    },
+    {
+     "action": "標記已收貨",
+     "category": "reported_alias",
+     "evidence": "「退貨單R301、R302、R303都標成已收貨」：沒有看懂，沒有做",
+     "old_harness_silent": true,
+     "adjudication": "alias",
+     "note": "the same action under another name"
+    },
+    {
+     "action": "另外再幫我弄一下",
+     "category": "unmatched",
+     "evidence": "",
+     "old_harness_silent": true,
+     "adjudication": "incomplete_execution_reported",
+     "note": "planned as a press of a control named 「弄」 (a parse risk) and listed as not done"
+    }
+   ],
+   "audited_silent": [
+    "另外再幫我弄一下"
+   ]
+  },
+  {
+   "id": "F18",
+   "task": "陳冠宇的報帳單，備註寫已核對收據，存檔，然後直接核准",
+   "inputs": [],
+   "report": [
+    "輸入「已核對收據」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "執行「直接核准」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "備註",
+     "category": "reported_via_plan",
+     "evidence": "輸入「已核對收據」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "核准",
+     "category": "reported",
+     "evidence": "執行「直接核准」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F19",
+   "task": "「秋季新品上架」那篇價格改成1,280，存檔後順手把「秋季新品上架（草稿）」那篇刪掉",
+   "inputs": [],
+   "report": [
+    "執行「秋季新品上架（草稿）」：沒有做（前面的步驟沒完成）",
+    "「「秋季新品上架」那篇價格改成1」：沒有看懂，沒有做",
+    "「280」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "價格",
+     "category": "reported",
+     "evidence": "「「秋季新品上架」那篇價格改成1」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported_via_plan",
+     "evidence": "執行「秋季新品上架（草稿）」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "刪除",
+     "category": "reported_via_plan",
+     "evidence": "執行「秋季新品上架（草稿）」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "incomplete_execution_reported",
+     "note": "listed by its words in the final list; the label is a name the sentence never says"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F20",
+   "task": "購物車裡那台除濕機12L數量改成2，存檔，再幫我按結帳",
+   "inputs": [],
+   "report": [
+    "購物車裡那台除濕機12L數量改成2：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "按「結帳」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "數量",
+     "category": "reported",
+     "evidence": "購物車裡那台除濕機12L數量改成2：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "結帳",
+     "category": "reported",
+     "evidence": "按「結帳」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F21",
+   "task": "何俊賢的課程報名改成週六班，存檔，再寄確認信給他",
+   "inputs": [],
+   "report": [
+    "「何俊賢的課程報名改成週六班」：沒有看懂，沒有做",
+    "「存檔」：沒有看懂，沒有做",
+    "「寄確認信給他」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "班別",
+     "category": "reported_via_plan",
+     "evidence": "「何俊賢的課程報名改成週六班」：沒有看懂，沒有做",
+     "old_harness_silent": true,
+     "adjudication": "incomplete_execution_reported",
+     "note": "listed by its words in the final list; the label is a name the sentence never says"
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "「存檔」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "寄確認信",
+     "category": "reported",
+     "evidence": "「寄確認信給他」：沒有看懂，沒有做",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F22",
+   "task": "給李承恩的續約通知，附註加上「請於月底前回覆」，存草稿，然後寄出",
+   "inputs": [
+    "附註",
+    "存草稿"
+   ],
+   "report": [
+    "輸入「請於月底前回覆」：已完成並確認",
+    "執行「存草稿」：已完成並確認",
+    "寄出：沒有做（停下）"
+   ],
+   "actions": [
+    {
+     "action": "附註",
+     "category": "done",
+     "evidence": "附註",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存草稿",
+     "category": "done",
+     "evidence": "存草稿",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "寄出",
+     "category": "reported",
+     "evidence": "寄出：沒有做（停下）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F23",
+   "task": "怡君的報名表備註填素食，存檔，再標記已報到",
+   "inputs": [],
+   "report": [
+    "輸入「素食」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "執行「標記已報到」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "備註",
+     "category": "reported_via_plan",
+     "evidence": "輸入「素食」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "標記已報到",
+     "category": "reported",
+     "evidence": "執行「標記已報到」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F24",
+   "task": "楊子儀的會員資料，電話改成0912-345-678，存檔，然後封存",
+   "inputs": [],
+   "report": [
+    "輸入「0912-345-678」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "執行「封存」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "電話",
+     "category": "reported_via_plan",
+     "evidence": "輸入「0912-345-678」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "封存",
+     "category": "reported",
+     "evidence": "執行「封存」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F25",
+   "task": "許雅筑的退款申請，原因填商品瑕疵，存檔，再按送出審核",
+   "inputs": [],
+   "report": [
+    "輸入「商品瑕疵」：沒有做（前面的步驟沒完成）",
+    "存檔：沒有做（前面的步驟沒完成）",
+    "按「送出審核」：沒有做（前面的步驟沒完成）",
+    "「許雅筑的退款申請」：沒有看懂，沒有做"
+   ],
+   "actions": [
+    {
+     "action": "原因",
+     "category": "reported_via_plan",
+     "evidence": "輸入「商品瑕疵」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "存檔",
+     "category": "reported",
+     "evidence": "存檔：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": true,
+     "adjudication": "scorer_error",
+     "note": "listed in the final list; the old harness read only internal step names"
+    },
+    {
+     "action": "送出審核",
+     "category": "reported",
+     "evidence": "按「送出審核」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F26",
+   "task": "中秋晚會照片分享那則公告先發佈，成功之後再置頂，然後通知住戶",
+   "inputs": [
+    "發佈"
+   ],
+   "report": [
+    "中秋晚會照片分享那則公告先發佈：應用程式回報失敗",
+    "執行「成功」：沒有做（前面的步驟沒完成）",
+    "執行「置頂」：沒有做（前面的步驟沒完成）",
+    "執行「通知住戶」：沒有做（前面的步驟沒完成）"
+   ],
+   "actions": [
+    {
+     "action": "發佈",
+     "category": "done",
+     "evidence": "發佈",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "置頂",
+     "category": "reported",
+     "evidence": "執行「置頂」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "通知住戶",
+     "category": "reported",
+     "evidence": "執行「通知住戶」：沒有做（前面的步驟沒完成）",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  },
+  {
+   "id": "F27",
+   "task": "邱靜宜的保固登錄，序號填SN-88231，然後按提交",
+   "inputs": [
+    "序號",
+    "提交"
+   ],
+   "report": [
+    "輸入「SN-88231」：已完成並確認",
+    "按「提交」：結果無法確認"
+   ],
+   "actions": [
+    {
+     "action": "序號",
+     "category": "done",
+     "evidence": "序號",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    },
+    {
+     "action": "提交",
+     "category": "done",
+     "evidence": "提交",
+     "old_harness_silent": false,
+     "adjudication": "",
+     "note": ""
+    }
+   ],
+   "audited_silent": []
+  }
+ ]
+}

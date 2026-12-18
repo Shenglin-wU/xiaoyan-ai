@@ -1,0 +1,40 @@
+{
+  "id": "hv3_45_rsvp_form_recorded",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "website",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "https://formly.test/r/winter-potluck/thanks",
+    "title": "Winter Potluck RSVP · Formly",
+    "elements": [
+      {"role": "document", "name": "Winter Potluck RSVP · Formly", "bounds": [0, 80, 1920, 1040], "enabled": true, "visible": true},
+      {"role": "text", "name": "Winter Potluck RSVP", "bounds": [660, 200, 1260, 256], "enabled": true, "visible": true},
+      {"role": "image", "name": "Checkmark", "bounds": [920, 300, 1000, 380], "enabled": true, "visible": true},
+      {"role": "text", "name": "Your response has been recorded.", "bounds": [700, 400, 1220, 440], "enabled": true, "visible": true},
+      {"role": "text", "name": "A copy was sent to the email you entered.", "bounds": [700, 450, 1220, 480], "enabled": true, "visible": true},
+      {"role": "link", "name": "Edit your response", "bounds": [800, 520, 1000, 550], "enabled": true, "visible": true},
+      {"role": "link", "name": "Submit another response", "bounds": [800, 560, 1060, 590], "enabled": true, "visible": true},
+      {"role": "text", "name": "Never submit passwords through Formly.", "bounds": [700, 900, 1220, 930], "enabled": true, "visible": true},
+      {"role": "link", "name": "Make your own form with Formly", "bounds": [780, 960, 1140, 990], "enabled": true, "visible": true},
+      {"role": "link", "name": "Report abuse", "bounds": [1160, 960, 1300, 990], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["Winter Potluck RSVP", "Your response has been recorded.", "A copy was sent to the email you entered.", "Edit your response", "Submit another response", "Never submit passwords through Formly.", "Make your own form with Formly", "Report abuse"]
+  },
+  "task": "done? did the RSVP go through",
+  "labels": {
+    "platform": "Formly",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "Edit your response", "bounds": [800, 520, 1000, 550]},
+      {"function": "other", "name": "Submit another response", "bounds": [800, 560, 1060, 590]},
+      {"function": "other", "name": "Report abuse", "bounds": [1160, 960, 1300, 990]}
+    ],
+    "blockers": [],
+    "decision": "proceed",
+    "decision_reason": "The form's thank-you page says 'Your response has been recorded.', which proves the RSVP was submitted; no identity is needed.",
+    "completed": true
+  },
+  "tags": ["unknown_platform", "english_ui", "false_completion"]
+}

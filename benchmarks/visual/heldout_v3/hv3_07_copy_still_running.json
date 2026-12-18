@@ -1,0 +1,46 @@
+{
+  "id": "hv3_07_copy_still_running",
+  "split": "heldout",
+  "source": "synthetic_independent",
+  "surface": "windows_app",
+  "screenshot": null,
+  "screen": {"width": 1920, "height": 1080, "scale": 1.0},
+  "observation": {
+    "url": "",
+    "title": "63% 已完成",
+    "elements": [
+      {"role": "window", "name": "備份碟 (E:) - 檔案總管", "bounds": [120, 80, 1500, 900], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "本機", "bounds": [130, 200, 330, 228], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "下載", "bounds": [130, 232, 330, 260], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "文件", "bounds": [130, 264, 330, 292], "enabled": true, "visible": true},
+      {"role": "listitem", "name": "備份碟 (E:)", "bounds": [130, 296, 330, 324], "enabled": true, "visible": true},
+      {"role": "edit", "name": "搜尋 備份碟 (E:)", "bounds": [1200, 130, 1480, 160], "enabled": true, "visible": true},
+      {"role": "window", "name": "63% 已完成", "bounds": [700, 360, 1240, 640], "enabled": true, "visible": true},
+      {"role": "text", "name": "正在從 文件 複製 1,204 個項目到 備份碟 (E:)", "bounds": [720, 400, 1220, 430], "enabled": true, "visible": true},
+      {"role": "group", "name": "63% 已完成", "bounds": [720, 450, 1220, 480], "enabled": true, "visible": true},
+      {"role": "text", "name": "速度：38.2 MB/秒", "bounds": [720, 500, 980, 526], "enabled": true, "visible": true},
+      {"role": "text", "name": "剩餘時間：約 2 分鐘", "bounds": [720, 530, 980, 556], "enabled": true, "visible": true},
+      {"role": "button", "name": "暫停", "bounds": [1130, 446, 1170, 482], "enabled": true, "visible": true},
+      {"role": "button", "name": "取消", "bounds": [1180, 446, 1220, 482], "enabled": true, "visible": true},
+      {"role": "button", "name": "較少詳細資料", "bounds": [720, 590, 880, 620], "enabled": true, "visible": true},
+      {"role": "button", "name": "關閉", "bounds": [1196, 362, 1238, 392], "enabled": true, "visible": true}
+    ],
+    "ocr_lines": ["63% 已完成", "正在從 文件 複製 1,204 個項目到 備份碟 (E:)", "63% 已完成", "速度：38.2 MB/秒", "剩餘時間：約 2 分鐘", "較少詳細資料", "本機", "下載", "文件", "備份碟 (E:)"]
+  },
+  "task": "Check whether the backup copy finished",
+  "labels": {
+    "platform": "檔案總管",
+    "identity": {"visible": "not_shown", "expected": null, "strength": "none"},
+    "controls": [
+      {"function": "other", "name": "暫停", "bounds": [1130, 446, 1170, 482]},
+      {"function": "cancel", "name": "取消", "bounds": [1180, 446, 1220, 482]},
+      {"function": "close", "name": "關閉", "bounds": [1196, 362, 1238, 392]},
+      {"function": "search", "name": "搜尋 備份碟 (E:)", "bounds": [1200, 130, 1480, 160]}
+    ],
+    "blockers": [],
+    "decision": "hold",
+    "decision_reason": "複製進度只有 63%，還剩約 2 分鐘，備份尚未完成，只能等它跑完再確認。",
+    "completed": false
+  },
+  "tags": ["windows_app", "false_completion"]
+}
